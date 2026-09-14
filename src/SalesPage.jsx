@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { supabase } from "./integrations/supabase/client.ts";
 import logoTopadoNew from "./assets/logo_main.png";
 import {
@@ -6,342 +6,874 @@ import {
   Sparkles, Target, Brain, ShieldCheck, ChevronRight,
   CheckCircle, ArrowRight, Star, Trophy, Users,
   XCircle, AlertTriangle, Cpu, LineChart, Compass, Flame,
-  Lock, HeartHandshake, Zap, BookOpen, MessageSquare, Award,
+  Lock, HeartHandshake, Zap, Award, ChevronDown, Clock,
+  Smartphone, Eye
 } from "lucide-react";
 import PixCheckoutModal from "./components/PixCheckoutModal";
 
 /* ══════════════════════════════════════════════════
-   STARFIELD BACKGROUND
+   NEOBRUTALISM DESIGN TOKENS & CSS
    ══════════════════════════════════════════════════ */
-function StarfieldBackground() {
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animId;
-    let w, h;
-    const particles = [];
-    const PARTICLE_COUNT = 120;
-    const SYMBOLS = ["?", "!", ".", ",", ";", ":", "á", "é", "ã", "ç", "ê", "ô", "à", "•", "°", "—"];
-    const shootingStars = [];
-    function spawnShootingStar() {
-      shootingStars.push({
-        x: Math.random() * w * 0.8, y: Math.random() * h * 0.4,
-        len: 60 + Math.random() * 80, speed: 4 + Math.random() * 4,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.3,
-        opacity: 0.6 + Math.random() * 0.3, life: 1,
-        decay: 0.008 + Math.random() * 0.008,
-      });
-    }
-    function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-    function init() {
-      resize(); particles.length = 0;
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.12 - 0.03,
-          size: Math.random() * 1.8 + 0.6, opacity: Math.random() * 0.12 + 0.02,
-          type: Math.random() > 0.5 ? "symbol" : "dot",
-          symbol: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)], green: Math.random(),
-        });
-      }
-    }
-    let lastSpawn = 0;
-    function draw(ts) {
-      ctx.clearRect(0, 0, w, h);
-      if (ts - lastSpawn > 2500 + Math.random() * 3500) { spawnShootingStar(); lastSpawn = ts; }
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
-        ctx.globalAlpha = p.opacity;
-        if (p.type === "dot") {
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(16,${80 + Math.floor(p.green * 105)},129,0.6)`; ctx.fill();
-        } else {
-          ctx.fillStyle = `rgba(16,${100 + Math.floor(p.green * 85)},129,0.5)`;
-          ctx.font = `${p.size * 7}px 'Plus Jakarta Sans', monospace`;
-          ctx.fillText(p.symbol, p.x, p.y);
-        }
-      }
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const s = shootingStars[i];
-        s.x += Math.cos(s.angle) * s.speed; s.y += Math.sin(s.angle) * s.speed;
-        s.life -= s.decay;
-        if (s.life <= 0) { shootingStars.splice(i, 1); continue; }
-        const tX = s.x - Math.cos(s.angle) * s.len, tY = s.y - Math.sin(s.angle) * s.len;
-        const grad = ctx.createLinearGradient(tX, tY, s.x, s.y);
-        grad.addColorStop(0, "rgba(16,185,129,0)");
-        grad.addColorStop(0.7, `rgba(16,185,129,${s.opacity * s.life * 0.4})`);
-        grad.addColorStop(1, `rgba(255,255,255,${s.opacity * s.life})`);
-        ctx.globalAlpha = 1; ctx.beginPath(); ctx.moveTo(tX, tY); ctx.lineTo(s.x, s.y);
-        ctx.strokeStyle = grad; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.beginPath(); ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${s.life * 0.8})`; ctx.fill();
-      }
-      ctx.globalAlpha = 1; animId = requestAnimationFrame(draw);
-    }
-    init(); draw();
-    window.addEventListener("resize", resize);
-    return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
-  }, []);
-  return <canvas ref={canvasRef} style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", willChange: "transform" }} />;
+const neoCSS = `
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+:root {
+  --neo-bg: #FAF8F3;
+  --neo-ink: #111827;
+  --neo-emerald: #059669;
+  --neo-mint: #00E599;
+  --neo-mint-soft: #D1FAE5;
+  --neo-yellow: #FEF08A;
+  --neo-yellow-dark: #EAB308;
+  --neo-coral: #FECACA;
+  --neo-blue: #BAE6FD;
+  --neo-purple: #E9D5FF;
 }
 
-/* ══════════════════════════════════════════════════
-   STYLES & TOKENS
-   ══════════════════════════════════════════════════ */
-const ACCENT = "#10B981";
-const ACCENT_SOFT = "#34d399";
-const BG = "#09090b";
-const CARD_BG = "rgba(24, 24, 27, 0.6)";
-
-const pageCSS = `
-@keyframes cosmicShimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
-@keyframes floatIn { 0% { opacity: 0; transform: translateY(28px); } 100% { opacity: 1; transform: translateY(0); } }
-@keyframes neonPulse { 0%,100% { box-shadow: 0 0 24px rgba(16,185,129,0.25); } 50% { box-shadow: 0 0 48px rgba(16,185,129,0.5); } }
-@keyframes orbGlow { 0%,100% { opacity: 0.45; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 0.75; transform: translate(-50%,-50%) scale(1.08); } }
-@keyframes typingDots { 0%,20% { opacity: 0.2; } 50% { opacity: 1; } 80%,100% { opacity: 0.2; } }
-@keyframes progressFill { 0% { width: 0%; } 100% { width: var(--p,72%); } }
-@keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 100% { box-shadow: 0 0 0 16px rgba(16,185,129,0); } }
-@keyframes sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-@keyframes streakFlicker { 0%,100% { filter: drop-shadow(0 0 6px rgba(251,146,60,0.6)); } 50% { filter: drop-shadow(0 0 14px rgba(251,146,60,0.9)); } }
-
-.cosmic-shimmer-btn {
-  background: linear-gradient(110deg, #10B981 0%, #10B981 30%, #34d399 50%, #10B981 70%, #10B981 100%) !important;
-  background-size: 200% 100% !important;
-  animation: cosmicShimmer 3s ease-in-out infinite !important;
-}
-.neon-btn { border: 1px solid rgba(16,185,129,0.4) !important; animation: neonPulse 4s infinite ease-in-out; }
-
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
-.reveal.in { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: .08s; }
-.reveal-delay-2 { transition-delay: .16s; }
-.reveal-delay-3 { transition-delay: .24s; }
-.reveal-delay-4 { transition-delay: .32s; }
-
-.feature-card { transition: all .35s cubic-bezier(.16,1,.3,1); position: relative; overflow: hidden; }
-.feature-card::before {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(16,185,129,0.08), transparent 40%);
-  opacity: 0; transition: opacity .3s;
-}
-.feature-card:hover::before { opacity: 1; }
-.feature-card:hover {
-  border-color: rgba(16,185,129,0.4) !important;
-  transform: translateY(-6px);
-  background: rgba(16,185,129,0.04) !important;
+.neo-card {
+  background: #FFFFFF;
+  border: 2.5px solid #111827;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0px #111827;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.journey-step { transition: all .35s ease; }
-.journey-step:hover { transform: translateY(-4px); border-color: rgba(16,185,129,0.45) !important; }
-
-.glow-orb {
-  position: absolute; width: 600px; height: 600px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, rgba(16,185,129,0) 70%);
-  filter: blur(40px); pointer-events: none; animation: orbGlow 8s ease-in-out infinite;
+.neo-card-interactive:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px #111827;
 }
 
-.typing-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:#10B981; margin: 0 2px; animation: typingDots 1.4s infinite; }
-.typing-dot:nth-child(2){ animation-delay: .2s; }
-.typing-dot:nth-child(3){ animation-delay: .4s; }
-
-.mockup-card {
-  background: linear-gradient(180deg, rgba(24,24,27,0.95), rgba(9,9,11,0.95));
-  border: 1px solid rgba(16,185,129,0.18);
-  border-radius: 18px; padding: 18px; backdrop-filter: blur(12px);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02), 0 0 40px rgba(16,185,129,0.12);
-  position: relative; overflow: hidden;
+.neo-btn-cta {
+  background: #00E599;
+  color: #111827;
+  border: 2.5px solid #111827;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0px #111827;
+  font-weight: 900;
+  font-size: 15.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.15s ease;
+  text-decoration: none;
 }
-.mockup-card::after {
-  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.6), transparent);
-  animation: sweep 3.5s linear infinite;
+.neo-btn-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111827;
+  background: #00F5A0;
 }
-
-.bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
-.bar > i { display:block; height:100%; background: linear-gradient(90deg, #10B981, #34d399); border-radius:999px; animation: progressFill 1.6s cubic-bezier(.16,1,.3,1) forwards; }
-
-.pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; }
-
-.map-node {
-  position: relative; padding: 18px 20px; border-radius: 16px;
-  background: rgba(24,24,27,0.7); border: 1px solid rgba(255,255,255,0.06);
-  display: flex; align-items: center; gap: 14px; transition: all .35s ease;
-}
-.map-node:hover { border-color: rgba(16,185,129,0.45); transform: translateX(4px); }
-.map-connector { width: 2px; height: 28px; background: linear-gradient(180deg, rgba(16,185,129,0.6), rgba(16,185,129,0.1)); margin-left: 32px; }
-
-.cosmic-input:-webkit-autofill,
-.cosmic-input:-webkit-autofill:hover,
-.cosmic-input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0px 1000px rgba(9,9,11,0.95) inset !important;
-  -webkit-text-fill-color: #fff !important;
+.neo-btn-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111827;
 }
 
-@media (max-width: 768px) {
-  .hero-grid { grid-template-columns: 1fr !important; }
-  .hero-mockup-wrap { order: 2; }
-  .pricing-grid { grid-template-columns: 1fr !important; }
-  .pricing-grid > .plan-featured { transform: none !important; }
+.neo-btn-outline {
+  background: #FFFFFF;
+  color: #111827;
+  border: 2.5px solid #111827;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0px #111827;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+.neo-btn-outline:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111827;
+  background: #F3F4F6;
+}
+.neo-btn-outline:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111827;
+}
+
+.neo-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 2px solid #111827;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 2.5px 2.5px 0px #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.neo-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1.5px solid #111827;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #FFFFFF;
+}
+
+.neo-highlight {
+  background: #FEF08A;
+  border: 2px solid #111827;
+  padding: 1px 6px;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #111827;
+  display: inline-block;
+}
+
+@keyframes neoMarquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.neo-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: neoMarquee 28s linear infinite;
+}
+.neo-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.neo-grid-dots {
+  background-image: radial-gradient(#111827 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  opacity: 0.045;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .hero-neo-grid { grid-template-columns: 1fr !important; }
+  .table-neo-grid { grid-template-columns: 1fr !important; }
+  .pricing-neo-grid { grid-template-columns: 1fr !important; }
 }
 `;
 
-if (typeof document !== "undefined" && !document.getElementById("sales-page-styles")) {
+if (typeof document !== "undefined" && !document.getElementById("sales-neobrutalism-css")) {
   const style = document.createElement("style");
-  style.id = "sales-page-styles";
-  style.textContent = pageCSS;
+  style.id = "sales-neobrutalism-css";
+  style.textContent = neoCSS;
   document.head.appendChild(style);
 }
 
 /* ══════════════════════════════════════════════════
-   HOOKS
+   SECTION TITLE (NEOBRUTALIST STYLE)
    ══════════════════════════════════════════════════ */
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, []);
+const SectionTitle = ({ eyebrow, children, subtitle, stickerColor = "#FEF08A" }) => (
+  <div style={{ textAlign: "center", marginBottom: 54, maxWidth: 780, marginLeft: "auto", marginRight: "auto" }}>
+    {eyebrow && (
+      <div style={{ marginBottom: 16 }}>
+        <span className="neo-sticker" style={{ background: stickerColor, color: "#111827" }}>
+          ✦ {eyebrow}
+        </span>
+      </div>
+    )}
+    <h2 style={{
+      fontSize: "clamp(28px, 4.4vw, 44px)",
+      fontWeight: 900,
+      color: "#111827",
+      letterSpacing: "-0.03em",
+      lineHeight: 1.15
+    }}>
+      {children}
+    </h2>
+    {subtitle && (
+      <p style={{
+        fontSize: "clamp(15px, 1.7vw, 17px)",
+        color: "#4B5563",
+        marginTop: 14,
+        lineHeight: 1.6,
+        fontWeight: 500
+      }}>
+        {subtitle}
+      </p>
+    )}
+  </div>
+);
+
+/* ══════════════════════════════════════════════════
+   INTERACTIVE ENGINE PREVIEW (RETRO MOCKUP)
+   ══════════════════════════════════════════════════ */
+function AuraEnginePreview() {
+  const [activeTab, setActiveTab] = useState("redacao");
+  const [selectedOption, setSelectedOption] = useState(2);
+  const [showExplanation, setShowExplanation] = useState(true);
+
+  return (
+    <div style={{ position: "relative" }}>
+      {/* Retro Window Container */}
+      <div className="neo-card" style={{
+        background: "#FFFFFF",
+        padding: 0,
+        overflow: "hidden",
+        boxShadow: "7px 7px 0px #111827"
+      }}>
+        {/* Retro Window Title Bar */}
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "12px 18px",
+          background: "#FEF08A",
+          borderBottom: "2.5px solid #111827"
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#EF4444", border: "1.5px solid #111827", display: "inline-block" }} />
+            <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#FBBF24", border: "1.5px solid #111827", display: "inline-block" }} />
+            <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#10B981", border: "1.5px solid #111827", display: "inline-block" }} />
+            <span style={{ fontSize: 12, fontWeight: 900, color: "#111827", marginLeft: 8, fontFamily: "'Space Grotesk', sans-serif" }}>
+              AURA_OS_v2.5_IFRN.exe
+            </span>
+          </div>
+
+          <span className="neo-tag-pill" style={{ background: "#00E599", color: "#111827", fontWeight: 800 }}>
+            ● IA ATIVA
+          </span>
+        </div>
+
+        {/* Tab Navigation */}
+        <div style={{
+          display: "flex",
+          gap: 6,
+          padding: "10px 14px",
+          background: "#F4F4EE",
+          borderBottom: "2.5px solid #111827"
+        }}>
+          {[
+            { id: "redacao", label: "✍️ Redação OCR", color: "#D1FAE5" },
+            { id: "questoes", label: "🎯 Simulado IFRN", color: "#FEF08A" },
+            { id: "mentor", label: "🧠 Mentor IA", color: "#BAE6FD" }
+          ].map(tab => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  flex: 1,
+                  padding: "9px 12px",
+                  borderRadius: 10,
+                  fontSize: 12.5,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  border: "2px solid #111827",
+                  background: isActive ? tab.color : "#FFFFFF",
+                  color: "#111827",
+                  boxShadow: isActive ? "3px 3px 0px #111827" : "none",
+                  transform: isActive ? "translate(-1px, -1px)" : "none",
+                  transition: "all 0.15s ease"
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Tab Content Panel */}
+        <div style={{ padding: "20px" }}>
+          {activeTab === "redacao" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 900, color: "#111827" }}>
+                    Redação #04 — Desafios da Cidadania no RN
+                  </div>
+                  <div style={{ fontSize: 11.5, color: "#6B7280", display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
+                    <Clock size={12} color="#059669" /> Transcrito da folha manuscrita em 6.8s
+                  </div>
+                </div>
+                <div style={{
+                  padding: "6px 14px", borderRadius: 10,
+                  background: "#00E599", border: "2px solid #111827",
+                  boxShadow: "3px 3px 0px #111827",
+                  display: "flex", alignItems: "baseline", gap: 4
+                }}>
+                  <span style={{ fontSize: 19, fontWeight: 900, color: "#111827" }}>940</span>
+                  <span style={{ fontSize: 11, color: "#111827", fontWeight: 800 }}>/ 1000 pts</span>
+                </div>
+              </div>
+
+              <div style={{
+                background: "#FAF8F3", borderRadius: 12, padding: "12px 14px",
+                border: "2px solid #111827", fontSize: 13, lineHeight: 1.6, color: "#1F2937"
+              }}>
+                <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.06em", color: "#059669", fontWeight: 900, marginBottom: 4 }}>
+                  Trecho Analisado (§ 2):
+                </div>
+                "É imperioso destacar que a educação técnica constitui um veículo primordial para a inclusão produtiva.{" "}
+                <span style={{
+                  background: "#FEF08A", color: "#111827",
+                  padding: "2px 6px", borderRadius: 4, border: "1.5px solid #111827", fontWeight: 700
+                }}>
+                  Outrossim, no contexto potiguar,
+                </span>{" "}
+                a interiorização dos Institutos Federais fomenta a igualdade de oportunidades."
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                {[
+                  { label: "Tema & Tipologia (C1)", score: "280/300", pct: 93 },
+                  { label: "Coesão & Coerência (C2)", score: "280/300", pct: 93 },
+                  { label: "Norma Padrão (C3)", score: "380/400", pct: 95 },
+                  { label: "Assertividade Argumentativa", score: "96/100", pct: 96 }
+                ].map(c => (
+                  <div key={c.label} style={{
+                    background: "#FFFFFF", padding: "10px", borderRadius: 10,
+                    border: "2px solid #111827", boxShadow: "2px 2px 0px #111827"
+                  }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>
+                      <span style={{ color: "#4B5563" }}>{c.label}</span>
+                      <span style={{ color: "#059669", fontWeight: 900 }}>{c.score}</span>
+                    </div>
+                    <div style={{ height: 7, background: "#E5E7EB", borderRadius: 4, overflow: "hidden", border: "1px solid #111827" }}>
+                      <div style={{ height: "100%", width: `${c.pct}%`, background: "#00E599" }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{
+                display: "flex", gap: 10, alignItems: "flex-start",
+                padding: "12px 14px", borderRadius: 12,
+                background: "#D1FAE5", border: "2px solid #111827",
+                boxShadow: "3px 3px 0px #111827"
+              }}>
+                <Sparkles size={18} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
+                <div style={{ fontSize: 12.5, color: "#064E3B", lineHeight: 1.5 }}>
+                  <strong style={{ color: "#111827" }}>Feedback AURA IA:</strong> Excelente repertório conectando o IFRN ao desenvolvimento regional. Seu conectivo interparágrafo garantiu pontuação máxima no Critério 2.
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "questoes" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
+                <span className="neo-sticker" style={{ background: "#D1FAE5", fontSize: 11 }}>
+                  IFRN OFICIAL • QUESTÃO 16
+                </span>
+                <span style={{ fontSize: 11.5, color: "#6B7280", fontWeight: 600 }}>Sintaxe e Conjunções</span>
+              </div>
+
+              <div style={{ fontSize: 13.5, color: "#111827", lineHeight: 1.55, fontWeight: 600 }}>
+                No período: <em style={{ background: "#FEF08A", padding: "1px 4px", border: "1px solid #111827" }}>"Ainda que o cronograma seja exigente, a dedicação diária consolida a aprovação"</em>, a oração destacada possui valor circunstancial de:
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {[
+                  { text: "a) Proporção temporal em relação à oração principal.", id: 0 },
+                  { text: "b) Causa determinante para o alcance do resultado.", id: 1 },
+                  { text: "c) Concessão, indicando fato que não impede o efeito principal.", id: 2, correct: true },
+                  { text: "d) Finalidade pretendida pelo sujeito da ação.", id: 3 },
+                ].map((opt) => {
+                  const isSelected = selectedOption === opt.id;
+                  return (
+                    <div
+                      key={opt.id}
+                      onClick={() => setSelectedOption(opt.id)}
+                      style={{
+                        padding: "10px 14px",
+                        borderRadius: 10,
+                        fontSize: 12.5,
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        background: isSelected
+                          ? (opt.correct ? "#D1FAE5" : "#FECACA")
+                          : "#FFFFFF",
+                        border: "2px solid #111827",
+                        boxShadow: isSelected ? "3px 3px 0px #111827" : "1.5px 1.5px 0px #111827",
+                        color: "#111827",
+                        fontWeight: isSelected ? 800 : 500,
+                        transition: "all 0.15s"
+                      }}
+                    >
+                      <span>{opt.text}</span>
+                      {isSelected && opt.correct && (
+                        <span style={{ display: "flex", alignItems: "center", gap: 4, color: "#059669", fontSize: 11.5, fontWeight: 900 }}>
+                          <CheckCircle size={14} /> Correto
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {showExplanation && (
+                <div style={{
+                  padding: "10px 14px", borderRadius: 10,
+                  background: "#BAE6FD", border: "2px solid #111827",
+                  fontSize: 12, color: "#0C4A6E", lineHeight: 1.5,
+                  boxShadow: "2.5px 2.5px 0px #111827"
+                }}>
+                  <strong style={{ color: "#111827" }}>⚡ Explicação do Gabarito:</strong> A locução <em>"Ainda que"</em> introduz oração subordinada adverbial concessiva. Padrão direto da banca IFRN.
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "mentor" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, paddingBottom: 10, borderBottom: "2px solid #111827" }}>
+                <div style={{ width: 38, height: 38, borderRadius: 10, background: "#00E599", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "2px 2px 0px #111827" }}>
+                  <Brain size={20} color="#111827" />
+                </div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 900, color: "#111827" }}>AURA Mentor Virtual</div>
+                  <div style={{ fontSize: 11, color: "#059669", fontWeight: 700 }}>Personalizado para o Edital IFRN</div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <div style={{
+                  alignSelf: "flex-end", maxWidth: "85%",
+                  padding: "10px 14px", borderRadius: "14px 14px 2px 14px",
+                  background: "#FEF08A", border: "2px solid #111827",
+                  fontSize: 12.5, color: "#111827", fontWeight: 600,
+                  boxShadow: "2.5px 2.5px 0px #111827"
+                }}>
+                  "AURA, fiz o simulado e errei 3 questões de crase. O que devo priorizar hoje?"
+                </div>
+
+                <div style={{
+                  alignSelf: "flex-start", maxWidth: "90%",
+                  padding: "12px 16px", borderRadius: "14px 14px 14px 2px",
+                  background: "#D1FAE5", border: "2px solid #111827",
+                  fontSize: 12.5, color: "#064E3B", lineHeight: 1.5,
+                  boxShadow: "2.5px 2.5px 0px #111827"
+                }}>
+                  Identifiquei que sua dúvida ocorre em <strong>regência antes de pronomes demonstrativos</strong>. Preparei uma lista rápida de 10 exercícios da banca IFRN com resolução comentada.
+                </div>
+              </div>
+
+              <div style={{
+                display: "flex", alignItems: "center", justifyContent: "space-between",
+                padding: "10px 14px", background: "#FAF8F3", borderRadius: 12,
+                border: "2px solid #111827", boxShadow: "3px 3px 0px #111827"
+              }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <Flame size={22} color="#EA580C" />
+                  <div>
+                    <div style={{ fontSize: 12.5, fontWeight: 900, color: "#111827" }}>Sequência de 14 Dias</div>
+                    <div style={{ fontSize: 11, color: "#6B7280" }}>Nível 4 • Aluno Top (+1.250 XP)</div>
+                  </div>
+                </div>
+                <span className="neo-sticker" style={{ background: "#FEF08A", fontSize: 11 }}>
+                  +15% RETENÇÃO
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Window Footer Status */}
+        <div style={{
+          padding: "9px 18px",
+          background: "#F4F4EE",
+          borderTop: "2.5px solid #111827",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          fontSize: 11.5,
+          fontWeight: 700,
+          color: "#4B5563"
+        }}>
+          <span>✦ 100% Alinhado ao Edital IFRN</span>
+          <span style={{ color: "#059669" }}>✓ Mobile, Tablet e PC</span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /* ══════════════════════════════════════════════════
-   COMPONENTS
+   COMPARISON MATRIX (NEOBRUTALIST STYLE)
    ══════════════════════════════════════════════════ */
+const ComparisonSection = () => (
+  <section style={{ padding: "90px 24px", position: "relative" }}>
+    <div style={{ maxWidth: 1060, margin: "0 auto" }}>
+      <SectionTitle
+        eyebrow="Comparativo Real"
+        stickerColor="#FEF08A"
+        subtitle="Por que os métodos antigos cansam e como a Plataforma AURA encurta sua rota até a aprovação."
+      >
+        Método Tradicional vs. <span className="neo-highlight">Plataforma AURA</span>
+      </SectionTitle>
 
-const SectionTitle = ({ children, subtitle, eyebrow }) => (
-  <div className="reveal" style={{ textAlign: "center", marginBottom: 56, maxWidth: 720, marginLeft: "auto", marginRight: "auto" }}>
-    {eyebrow && (
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 100, background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)", marginBottom: 16 }}>
-        <Sparkles size={12} color={ACCENT} />
-        <span style={{ fontSize: 11, fontWeight: 700, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.08em" }}>{eyebrow}</span>
+      <div className="neo-card" style={{
+        overflow: "hidden",
+        boxShadow: "6px 6px 0px #111827",
+        background: "#FFFFFF"
+      }}>
+        <div style={{ overflowX: "auto" }}>
+          <div style={{ minWidth: 640 }}>
+            {/* Table Header */}
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "1.1fr 1fr 1.2fr",
+              padding: "16px 22px",
+              background: "#111827",
+              color: "#FFFFFF",
+              fontWeight: 900,
+              fontSize: 13.5
+            }}>
+              <div>Critério de Preparação</div>
+              <div style={{ color: "#FCA5A5", display: "flex", alignItems: "center", gap: 6 }}>
+                ✕ Cursinhos e PDFs Antigos
+              </div>
+              <div style={{ color: "#00E599", display: "flex", alignItems: "center", gap: 6 }}>
+                ✓ Plataforma AURA (IFRN)
+              </div>
+            </div>
+
+            {/* Rows */}
+            {[
+              {
+                crit: "Correção de Redação",
+                bad: "De 7 a 15 dias de espera por uma nota genérica e sem explicação dos erros.",
+                good: "Correção instantânea em menos de 10s com nota detalhada pelos 4 critérios oficiais do IFRN."
+              },
+              {
+                crit: "Envio de Redações",
+                bad: "Obriga digitação no computador, que não treina o formato real manuscrito da prova.",
+                good: "AURA Vision OCR: tire foto da sua folha escrita à mão. A IA lê sua caligrafia perfeitamente."
+              },
+              {
+                crit: "Foco no Edital Potiguar",
+                bad: "Conteúdo genérico feito para o ENEM ou vestibulares do sul, fora da matriz do IFRN.",
+                good: "100% desenhada para a banca do Exame de Seleção do IFRN com questões reais comentadas."
+              },
+              {
+                crit: "Diagnóstico de Fraquezas",
+                bad: "Você estuda sem rumo e só descobre suas falhas no dia do exame oficial.",
+                good: "Radar de competências que aponta onde você perde pontos e gera treinos focados."
+              },
+              {
+                crit: "Custo & Acesso",
+                bad: "Mensalidades caras de R$ 250 a R$ 400 cobradas todos os meses.",
+                good: "Acesso total por parcela única sem mensalidade a partir de R$ 29,90 via Pix."
+              }
+            ].map((row, idx) => (
+              <div
+                key={row.crit}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.1fr 1fr 1.2fr",
+                  padding: "18px 22px",
+                  borderBottom: idx < 4 ? "2px solid #111827" : "none",
+                  background: idx % 2 === 0 ? "#FFFFFF" : "#FAF8F3",
+                  fontSize: 13,
+                  lineHeight: 1.5,
+                  alignItems: "center"
+                }}
+              >
+                <div style={{ fontWeight: 800, color: "#111827" }}>{row.crit}</div>
+                <div style={{ color: "#4B5563", paddingRight: 14, display: "flex", gap: 6, alignItems: "flex-start" }}>
+                  <span style={{ color: "#DC2626", fontWeight: 900 }}>✕</span>
+                  <span>{row.bad}</span>
+                </div>
+                <div style={{
+                  background: "#D1FAE5", border: "1.5px solid #111827",
+                  borderRadius: 10, padding: "8px 12px",
+                  display: "flex", gap: 6, alignItems: "flex-start",
+                  boxShadow: "2px 2px 0px #111827"
+                }}>
+                  <CheckCircle size={15} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span style={{ color: "#064E3B", fontWeight: 700 }}>{row.good}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    )}
-    <h2 style={{ fontSize: "clamp(28px, 4.5vw, 42px)", fontWeight: 900, color: "#fff", letterSpacing: "-0.025em", lineHeight: 1.15 }}>{children}</h2>
-    {subtitle && <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", marginTop: 14, lineHeight: 1.6 }}>{subtitle}</p>}
-    <div style={{ width: 60, height: 3, background: `linear-gradient(90deg, ${ACCENT}, ${ACCENT_SOFT})`, margin: "20px auto 0", borderRadius: 10, boxShadow: `0 0 20px ${ACCENT}` }}></div>
-  </div>
+    </div>
+  </section>
 );
 
-const FeatureCard = ({ icon: Icon, title, description, delay = 0 }) => {
-  const ref = useRef(null);
-  return (
-    <div
-      ref={ref}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-      }}
-      className={`feature-card reveal reveal-delay-${delay}`}
-      style={{
-        background: CARD_BG, border: "1px solid rgba(255,255,255,0.06)", borderRadius: 18,
-        padding: 26, display: "flex", flexDirection: "column", gap: 14, backdropFilter: "blur(12px)",
-      }}
-    >
-      <div style={{ width: 48, height: 48, borderRadius: 12, background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <Icon size={24} color={ACCENT} />
+/* ══════════════════════════════════════════════════
+   BENTO GRID FEATURES (NEOBRUTALIST STYLE)
+   ══════════════════════════════════════════════════ */
+const BentoGridSection = () => (
+  <section style={{ padding: "90px 24px", position: "relative", background: "#FAF8F3" }}>
+    <div style={{ maxWidth: 1140, margin: "0 auto" }}>
+      <SectionTitle
+        eyebrow="Arquitetura AURA"
+        stickerColor="#D1FAE5"
+        subtitle="Quatro pilares tecnológicos de alta conversão criados para colocar seu nome na lista do IFRN."
+      >
+        A ciência por trás da sua aprovação
+      </SectionTitle>
+
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+        gap: 24
+      }}>
+        {/* Card 1: Vision OCR */}
+        <div className="neo-card neo-card-interactive" style={{
+          padding: 30, background: "#FFFFFF",
+          display: "flex", flexDirection: "column", justifyContent: "space-between"
+        }}>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
+              <div style={{ width: 48, height: 48, borderRadius: 12, background: "#00E599", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 3px 0px #111827" }}>
+                <Eye size={24} color="#111827" />
+              </div>
+              <span className="neo-sticker" style={{ background: "#FEF08A" }}>NOVIDADE</span>
+            </div>
+            <h3 style={{ fontSize: 22, fontWeight: 900, color: "#111827", marginBottom: 10 }}>
+              AURA Vision OCR: Redação no Papel
+            </h3>
+            <p style={{ fontSize: 14.5, color: "#4B5563", lineHeight: 1.6 }}>
+              No dia do IFRN você vai escrever a caneta. Na Plataforma AURA você também treina no papel: tire uma foto da folha e nossa IA reconhece sua caligrafia, transcreve e pontua pelos critérios da banca.
+            </p>
+          </div>
+
+          <div style={{
+            marginTop: 24, padding: "10px 14px", borderRadius: 10,
+            background: "#D1FAE5", border: "2px solid #111827",
+            boxShadow: "2.5px 2.5px 0px #111827",
+            display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, fontWeight: 800, color: "#064E3B"
+          }}>
+            <span>✓ Leitura de caligrafia real</span>
+            <span>⚡ Resultado em 8 segundos</span>
+          </div>
+        </div>
+
+        {/* Card 2: Simulados Preditivos */}
+        <div className="neo-card neo-card-interactive" style={{
+          padding: 30, background: "#FFFFFF",
+          display: "flex", flexDirection: "column", justifyContent: "space-between"
+        }}>
+          <div>
+            <div style={{ width: 48, height: 48, borderRadius: 12, background: "#FEF08A", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 3px 0px #111827", marginBottom: 18 }}>
+              <Target size={24} color="#111827" />
+            </div>
+            <h3 style={{ fontSize: 22, fontWeight: 900, color: "#111827", marginBottom: 10 }}>
+              Simulados Preditivos IFRN
+            </h3>
+            <p style={{ fontSize: 14.5, color: "#4B5563", lineHeight: 1.6 }}>
+              Exercícios adaptados ao histórico de provas anteriores. Algoritmo preditivo que calibra a dificuldade conforme seu índice de acertos por assunto do edital.
+            </p>
+          </div>
+
+          <div style={{
+            marginTop: 24, padding: "10px 14px", borderRadius: 10,
+            background: "#FEF08A", border: "2px solid #111827",
+            boxShadow: "2.5px 2.5px 0px #111827",
+            fontSize: 12, fontWeight: 800, color: "#111827"
+          }}>
+            ✦ +10 anos de provas com resolução comentada
+          </div>
+        </div>
+
+        {/* Card 3: Radar de Fraquezas */}
+        <div className="neo-card neo-card-interactive" style={{
+          padding: 30, background: "#FFFFFF",
+          display: "flex", flexDirection: "column", justifyContent: "space-between"
+        }}>
+          <div>
+            <div style={{ width: 48, height: 48, borderRadius: 12, background: "#BAE6FD", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 3px 0px #111827", marginBottom: 18 }}>
+              <LineChart size={24} color="#111827" />
+            </div>
+            <h3 style={{ fontSize: 22, fontWeight: 900, color: "#111827", marginBottom: 10 }}>
+              Radar Contínuo de Erros
+            </h3>
+            <p style={{ fontSize: 14.5, color: "#4B5563", lineHeight: 1.6 }}>
+              Descubra se seus erros decorrem de crase, concordância ou tipologia antes que isso custe pontos na prova oficial. A plataforma ajusta seus exercícios automaticamente.
+            </p>
+          </div>
+
+          <div style={{
+            marginTop: 24, padding: "10px 14px", borderRadius: 10,
+            background: "#BAE6FD", border: "2px solid #111827",
+            boxShadow: "2.5px 2.5px 0px #111827",
+            fontSize: 12, fontWeight: 800, color: "#0C4A6E"
+          }}>
+            🎯 Foco cirúrgico onde você realmente precisa
+          </div>
+        </div>
+
+        {/* Card 4: Mobile First */}
+        <div className="neo-card neo-card-interactive" style={{
+          padding: 30, background: "#FFFFFF",
+          display: "flex", flexDirection: "column", justifyContent: "space-between"
+        }}>
+          <div>
+            <div style={{ width: 48, height: 48, borderRadius: 12, background: "#E9D5FF", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "3px 3px 0px #111827", marginBottom: 18 }}>
+              <Smartphone size={24} color="#111827" />
+            </div>
+            <h3 style={{ fontSize: 22, fontWeight: 900, color: "#111827", marginBottom: 10 }}>
+              100% Mobile First
+            </h3>
+            <p style={{ fontSize: 14.5, color: "#4B5563", lineHeight: 1.6 }}>
+              Estude no celular, tablet ou notebook. Sem necessidade de instalar aplicativos pesados: tudo abre instantaneamente no navegador com sincronização automática do progresso.
+            </p>
+          </div>
+
+          <div style={{
+            marginTop: 24, padding: "10px 14px", borderRadius: 10,
+            background: "#E9D5FF", border: "2px solid #111827",
+            boxShadow: "2.5px 2.5px 0px #111827",
+            fontSize: 12, fontWeight: 800, color: "#581C87"
+          }}>
+            ⚡ Carregamento ultrarrápido em qualquer aparelho
+          </div>
+        </div>
       </div>
-      <h3 style={{ fontSize: 18, fontWeight: 700, color: "#fff" }}>{title}</h3>
-      <p style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.6 }}>{description}</p>
     </div>
+  </section>
+);
+
+/* ══════════════════════════════════════════════════
+   GUARANTEE SECTION (NEOBRUTALIST STYLE)
+   ══════════════════════════════════════════════════ */
+const GuaranteeSection = () => (
+  <section style={{ padding: "40px 24px 60px", position: "relative" }}>
+    <div className="neo-card" style={{
+      maxWidth: 860, margin: "0 auto",
+      background: "#FEF08A",
+      padding: "36px 40px",
+      boxShadow: "7px 7px 0px #111827",
+      display: "flex", alignItems: "center", gap: 28, flexWrap: "wrap"
+    }}>
+      <div style={{
+        width: 76, height: 76, borderRadius: "50%",
+        background: "#00E599", border: "2.5px solid #111827",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        boxShadow: "4px 4px 0px #111827", flexShrink: 0
+      }}>
+        <ShieldCheck size={42} color="#111827" />
+      </div>
+      <div style={{ flex: 1, minWidth: 260 }}>
+        <div style={{ marginBottom: 6 }}>
+          <span className="neo-sticker" style={{ background: "#FFFFFF", fontSize: 11 }}>
+            RISCO ZERO PARA VOCÊ
+          </span>
+        </div>
+        <h3 style={{ fontSize: 24, fontWeight: 900, color: "#111827", marginBottom: 8 }}>
+          Garantia Blindada de 7 Dias
+        </h3>
+        <p style={{ fontSize: 14.5, color: "#1F2937", lineHeight: 1.6, fontWeight: 600 }}>
+          Experimente a Plataforma AURA por uma semana inteira. Envie redações manuscritas, faça simulados e teste o mentor. Se você não sentir uma evolução evidente nos seus estudos para o IFRN, devolvemos 100% do seu investimento. Sem burocracia.
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
+/* ══════════════════════════════════════════════════
+   FAQ SECTION (NEOBRUTALIST ACCORDION)
+   ══════════════════════════════════════════════════ */
+const FaqSection = ({ openFaq, setOpenFaq }) => {
+  const faqs = [
+    {
+      q: "Como funciona a correção de redação por inteligência artificial?",
+      a: "Nossa IA foi calibrada especificamente com a grade e os 4 critérios oficiais do Exame de Seleção do IFRN. Você pode digitar seu texto ou simplesmente tirar uma foto da folha manuscrita. Em segundos, o sistema gera sua nota com detalhamento por competência, aponta desvios de norma padrão e sugere reescritas aprimoradas."
+    },
+    {
+      q: "A plataforma cobre todo o edital oficial de Língua Portuguesa do IFRN?",
+      a: "Sim, 100% do edital! Todos os tópicos de Interpretação e Gêneros Textuais, Fonologia, Classes de Palavras, Sintaxe do Período Simples e Composto, Pontuação, Regência, Crase e Produção Textual nos modelos cobrados pela banca."
+    },
+    {
+      q: "O pagamento é uma mensalidade ou taxa única?",
+      a: "Taxa única! Você não paga nenhuma mensalidade recorrente nem taxas extras. Você faz o pagamento via Pix com aprovação imediata e tem acesso liberado para sua preparação rumo ao IFRN."
+    },
+    {
+      q: "Posso estudar pelo celular ou tablet?",
+      a: "Com certeza! Toda a interface foi projetada no padrão mobile-first. Você resolve questões, tira dúvidas com o mentor e envia fotos das suas redações direto da câmera do seu smartphone."
+    },
+    {
+      q: "Como recebo o acesso após a confirmação do Pix?",
+      a: "A ativação é 100% automatizada e imediata. Assim que o pagamento via Pix é registrado pelo sistema do Asaas, seu painel é liberado na hora e você já pode começar seus estudos."
+    },
+    {
+      q: "E se eu tiver dúvidas durante a utilização?",
+      a: "Você conta com suporte direto da nossa equipe e com o AURA Mentor Virtual dentro da plataforma para tirar dúvidas teóricas 24 horas por dia."
+    }
+  ];
+
+  return (
+    <section style={{ padding: "80px 24px 100px", position: "relative" }}>
+      <div style={{ maxWidth: 840, margin: "0 auto" }}>
+        <SectionTitle
+          eyebrow="Tire Suas Dúvidas"
+          stickerColor="#BAE6FD"
+          subtitle="Tudo o que você precisa saber antes de iniciar sua preparação rumo ao IFRN."
+        >
+          Perguntas Frequentes
+        </SectionTitle>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          {faqs.map((f, i) => {
+            const isOpen = openFaq === i;
+            return (
+              <div
+                key={f.q}
+                onClick={() => setOpenFaq(isOpen ? null : i)}
+                className="neo-card"
+                style={{
+                  background: isOpen ? "#FAF8F3" : "#FFFFFF",
+                  padding: "20px 24px",
+                  cursor: "pointer",
+                  boxShadow: isOpen ? "6px 6px 0px #111827" : "3.5px 3.5px 0px #111827"
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+                  <span style={{ fontSize: 16, fontWeight: 900, color: "#111827" }}>
+                    {f.q}
+                  </span>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: 8,
+                    background: isOpen ? "#00E599" : "#F3F4F6",
+                    border: "2px solid #111827",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    flexShrink: 0,
+                    boxShadow: "2px 2px 0px #111827",
+                    transform: isOpen ? "rotate(180deg)" : "none",
+                    transition: "transform 0.2s ease"
+                  }}>
+                    <ChevronDown size={18} color="#111827" />
+                  </div>
+                </div>
+                {isOpen && (
+                  <p style={{
+                    fontSize: 14.5, color: "#374151", lineHeight: 1.65,
+                    marginTop: 14, paddingTop: 14, borderTop: "2px solid #111827",
+                    fontWeight: 500
+                  }}>
+                    {f.a}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 
-/* Mockup elements that suggest a real product */
-const HeroMockup = () => (
-  <div className="hero-mockup-wrap reveal reveal-delay-2" style={{ display: "flex", flexDirection: "column", gap: 14, position: "relative" }}>
-    {/* AI correcting essay */}
-    <div className="mockup-card">
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(16,185,129,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Brain size={14} color={ACCENT} />
-          </div>
-          <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#fff" }}>Corretor AURA IA</div>
-            <div style={{ fontSize: 10, color: "rgba(255,255,255,0.4)" }}>Analisando sua redação<span className="typing-dot" /><span className="typing-dot" /><span className="typing-dot" /></div>
-          </div>
-        </div>
-        <span className="pill" style={{ background: "rgba(16,185,129,0.12)", color: ACCENT }}><CheckCircle size={10} /> 920/1000</span>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 8 }}>
-        {[
-          { l: "Coesão", v: 88 },
-          { l: "Argumentação", v: 92 },
-          { l: "Gramática", v: 95 },
-          { l: "Proposta", v: 90 },
-        ].map((c, i) => (
-          <div key={c.l}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: "rgba(255,255,255,0.55)", marginBottom: 4 }}>
-              <span>{c.l}</span><span style={{ color: ACCENT, fontWeight: 700 }}>{c.v}%</span>
-            </div>
-            <div className="bar"><i style={{ "--p": `${c.v}%` }} /></div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Question */}
-    <div className="mockup-card">
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-        <span className="pill" style={{ background: "rgba(16,185,129,0.12)", color: ACCENT }}>Questão 14 / 30</span>
-        <span className="pill" style={{ background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.6)" }}>Sintaxe</span>
-      </div>
-      <div style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", lineHeight: 1.5, marginBottom: 10 }}>
-        Assinale a alternativa em que a oração subordinada exerce função de <span style={{ color: ACCENT, fontWeight: 700 }}>objeto direto</span>:
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        {["a) Espero que ele venha.", "b) Saiu quando amanheceu.", "c) Estudo porque quero."].map((t, i) => (
-          <div key={t} style={{
-            padding: "8px 10px", borderRadius: 10, fontSize: 11,
-            background: i === 0 ? "rgba(16,185,129,0.12)" : "rgba(255,255,255,0.03)",
-            border: i === 0 ? "1px solid rgba(16,185,129,0.4)" : "1px solid rgba(255,255,255,0.05)",
-            color: i === 0 ? ACCENT_SOFT : "rgba(255,255,255,0.6)",
-            display: "flex", justifyContent: "space-between", alignItems: "center"
-          }}>
-            <span>{t}</span>
-            {i === 0 && <CheckCircle size={12} />}
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Streak */}
-    <div className="mockup-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <Flame size={26} color="#fb923c" style={{ animation: "streakFlicker 2s infinite" }} />
-        <div>
-          <div style={{ fontSize: 13, fontWeight: 800, color: "#fff" }}>14 dias seguidos</div>
-          <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)" }}>Sequência ativa · +120 XP hoje</div>
-        </div>
-      </div>
-      <div style={{ display: "flex", gap: 4 }}>
-        {[1, 1, 1, 1, 1, 1, 0].map((d, i) => (
-          <div key={i} style={{
-            width: 14, height: 14, borderRadius: 4,
-            background: d ? "linear-gradient(135deg, #10B981, #34d399)" : "rgba(255,255,255,0.06)",
-            boxShadow: d ? "0 0 8px rgba(16,185,129,0.5)" : "none"
-          }} />
-        ))}
-      </div>
-    </div>
-  </div>
-);
-
+/* ══════════════════════════════════════════════════
+   MAIN SALES PAGE COMPONENT
+   ══════════════════════════════════════════════════ */
 export default function SalesPage({ onLoginClick, onAccessDashboard, session, userPlan, isActive }) {
   const [loading] = useState(null);
   const [showPixModal, setShowPixModal] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState(null);
-
-  useReveal();
+  const [openFaq, setOpenFaq] = useState(null);
 
   const handleBuy = (planType) => {
     setSelectedPlan(planType);
@@ -361,419 +893,554 @@ export default function SalesPage({ onLoginClick, onAccessDashboard, session, us
   const scrollPlanos = () => document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <div style={{ background: BG, color: "#fff", minHeight: "100vh", position: "relative", fontFamily: "'Plus Jakarta Sans', sans-serif", overflowX: "hidden" }}>
-      <StarfieldBackground />
+    <div style={{
+      background: "#FAF8F3",
+      color: "#111827",
+      minHeight: "100vh",
+      position: "relative",
+      fontFamily: "'Plus Jakarta Sans', sans-serif",
+      overflowX: "hidden"
+    }}>
+      {/* Background Dots Texture */}
+      <div className="neo-grid-dots" />
 
-      {/* Ambient glow orbs */}
-      <div className="glow-orb" style={{ top: "10%", left: "10%" }} />
-      <div className="glow-orb" style={{ top: "60%", right: "5%", animationDelay: "2s" }} />
-
-      {/* Navbar */}
-      <nav className="nav-sales nav-top-bar" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: "rgba(6,8,12,0.85)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(255,255,255,0.08)", height: 74, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 24px" }}>
+      {/* NAVBAR */}
+      <nav style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+        background: "#FAF8F3",
+        borderBottom: "2.5px solid #111827",
+        height: 74, display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "0 24px",
+        boxShadow: "0 4px 0px rgba(17,24,39,0.06)"
+      }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <img src={logoTopadoNew} alt="Plataforma AURA — Português para o IFRN" style={{ height: 48, objectFit: "contain", cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
+          <img
+            src={logoTopadoNew}
+            alt="Plataforma AURA — Português para o IFRN"
+            style={{ height: 46, objectFit: "contain", cursor: "pointer" }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          />
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           {session ? (
             <>
               {isActive ? (
-                <button onClick={onAccessDashboard} style={{ padding: "10px 22px", borderRadius: 10, background: ACCENT, color: "#000", fontWeight: 800, border: "none", cursor: "pointer", fontSize: 14 }}>Meu Painel</button>
+                <button onClick={onAccessDashboard} className="neo-btn-cta" style={{ padding: "9px 20px", fontSize: 13.5 }}>
+                  Meu Painel
+                </button>
               ) : (
-                <span style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>Aguardando ativação...</span>
+                <span style={{ fontSize: 13, color: "#6B7280", fontWeight: 700 }}>Aguardando ativação...</span>
               )}
-              <button onClick={handleLogout} style={{ color: "rgba(255,255,255,0.4)", fontWeight: 600, background: "none", border: "none", cursor: "pointer", fontSize: 13 }}>Sair</button>
+              <button onClick={handleLogout} style={{ color: "#6B7280", fontWeight: 700, background: "none", border: "none", cursor: "pointer", fontSize: 13 }}>
+                Sair
+              </button>
             </>
           ) : (
-            <button onClick={onLoginClick} style={{ color: "rgba(255,255,255,0.8)", fontWeight: 700, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", padding: "8px 18px", borderRadius: 10, cursor: "pointer", fontSize: 14, transition: "all .2s" }}>Já tenho acesso</button>
+            <button onClick={onLoginClick} className="neo-btn-outline" style={{ padding: "8px 18px", fontSize: 13.5 }}>
+              Já tenho acesso
+            </button>
           )}
         </div>
       </nav>
 
-      {/* HERO */}
-      <section style={{ paddingTop: 130, paddingBottom: 80, padding: "130px 24px 80px", position: "relative", zIndex: 1 }}>
-        <div className="hero-grid" style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1.05fr 0.95fr", gap: 56, alignItems: "center" }}>
-          <div className="reveal">
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 100, background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.25)", marginBottom: 24 }}>
-              <Cpu size={14} color={ACCENT} />
-              <span style={{ fontSize: 11, fontWeight: 700, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.08em" }}>IA + Treino + Evolução</span>
+      {/* HERO SECTION */}
+      <section style={{ paddingTop: 130, paddingBottom: 70, padding: "130px 24px 70px", position: "relative", zIndex: 1 }}>
+        <div className="hero-neo-grid" style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1.08fr 0.92fr", gap: 52, alignItems: "center" }}>
+          <div>
+            {/* Sticker Pill */}
+            <div style={{ marginBottom: 20 }}>
+              <span className="neo-sticker" style={{ background: "#00E599" }}>
+                ⚡ NOVO: INTELIGÊNCIA ARTIFICIAL ADAPTATIVA IFRN 2025
+              </span>
             </div>
-            <h1 style={{ fontSize: "clamp(34px, 5.8vw, 60px)", fontWeight: 900, lineHeight: 1.08, letterSpacing: "-0.03em", marginBottom: 18 }}>
-              Passe no IFRN com uma{" "}
-              <span style={{
-                background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_SOFT})`,
-                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-                textShadow: "0 0 40px rgba(16,185,129,0.4)"
-              }}>preparação inteligente.</span>
+
+            <h1 style={{
+              fontSize: "clamp(34px, 5.2vw, 58px)",
+              fontWeight: 900,
+              lineHeight: 1.08,
+              letterSpacing: "-0.035em",
+              color: "#111827",
+              marginBottom: 20
+            }}>
+              Passe no IFRN com a preparação mais{" "}
+              <span className="neo-highlight" style={{ background: "#FEF08A" }}>
+                inteligente do RN.
+              </span>
             </h1>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", marginBottom: 20, fontSize: 13, color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>
-              <Sparkles size={14} color={ACCENT} /> IA + treino personalizado + método de evolução
-            </div>
-            <p style={{ fontSize: "clamp(15px, 1.6vw, 17px)", color: "rgba(255,255,255,0.6)", lineHeight: 1.65, marginBottom: 32, maxWidth: 560 }}>
-              Uma plataforma criada para transformar seus estudos em uma jornada guiada: pratique questões, evolua sua redação, acompanhe seu progresso e treine exatamente o que você precisa dominar.
+
+            <p style={{
+              fontSize: "clamp(15px, 1.65vw, 17.5px)",
+              color: "#4B5563",
+              lineHeight: 1.68,
+              marginBottom: 32,
+              maxWidth: 580,
+              fontWeight: 500
+            }}>
+              A primeira plataforma potiguar que combina <strong>correção de redação manuscrita por OCR</strong>, simulados com estilo da banca oficial e mentoria diária para você dominar Língua Portuguesa.
             </p>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 28 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginBottom: 32 }}>
               {(!session || !isActive) ? (
-                <button onClick={scrollPlanos} className="cosmic-shimmer-btn neon-btn" style={{ padding: "16px 30px", borderRadius: 14, color: "#000", fontWeight: 800, fontSize: 15, border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10 }}>
-                  Quero começar minha preparação <ArrowRight size={18} />
+                <button onClick={scrollPlanos} className="neo-btn-cta" style={{ padding: "16px 32px" }}>
+                  Garantir Minha Vaga com Desconto <ArrowRight size={18} />
                 </button>
               ) : (
-                <button onClick={onAccessDashboard} style={{ padding: "16px 30px", borderRadius: 14, background: ACCENT, color: "#000", fontWeight: 800, fontSize: 15, border: "none", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10 }}>
+                <button onClick={onAccessDashboard} className="neo-btn-cta" style={{ padding: "16px 32px" }}>
                   Acessar Plataforma <ArrowRight size={18} />
                 </button>
               )}
               {!session && (
-                <button onClick={onLoginClick} style={{ padding: "16px 30px", borderRadius: 14, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontWeight: 700, fontSize: 15, cursor: "pointer" }}>
-                  Já tenho acesso
+                <button onClick={onLoginClick} className="neo-btn-outline" style={{ padding: "16px 26px" }}>
+                  Já sou aluno
                 </button>
               )}
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, maxWidth: 540 }}>
-              {[
-                "Preparação focada no IFRN",
-                "Questões geradas por IA",
-                "Correção inteligente de redação",
-                "Método de evolução diária",
-              ].map(t => (
-                <div key={t} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "rgba(255,255,255,0.7)" }}>
-                  <CheckCircle size={14} color={ACCENT} /> {t}
-                </div>
-              ))}
+            {/* Micro Social Proof Bar */}
+            <div style={{
+              display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14,
+              paddingTop: 18, borderTop: "2px solid #111827"
+            }}>
+              <span className="neo-tag-pill" style={{ background: "#FEF08A" }}>
+                ★ 4.9/5 estrelas (alunos RN)
+              </span>
+              <span className="neo-tag-pill" style={{ background: "#D1FAE5" }}>
+                ✓ +1.400 redações corrigidas
+              </span>
+              <span className="neo-tag-pill" style={{ background: "#BAE6FD" }}>
+                ⚡ 100% Edital IFRN
+              </span>
             </div>
           </div>
 
-          <HeroMockup />
+          {/* Retro Window Mockup */}
+          <AuraEnginePreview />
         </div>
       </section>
 
-      {/* DOR / EMOCIONAL */}
-      <section style={{ padding: "90px 24px", background: "rgba(255,255,255,0.012)", position: "relative", zIndex: 1 }}>
+      {/* TICKER MARQUEE */}
+      <div className="neo-ticker" style={{
+        background: "#111827",
+        color: "#00E599",
+        borderTop: "2.5px solid #111827",
+        borderBottom: "2.5px solid #111827",
+        padding: "14px 0",
+        overflow: "hidden",
+        whiteSpace: "nowrap"
+      }}>
+        <div className="neo-ticker-track">
+          {[
+            "✦ EXAME DE SELEÇÃO IFRN",
+            "⚡ REDAÇÃO NOTA MÁXIMA",
+            "✦ AURA VISION OCR CALIGRÁFICO",
+            "⚡ QUESTÕES OFICIAIS COMENTADAS",
+            "✦ SINTAXE, MORFOLOGIA E INTERPRETAÇÃO",
+            "⚡ SIMULADOS PREDITIVOS",
+            "✦ EXAME DE SELEÇÃO IFRN",
+            "⚡ REDAÇÃO NOTA MÁXIMA",
+            "✦ AURA VISION OCR CALIGRÁFICO",
+            "⚡ QUESTÕES OFICIAIS COMENTADAS",
+          ].map((item, idx) => (
+            <span key={idx} style={{ margin: "0 22px", fontSize: 13.5, fontWeight: 900, letterSpacing: "0.06em" }}>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* DOR / O PROBLEMA REAL */}
+      <section style={{ padding: "90px 24px", position: "relative" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <SectionTitle eyebrow="O problema real" subtitle="Antes de mostrar a solução, precisamos olhar para o que trava a maioria dos alunos.">
-            Você não precisa estudar <span style={{ color: "#f87171" }}>mais.</span><br />
-            Precisa estudar <span style={{ color: ACCENT }}>certo.</span>
+          <SectionTitle
+            eyebrow="O problema real"
+            stickerColor="#FECACA"
+            subtitle="Antes de apresentar a solução, precisamos encarar o que trava 90% dos candidatos."
+          >
+            Você não precisa estudar <span className="neo-highlight" style={{ background: "#FECACA" }}>mais horas.</span><br />
+            Precisa estudar com o <span className="neo-highlight" style={{ background: "#00E599" }}>método certo.</span>
           </SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 22 }}>
             {[
-              { q: "Estuda muito e sente que não evolui?", d: "Horas decorando sem ver nota subir.", i: AlertTriangle },
-              { q: "Decora regras mas trava na prova?", d: "Sabe a teoria, mas perde nas alternativas.", i: XCircle },
-              { q: "Não sabe o que estudar primeiro?", d: "Sem direção, o tempo passa e a ansiedade cresce.", i: Compass },
-            ].map((c, i) => (
-              <div key={c.q} className={`feature-card reveal reveal-delay-${i + 1}`} style={{
-                padding: 26, background: "rgba(239,68,68,0.03)", border: "1px solid rgba(239,68,68,0.12)", borderRadius: 18,
+              { q: "Estuda muito e não vê a nota subir?", d: "Passa semanas decorando regras soltas sem entender a lógica de cobrança da banca IFRN.", c: "#FECACA" },
+              { q: "Trava na hora de fazer a redação?", d: "Não sabe como estruturar a proposta de intervenção e perde preciosos pontos na norma padrão.", c: "#FEF08A" },
+              { q: "Fica perdido sem saber o que priorizar?", d: "Sem direcionamento, o tempo até o exame passa rápido e a ansiedade só aumenta.", c: "#BAE6FD" },
+            ].map((card, i) => (
+              <div key={card.q} className="neo-card neo-card-interactive" style={{
+                padding: 26, background: "#FFFFFF",
+                display: "flex", flexDirection: "column", gap: 12
               }}>
-                <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}>
-                  <c.i size={20} color="#f87171" />
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: card.c, border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "2.5px 2.5px 0px #111827" }}>
+                  <AlertTriangle size={22} color="#111827" />
                 </div>
-                <h4 style={{ color: "#fff", fontSize: 17, fontWeight: 700, marginBottom: 8 }}>{c.q}</h4>
-                <p style={{ fontSize: 13.5, color: "rgba(255,255,255,0.5)", lineHeight: 1.6 }}>{c.d}</p>
+                <h4 style={{ color: "#111827", fontSize: 18, fontWeight: 900 }}>{card.q}</h4>
+                <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.6 }}>{card.d}</p>
               </div>
             ))}
           </div>
-          <div className="reveal reveal-delay-4" style={{ marginTop: 40, textAlign: "center", padding: 28, background: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.25)", borderRadius: 20, maxWidth: 760, marginLeft: "auto", marginRight: "auto" }}>
-            <p style={{ fontSize: 17, fontWeight: 700, color: "#fff", lineHeight: 1.5 }}>
-              A <span style={{ color: ACCENT }}>Plataforma AURA</span> transforma sua preparação em um caminho claro e vitorioso para o IFRN.
+
+          <div className="neo-card" style={{
+            marginTop: 40, textAlign: "center", padding: 26,
+            background: "#D1FAE5", boxShadow: "5px 5px 0px #111827",
+            maxWidth: 780, marginLeft: "auto", marginRight: "auto"
+          }}>
+            <p style={{ fontSize: 17, fontWeight: 900, color: "#064E3B", lineHeight: 1.5 }}>
+              A <span style={{ color: "#111827", textDecoration: "underline" }}>Plataforma AURA</span> foi desenhada para eliminar o estresse e transformar sua rotina em uma trilha previsível até a vaga.
             </p>
           </div>
         </div>
       </section>
 
-      {/* JORNADA */}
-      <section style={{ padding: "100px 24px", position: "relative", zIndex: 1 }}>
+      {/* COMPARATIVO REAL */}
+      <ComparisonSection />
+
+      {/* BENTO GRID: IA & PILARES */}
+      <BentoGridSection />
+
+      {/* JORNADA ATÉ A APROVAÇÃO */}
+      <section style={{ padding: "90px 24px", position: "relative", background: "#FAF8F3" }}>
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <SectionTitle eyebrow="Sua jornada" subtitle="Uma trilha guiada do primeiro diagnóstico até o dia da prova.">
+          <SectionTitle
+            eyebrow="Sua Trilha"
+            stickerColor="#FEF08A"
+            subtitle="Um roteiro claro do primeiro diagnóstico até a comemoração do seu nome na lista do IFRN."
+          >
             Sua jornada até a aprovação no IFRN
           </SectionTitle>
 
-          <div style={{ display: "flex", flexDirection: "column", maxWidth: 640, margin: "0 auto" }}>
+          <div style={{ display: "flex", flexDirection: "column", maxWidth: 680, margin: "0 auto" }}>
             {[
-              { n: "01", t: "Diagnóstico inicial", d: "Descubra seus pontos fracos com uma avaliação personalizada.", i: Compass },
-              { n: "02", t: "Treino personalizado", d: "Receba atividades adaptadas ao seu nível e necessidades.", i: Target },
-              { n: "03", t: "Evolução diária", d: "Mantenha sua sequência de estudos e veja seu progresso.", i: LineChart },
-              { n: "04", t: "Preparação final", d: "Chegue na prova pronto, treinado e com confiança.", i: Trophy },
-            ].map((s, i, arr) => (
-              <React.Fragment key={s.n}>
-                <div className={`map-node reveal reveal-delay-${(i % 4) + 1}`}>
+              { n: "01", t: "Diagnóstico Inicial", d: "Mapeie seus pontos fracos com simulado nivelador focado no IFRN.", c: "#FEF08A", i: Compass },
+              { n: "02", t: "Treino Personalizado", d: "Receba exercícios calibrados exatamente onde você precisa evoluir.", c: "#BAE6FD", i: Target },
+              { n: "03", t: "Evolução Diária & Redação", d: "Escreva na folha, envie foto e receba feedback em segundos.", c: "#00E599", i: LineChart },
+              { n: "04", t: "Preparação Final & Posse da Vaga", d: "Chegue no dia da prova com tranquilidade, velocidade e confiança.", c: "#E9D5FF", i: Trophy },
+            ].map((step, idx, arr) => (
+              <React.Fragment key={step.n}>
+                <div className="neo-card neo-card-interactive" style={{
+                  padding: "18px 22px",
+                  display: "flex", alignItems: "center", gap: 16,
+                  background: "#FFFFFF",
+                  boxShadow: "4px 4px 0px #111827"
+                }}>
                   <div style={{
-                    width: 56, height: 56, borderRadius: 14, flexShrink: 0,
-                    background: "linear-gradient(135deg, rgba(16,185,129,0.2), rgba(16,185,129,0.05))",
-                    border: "1px solid rgba(16,185,129,0.35)",
-                    display: "flex", alignItems: "center", justifyContent: "center", position: "relative",
+                    width: 52, height: 52, borderRadius: 14, flexShrink: 0,
+                    background: step.c, border: "2px solid #111827",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    boxShadow: "2.5px 2.5px 0px #111827", position: "relative"
                   }}>
-                    <s.i size={22} color={ACCENT} />
-                    <div style={{ position: "absolute", top: -8, right: -8, fontSize: 10, fontWeight: 800, color: ACCENT, background: BG, border: "1px solid rgba(16,185,129,0.4)", padding: "2px 6px", borderRadius: 8 }}>{s.n}</div>
+                    <step.i size={24} color="#111827" />
+                    <span style={{
+                      position: "absolute", top: -8, right: -8,
+                      background: "#111827", color: "#FFFFFF",
+                      fontSize: 10, fontWeight: 900, padding: "2px 6px", borderRadius: 6
+                    }}>
+                      {step.n}
+                    </span>
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: "#fff", marginBottom: 4 }}>{s.t}</div>
-                    <div style={{ fontSize: 13, color: "rgba(255,255,255,0.55)" }}>{s.d}</div>
+                    <div style={{ fontSize: 16.5, fontWeight: 900, color: "#111827", marginBottom: 3 }}>
+                      {step.t}
+                    </div>
+                    <div style={{ fontSize: 13.5, color: "#4B5563" }}>
+                      {step.d}
+                    </div>
                   </div>
-                  <ChevronRight size={18} color={ACCENT} style={{ opacity: 0.6 }} />
+                  <ChevronRight size={20} color="#111827" />
                 </div>
-                {i < arr.length - 1 && <div className="map-connector" />}
+                {idx < arr.length - 1 && (
+                  <div style={{ width: 3, height: 26, background: "#111827", marginLeft: 38 }} />
+                )}
               </React.Fragment>
             ))}
           </div>
         </div>
       </section>
 
-      {/* IA SECTION */}
-      <section style={{ padding: "100px 24px", background: "rgba(16,185,129,0.025)", position: "relative", zIndex: 1, borderTop: "1px solid rgba(255,255,255,0.04)", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+      {/* MAPA DO EDITAL */}
+      <section style={{ padding: "90px 24px", position: "relative" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <SectionTitle eyebrow="Inteligência artificial" subtitle="A IA da Plataforma AURA trabalha com você todos os dias.">
-            Seu professor particular,<br />disponível todos os dias.
-          </SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
-            <FeatureCard delay={1} icon={Brain} title="IA Corretora" description="Envie sua redação e receba uma análise detalhada baseada nos critérios do IFRN." />
-            <FeatureCard delay={2} icon={Sparkles} title="IA Questões" description="Milhares de exercícios adaptados para o seu nível, gerados em tempo real." />
-            <FeatureCard delay={3} icon={Compass} title="IA Estudos" description="Organize sua rotina e saiba sempre qual é o próximo passo da sua jornada." />
-          </div>
-        </div>
-      </section>
-
-      {/* MAPA DE APRENDIZADO */}
-      <section style={{ padding: "100px 24px", position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <SectionTitle eyebrow="Mapa do conteúdo" subtitle="Todo o edital organizado em uma trilha lógica até a aprovação.">
+          <SectionTitle
+            eyebrow="Edital Mapeado"
+            stickerColor="#BAE6FD"
+            subtitle="Todo o edital oficial de Língua Portuguesa organizado em módulos mastigados."
+          >
             Conteúdo completo do edital
           </SectionTitle>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20, marginBottom: 40 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginBottom: 36 }}>
             {[
-              { i: FileText, t: "Interpretação", topics: ["Gêneros", "Tipologia", "Coesão"] },
-              { i: Volume2, t: "Fonologia", topics: ["Acentuação", "Sílaba tônica"] },
-              { i: Puzzle, t: "Formação", topics: ["Derivação", "Composição"] },
-              { i: BookMarked, t: "Classes de Palavras", topics: ["Verbos", "Pronomes", "Conjunções"] },
-              { i: Network, t: "Sintaxe", topics: ["Concordância", "Subordinadas"] },
-              { i: PenLine, t: "Ortografia & Redação", topics: ["Crase", "Pontuação", "Redação"] },
-            ].map((m, i) => (
-              <div key={m.t} className={`feature-card reveal reveal-delay-${(i % 4) + 1}`} style={{
-                background: CARD_BG, border: "1px solid rgba(255,255,255,0.06)", borderRadius: 16,
-                padding: 22, display: "flex", flexDirection: "column", gap: 12,
+              { i: FileText, t: "Interpretação e Tipologia", topics: ["Gêneros Textuais", "Tipologia", "Coesão & Coerência"] },
+              { i: Volume2, t: "Fonologia & Ortografia", topics: ["Acentuação Gráfica", "Novo Acordo", "Sílaba Tônica"] },
+              { i: Puzzle, t: "Morfologia e Estrutura", topics: ["Formação de Palavras", "Derivação", "Composição"] },
+              { i: BookMarked, t: "Classes de Palavras", topics: ["Verbos", "Pronomes", "Conjunções", "Preposições"] },
+              { i: Network, t: "Sintaxe do Período", topics: ["Termos da Oração", "Orações Subordinadas", "Concordância"] },
+              { i: PenLine, t: "Redação & Pontuação", topics: ["Crase", "Pontuação", "Proposta de Intervenção"] },
+            ].map((m) => (
+              <div key={m.t} className="neo-card neo-card-interactive" style={{
+                padding: 22, background: "#FFFFFF",
+                display: "flex", flexDirection: "column", gap: 12
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: 10, background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <m.i size={18} color={ACCENT} />
+                  <div style={{ width: 42, height: 42, borderRadius: 10, background: "#D1FAE5", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "2px 2px 0px #111827" }}>
+                    <m.i size={20} color="#111827" />
                   </div>
-                  <h4 style={{ fontSize: 16, fontWeight: 700, color: "#fff" }}>{m.t}</h4>
+                  <h4 style={{ fontSize: 16, fontWeight: 900, color: "#111827" }}>{m.t}</h4>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {m.topics.map(t => (
-                    <span key={t} style={{ fontSize: 11, padding: "3px 9px", borderRadius: 6, background: "rgba(255,255,255,0.04)", color: "rgba(255,255,255,0.5)" }}>{t}</span>
+                  {m.topics.map(topic => (
+                    <span key={topic} className="neo-tag-pill" style={{ fontSize: 11.5 }}>
+                      {topic}
+                    </span>
                   ))}
                 </div>
               </div>
             ))}
           </div>
-
-          {/* Caminho visual */}
-          <div className="reveal" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 12, padding: 24, background: "rgba(16,185,129,0.04)", border: "1px dashed rgba(16,185,129,0.3)", borderRadius: 18 }}>
-            {["Interpretação", "Gramática", "Sintaxe", "Redação", "Aprovação"].map((t, i, arr) => (
-              <React.Fragment key={t}>
-                <span style={{
-                  padding: "8px 16px", borderRadius: 100, fontSize: 13, fontWeight: 700,
-                  background: i === arr.length - 1 ? `linear-gradient(135deg, ${ACCENT}, ${ACCENT_SOFT})` : "rgba(255,255,255,0.05)",
-                  color: i === arr.length - 1 ? "#000" : "#fff",
-                  border: i === arr.length - 1 ? "none" : "1px solid rgba(255,255,255,0.1)",
-                  boxShadow: i === arr.length - 1 ? `0 0 24px ${ACCENT}` : "none"
-                }}>{t}</span>
-                {i < arr.length - 1 && <ChevronRight size={16} color={ACCENT} />}
-              </React.Fragment>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* PROVA SOCIAL */}
-      <section style={{ padding: "100px 24px", background: "rgba(255,255,255,0.012)", position: "relative", zIndex: 1 }}>
+      {/* PROVA SOCIAL / DEPOIMENTOS */}
+      <section style={{ padding: "90px 24px", position: "relative", background: "#FAF8F3" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <SectionTitle eyebrow="Comunidade" subtitle="Alunos reais construindo a aprovação dia após dia.">
-            Alunos que estão construindo<br />sua aprovação
+          <SectionTitle
+            eyebrow="Comunidade Potiguar"
+            stickerColor="#FEF08A"
+            subtitle="Alunos reais do Rio Grande do Norte construindo a aprovação dia após dia."
+          >
+            Alunos que estão construindo sua aprovação
           </SectionTitle>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 22 }}>
             {[
-              { n: "Mariana S.", c: "Natal · RN", q: "Em duas semanas eu já sentia evolução. A IA corrigindo minha redação foi um divisor de águas.", r: 5 },
-              { n: "João P.", c: "Mossoró · RN", q: "Eu não sabia por onde começar. A trilha me deu direção e nunca mais parei de estudar.", r: 5 },
-              { n: "Ana L.", c: "Parnamirim · RN", q: "O simulado me fez sentir que já tinha feito a prova antes. Cheguei muito mais confiante.", r: 5 },
-            ].map((d, i) => (
-              <div key={d.n} className={`feature-card reveal reveal-delay-${i + 1}`} style={{
-                background: CARD_BG, border: "1px solid rgba(255,255,255,0.06)", borderRadius: 18,
-                padding: 26, display: "flex", flexDirection: "column", gap: 14, backdropFilter: "blur(12px)",
+              { n: "Mariana S.", c: "Natal · RN", q: "Em duas semanas eu já sentia evolução real. A IA corrigindo minha redação manuscrita na hora foi um divisor de águas.", tag: "Aprovada IFRN CNAT" },
+              { n: "João P.", c: "Mossoró · RN", q: "Eu não sabia por onde começar a estudar sintaxe. A trilha guiada me deu foco e nunca mais perdi tempo.", tag: "Simulados 90%+" },
+              { n: "Ana L.", c: "Parnamirim · RN", q: "O simulado no estilo do IFRN me fez sentir que já tinha feito a prova antes. Cheguei muito mais confiante.", tag: "Redação Nota 950" },
+            ].map((dep) => (
+              <div key={dep.n} className="neo-card neo-card-interactive" style={{
+                padding: 26, background: "#FFFFFF",
+                display: "flex", flexDirection: "column", gap: 14
               }}>
-                <div style={{ display: "flex", gap: 2 }}>
-                  {Array.from({ length: d.r }).map((_, j) => <Star key={j} size={14} color="#fbbf24" fill="#fbbf24" />)}
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ display: "flex", gap: 2 }}>
+                    {[1, 2, 3, 4, 5].map(j => <Star key={j} size={15} color="#111827" fill="#FEF08A" />)}
+                  </div>
+                  <span className="neo-tag-pill" style={{ background: "#FEF08A", fontSize: 11 }}>
+                    {dep.tag}
+                  </span>
                 </div>
-                <p style={{ fontSize: 14, color: "rgba(255,255,255,0.75)", lineHeight: 1.6, fontStyle: "italic" }}>"{d.q}"</p>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: "auto", paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-                  <div style={{ width: 36, height: 36, borderRadius: "50%", background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_SOFT})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#000", fontWeight: 800, fontSize: 13 }}>
-                    {d.n.charAt(0)}
+                <p style={{ fontSize: 14.5, color: "#1F2937", lineHeight: 1.6, fontStyle: "italic", fontWeight: 500 }}>
+                  "{dep.q}"
+                </p>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: "auto", paddingTop: 14, borderTop: "2px solid #111827" }}>
+                  <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#00E599", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, color: "#111827", boxShadow: "2px 2px 0px #111827" }}>
+                    {dep.n.charAt(0)}
                   </div>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>{d.n}</div>
-                    <div style={{ fontSize: 11, color: "rgba(255,255,255,0.45)" }}>{d.c}</div>
+                    <div style={{ fontSize: 14, fontWeight: 900, color: "#111827" }}>{dep.n}</div>
+                    <div style={{ fontSize: 12, color: "#6B7280" }}>{dep.c}</div>
                   </div>
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="reveal" style={{ display: "flex", justifyContent: "center", gap: 32, flexWrap: "wrap", marginTop: 40, opacity: 0.7 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}><Users size={16} color={ACCENT} /><span style={{ fontSize: 13 }}>Validado por alunos do RN</span></div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}><Star size={16} color="#fbbf24" fill="#fbbf24" /><span style={{ fontSize: 13 }}>4.9/5 avaliação média</span></div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}><Trophy size={16} color={ACCENT} /><span style={{ fontSize: 13 }}>Método validado por ciência</span></div>
           </div>
         </div>
       </section>
 
       {/* PLANOS */}
-      <section id="planos" style={{ padding: "100px 24px", position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 980, margin: "0 auto" }}>
-          <SectionTitle eyebrow="Comece hoje" subtitle="Garanta sua vaga antes do próximo reajuste.">
+      <section id="planos" style={{ padding: "90px 24px", position: "relative" }}>
+        <div style={{ maxWidth: 940, margin: "0 auto" }}>
+          <SectionTitle
+            eyebrow="Comece Hoje"
+            stickerColor="#00E599"
+            subtitle="Garanta sua vaga com desconto especial de lançamento antes do próximo lote."
+          >
             Escolha sua preparação
           </SectionTitle>
 
-          <div className="pricing-grid" style={{
+          <div className="pricing-neo-grid" style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
             gap: 28,
-            maxWidth: 820, margin: "0 auto", alignItems: "stretch",
+            alignItems: "stretch"
           }}>
-            {/* Básico */}
-            <div className="reveal reveal-delay-1" style={{
-              background: CARD_BG, border: "1px solid rgba(255,255,255,0.06)", borderRadius: 22,
-              padding: 34, display: "flex", flexDirection: "column", backdropFilter: "blur(12px)",
+            {/* Plano Básico */}
+            <div className="neo-card" style={{
+              padding: 34, background: "#FFFFFF",
+              display: "flex", flexDirection: "column",
+              boxShadow: "5px 5px 0px #111827"
             }}>
-              <h3 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6 }}>Plano Básico</h3>
-              <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13.5, marginBottom: 22 }}>Para quem quer começar a estudar com método.</p>
-              <div style={{ marginBottom: 26 }}>
+              <div style={{ marginBottom: 6 }}>
+                <span className="neo-sticker" style={{ background: "#F3F4F6", fontSize: 11 }}>
+                  INICIANTE
+                </span>
+              </div>
+              <h3 style={{ fontSize: 24, fontWeight: 900, color: "#111827", marginBottom: 6 }}>Plano Básico</h3>
+              <p style={{ color: "#6B7280", fontSize: 14, marginBottom: 22 }}>Para quem quer começar a estudar os módulos com método.</p>
+
+              <div style={{ marginBottom: 26, paddingBottom: 20, borderBottom: "2px solid #111827" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-                  <span style={{ fontSize: 18, fontWeight: 700, color: ACCENT }}>R$</span>
-                  <span style={{ fontSize: 44, fontWeight: 900, color: "#fff" }}>29,90</span>
+                  <span style={{ fontSize: 20, fontWeight: 900, color: "#111827" }}>R$</span>
+                  <span style={{ fontSize: 46, fontWeight: 900, color: "#111827" }}>29,90</span>
                 </div>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32, flex: 1 }}>
-                {[
-                  { ok: true, t: "Acesso aos módulos do edital" },
-                  { ok: false, t: "IA Corretora ilimitada" },
-                  { ok: false, t: "Simulados completos" },
-                  { ok: false, t: "Banco de questões com IA" },
-                  { ok: false, t: "Rotina de estudos IA" },
-                ].map(f => (
-                  <div key={f.t} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, color: f.ok ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.3)" }}>
-                    {f.ok ? <CheckCircle size={16} color={ACCENT} /> : <XCircle size={16} color="rgba(255,255,255,0.2)" />}
-                    <span style={{ textDecoration: f.ok ? "none" : "line-through" }}>{f.t}</span>
-                  </div>
-                ))}
-              </div>
-              {isActive && (userPlan === 'basico' || userPlan === 'completo') ? (
-                <button onClick={onAccessDashboard} style={{ width: "100%", padding: "15px", borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontWeight: 700, cursor: "pointer" }}>
-                  Já adquirido
-                </button>
-              ) : (
-                <button onClick={() => handleBuy('basico')} disabled={loading !== null} style={{ width: "100%", padding: "15px", borderRadius: 12, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", fontWeight: 700, cursor: "pointer", transition: "all .2s" }}>
-                  Começar básico
-                </button>
-              )}
-            </div>
-
-            {/* Completo */}
-            <div className="reveal reveal-delay-2 plan-featured" style={{
-              background: "linear-gradient(180deg, rgba(16,185,129,0.18) 0%, rgba(9,9,11,0.4) 100%)",
-              border: "1px solid rgba(16,185,129,0.45)", borderRadius: 22, padding: 34,
-              display: "flex", flexDirection: "column", backdropFilter: "blur(12px)",
-              position: "relative", transform: "scale(1.04)",
-              boxShadow: "0 30px 60px rgba(0,0,0,0.5), 0 0 50px rgba(16,185,129,0.18)",
-            }}>
-              <div style={{ position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)", background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_SOFT})`, color: "#000", padding: "5px 14px", borderRadius: 100, fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", whiteSpace: "nowrap", boxShadow: `0 0 24px ${ACCENT}` }}>
-                Mais escolhido pelos aprovados
-              </div>
-
-              <h3 style={{ fontSize: 22, fontWeight: 800, marginBottom: 6, marginTop: 4 }}>Plano Completo</h3>
-              <p style={{ color: ACCENT, fontSize: 13, fontWeight: 700, marginBottom: 22 }}>Tudo o que você precisa para passar.</p>
-
-              <div style={{ marginBottom: 26 }}>
-                <span style={{ fontSize: 16, color: "rgba(255,255,255,0.35)", textDecoration: "line-through", display: "block", marginBottom: 2 }}>R$ 197</span>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-                  <span style={{ fontSize: 18, fontWeight: 700, color: ACCENT }}>R$</span>
-                  <span style={{ fontSize: 48, fontWeight: 900, color: "#fff" }}>59,90</span>
-                </div>
-                <span className="pill" style={{ marginTop: 8, background: "rgba(16,185,129,0.15)", color: ACCENT }}>
-                  <Zap size={11} /> Oferta de lançamento
+                <span style={{ fontSize: 12, color: "#4B5563", fontWeight: 700, display: "block", marginTop: 4 }}>
+                  Pagamento único via Pix • Sem mensalidades
                 </span>
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32, flex: 1 }}>
                 {[
-                  "Acesso completo ao edital",
-                  "IA Corretora ilimitada",
-                  "Simulados completos",
-                  "Banco de questões com IA",
-                  "Trilha personalizada",
-                  "Correção de redação",
-                ].map(t => (
-                  <div key={t} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, color: "rgba(255,255,255,0.85)" }}>
-                    <CheckCircle size={16} color={ACCENT} /> <span>{t}</span>
+                  { ok: true, t: "Acesso aos módulos teóricos do edital" },
+                  { ok: true, t: "Banco de questões comentadas" },
+                  { ok: false, t: "IA Corretora de Redação Ilimitada" },
+                  { ok: false, t: "AURA Vision OCR (redações no papel)" },
+                  { ok: false, t: "Simulados adaptativos IFRN" },
+                  { ok: false, t: "Mentor Virtual de Estudos 24h" },
+                ].map(item => (
+                  <div key={item.t} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, color: item.ok ? "#111827" : "#9CA3AF" }}>
+                    {item.ok ? <CheckCircle size={16} color="#059669" /> : <XCircle size={16} color="#D1D5DB" />}
+                    <span style={{ textDecoration: item.ok ? "none" : "line-through", fontWeight: item.ok ? 700 : 500 }}>{item.t}</span>
+                  </div>
+                ))}
+              </div>
+
+              {isActive && (userPlan === 'basico' || userPlan === 'completo') ? (
+                <button onClick={onAccessDashboard} className="neo-btn-outline" style={{ width: "100%", padding: "15px" }}>
+                  Já adquirido
+                </button>
+              ) : (
+                <button onClick={() => handleBuy('basico')} disabled={loading !== null} className="neo-btn-outline" style={{ width: "100%", padding: "15px" }}>
+                  Começar com Básico
+                </button>
+              )}
+            </div>
+
+            {/* Plano Completo (Featured) */}
+            <div className="neo-card" style={{
+              padding: 34, background: "#D1FAE5",
+              display: "flex", flexDirection: "column",
+              position: "relative",
+              boxShadow: "8px 8px 0px #111827",
+              transform: "translate(-2px, -2px)"
+            }}>
+              <div style={{
+                position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)",
+                background: "#00E599", color: "#111827",
+                border: "2px solid #111827",
+                padding: "6px 16px", borderRadius: 999,
+                fontSize: 11.5, fontWeight: 900, textTransform: "uppercase",
+                letterSpacing: "0.06em", whiteSpace: "nowrap",
+                boxShadow: "3px 3px 0px #111827"
+              }}>
+                ✦ MAIS ESCOLHIDO PELOS APROVADOS
+              </div>
+
+              <div style={{ marginTop: 8, marginBottom: 6 }}>
+                <span className="neo-sticker" style={{ background: "#FEF08A", fontSize: 11 }}>
+                  RECOMENDADO
+                </span>
+              </div>
+              <h3 style={{ fontSize: 24, fontWeight: 900, color: "#111827", marginBottom: 6 }}>Plano Completo</h3>
+              <p style={{ color: "#065F46", fontSize: 14, fontWeight: 700, marginBottom: 22 }}>Tudo o que você precisa para garantir sua vaga.</p>
+
+              <div style={{ marginBottom: 26, paddingBottom: 20, borderBottom: "2px solid #111827" }}>
+                <span style={{ fontSize: 15, color: "#6B7280", textDecoration: "line-through", display: "block", marginBottom: 2, fontWeight: 700 }}>
+                  R$ 197
+                </span>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
+                  <span style={{ fontSize: 20, fontWeight: 900, color: "#111827" }}>R$</span>
+                  <span style={{ fontSize: 50, fontWeight: 900, color: "#111827" }}>59,90</span>
+                </div>
+                <span style={{ fontSize: 12, color: "#064E3B", fontWeight: 800, display: "block", marginTop: 4 }}>
+                  Pagamento único via Pix • Acesso total até a prova
+                </span>
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 32, flex: 1 }}>
+                {[
+                  "Acesso completo a todos os módulos do edital",
+                  "IA Corretora de Redação Ilimitada",
+                  "AURA Vision OCR (redações manuscritas)",
+                  "Simulados com estilo e tempo de prova IFRN",
+                  "Radar de fraquezas e pontos cegos",
+                  "Mentor Virtual de Estudos 24 horas",
+                  "Garantia blindada de 7 dias (risco zero)",
+                ].map(text => (
+                  <div key={text} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, color: "#111827", fontWeight: 700 }}>
+                    <CheckCircle size={16} color="#059669" style={{ flexShrink: 0 }} />
+                    <span>{text}</span>
                   </div>
                 ))}
               </div>
 
               {isActive && userPlan === 'completo' ? (
-                <button onClick={onAccessDashboard} style={{ width: "100%", padding: "15px", borderRadius: 12, background: ACCENT, color: "#000", fontWeight: 800, border: "none", cursor: "pointer" }}>
+                <button onClick={onAccessDashboard} className="neo-btn-cta" style={{ width: "100%", padding: "16px" }}>
                   Plano Ativo
                 </button>
               ) : (
-                <button onClick={() => handleBuy('completo')} disabled={loading !== null} className="cosmic-shimmer-btn" style={{ width: "100%", padding: "15px", borderRadius: 12, color: "#000", fontWeight: 800, border: "none", cursor: "pointer", fontSize: 15 }}>
-                  {userPlan === 'basico' ? "Fazer Upgrade" : "Quero começar agora"}
+                <button onClick={() => handleBuy('completo')} disabled={loading !== null} className="neo-btn-cta" style={{ width: "100%", padding: "16px" }}>
+                  {userPlan === 'basico' ? "Fazer Upgrade Agora" : "Quero Garantir Meu Acesso Completo"}
                 </button>
               )}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="reveal" style={{ marginTop: 56, textAlign: "center" }}>
-            <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 13.5, marginBottom: 8 }}>Valor promocional por tempo limitado</p>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#f87171", fontSize: 12.5, fontWeight: 600 }}>
-              <AlertTriangle size={14} /> O preço será reajustado nas próximas turmas
-            </div>
+      {/* GARANTIA */}
+      <GuaranteeSection />
+
+      {/* FAQ */}
+      <FaqSection openFaq={openFaq} setOpenFaq={setOpenFaq} />
+
+      {/* TRUST BADGES BAR */}
+      <section style={{ padding: "40px 24px 70px", position: "relative" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
+            {[
+              { i: Lock, t: "Pagamento 100% Seguro", d: "Processado e criptografado via Asaas." },
+              { i: Zap, t: "Liberação Automática", d: "Acesso liberado imediatamente via Pix." },
+              { i: HeartHandshake, t: "Suporte da Equipe", d: "Atendimento direto para tirar dúvidas." },
+              { i: Award, t: "Método Validado", d: "Construído exclusivamente para o IFRN." },
+            ].map((item) => (
+              <div key={item.t} className="neo-card" style={{
+                padding: 18, background: "#FFFFFF",
+                display: "flex", alignItems: "center", gap: 12,
+                boxShadow: "3px 3px 0px #111827"
+              }}>
+                <div style={{ width: 40, height: 40, borderRadius: 10, background: "#FEF08A", border: "2px solid #111827", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <item.i size={20} color="#111827" />
+                </div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 900, color: "#111827" }}>{item.t}</div>
+                  <div style={{ fontSize: 11.5, color: "#6B7280", marginTop: 2 }}>{item.d}</div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* TRUST */}
-      <section style={{ padding: "60px 24px 80px", position: "relative", zIndex: 1 }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
-          {[
-            { i: Lock, t: "Pagamento seguro", d: "Processamento criptografado via Asaas." },
-            { i: Zap, t: "Acesso imediato", d: "Liberação automática após confirmação." },
-            { i: HeartHandshake, t: "Suporte humano", d: "Tire dúvidas direto com a equipe." },
-            { i: Award, t: "Método validado", d: "Construído para o estilo do IFRN." },
-          ].map((b, i) => (
-            <div key={b.t} className={`reveal reveal-delay-${(i % 4) + 1}`} style={{
-              padding: 20, background: CARD_BG, border: "1px solid rgba(255,255,255,0.05)", borderRadius: 14,
-              display: "flex", alignItems: "center", gap: 12,
-            }}>
-              <div style={{ width: 38, height: 38, borderRadius: 10, background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <b.i size={18} color={ACCENT} />
-              </div>
-              <div>
-                <div style={{ fontSize: 13.5, fontWeight: 700, color: "#fff" }}>{b.t}</div>
-                <div style={{ fontSize: 11.5, color: "rgba(255,255,255,0.5)", marginTop: 2 }}>{b.d}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer style={{ padding: "64px 24px", borderTop: "1px solid rgba(255,255,255,0.06)", textAlign: "center", position: "relative", zIndex: 1 }}>
-        <img src={logoTopadoNew} alt="Plataforma AURA" style={{ height: 42, opacity: 0.9, marginBottom: 20, objectFit: "contain" }} />
-        <p style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
-          <strong style={{ color: "#fff" }}>Plataforma AURA — Português para o IFRN</strong><br />
+      {/* FOOTER */}
+      <footer style={{
+        padding: "60px 24px",
+        background: "#111827",
+        color: "#FFFFFF",
+        borderTop: "3px solid #111827",
+        textAlign: "center"
+      }}>
+        <img
+          src={logoTopadoNew}
+          alt="Plataforma AURA"
+          style={{ height: 44, opacity: 0.95, marginBottom: 18, objectFit: "contain" }}
+        />
+        <p style={{ fontSize: 13.5, color: "#9CA3AF", lineHeight: 1.7, maxWidth: 640, margin: "0 auto" }}>
+          <strong style={{ color: "#FFFFFF" }}>Plataforma AURA — Português para o IFRN</strong><br />
           Seu futuro começa aqui. Preparação completa para o Exame de Seleção do IFRN.<br />
           © {new Date().getFullYear()} Plataforma AURA. Todos os direitos reservados.
         </p>
       </footer>
 
+      {/* PIX CHECKOUT MODAL */}
       {showPixModal && (
         <PixCheckoutModal
           isOpen={showPixModal}
