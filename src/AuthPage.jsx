@@ -1,240 +1,148 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { supabase } from "./integrations/supabase/client.ts";
 import logoTopadoNew from "./assets/logo_main.png";
-import iconTopado from "./assets/icon_topado.png";
-import { FileText, Volume2, Puzzle, BookMarked, Network, PenLine, Sparkles, Target, Brain, ShieldCheck, Zap } from "lucide-react";
+import {
+  FileText, Volume2, Puzzle, BookMarked, Network, PenLine,
+  Sparkles, Target, Brain, ShieldCheck, Zap, ArrowLeft, ArrowRight,
+  CheckCircle, AlertTriangle, Clock, KeyRound, User, Mail, Lock
+} from "lucide-react";
 
 /* ══════════════════════════════════════════════════
-   STARFIELD BACKGROUND — Cosmic particles + grammar symbols
-══════════════════════════════════════════════════ */
-function StarfieldBackground() {
-  const canvasRef = useRef(null);
+   NEOBRUTALISM STYLES FOR AUTH
+   ══════════════════════════════════════════════════ */
+const authNeoCSS = `
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap');
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animId;
-    let w, h;
-
-    const particles = [];
-    const PARTICLE_COUNT = 100;
-    const SYMBOLS = ["?", "!", ".", ",", ";", ":", "á", "é", "ã", "ç", "ê", "ô", "à", "•", "°", "—"];
-    const shootingStars = [];
-
-    function spawnShootingStar() {
-      shootingStars.push({
-        x: Math.random() * w * 0.8,
-        y: Math.random() * h * 0.4,
-        len: 60 + Math.random() * 80,
-        speed: 4 + Math.random() * 4,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.3,
-        opacity: 0.6 + Math.random() * 0.3,
-        life: 1,
-        decay: 0.008 + Math.random() * 0.008,
-      });
-    }
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-
-    function init() {
-      resize();
-      particles.length = 0;
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.15 - 0.05,
-          size: Math.random() * 2 + 0.8,
-          opacity: Math.random() * 0.12 + 0.02,
-          type: Math.random() > 0.5 ? "symbol" : "dot",
-          symbol: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-          green: Math.random(),
-        });
-      }
-    }
-
-    let lastSpawn = 0;
-    function draw(ts) {
-      ctx.clearRect(0, 0, w, h);
-
-      // Spawn shooting stars periodically
-      if (ts - lastSpawn > 2000 + Math.random() * 3000) {
-        spawnShootingStar();
-        lastSpawn = ts;
-      }
-
-      // Draw particles
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
-        ctx.globalAlpha = p.opacity;
-        if (p.type === "dot") {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          const g = Math.floor(80 + p.green * 105);
-          ctx.fillStyle = `rgba(16,${g},129,0.6)`;
-          ctx.fill();
-        } else {
-          const g = Math.floor(100 + p.green * 85);
-          ctx.fillStyle = `rgba(16,${g},129,0.5)`;
-          ctx.font = `${p.size * 7}px 'Plus Jakarta Sans', monospace`;
-          ctx.fillText(p.symbol, p.x, p.y);
-        }
-      }
-
-      // Draw shooting stars
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const s = shootingStars[i];
-        s.x += Math.cos(s.angle) * s.speed;
-        s.y += Math.sin(s.angle) * s.speed;
-        s.life -= s.decay;
-        if (s.life <= 0) { shootingStars.splice(i, 1); continue; }
-
-        const tailX = s.x - Math.cos(s.angle) * s.len;
-        const tailY = s.y - Math.sin(s.angle) * s.len;
-        const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
-        grad.addColorStop(0, "rgba(16,185,129,0)");
-        grad.addColorStop(0.7, `rgba(16,185,129,${s.opacity * s.life * 0.4})`);
-        grad.addColorStop(1, `rgba(255,255,255,${s.opacity * s.life})`);
-
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(s.x, s.y);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Head glow
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${s.life * 0.8})`;
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1;
-      animId = requestAnimationFrame(draw);
-    }
-
-    init();
-    draw();
-    window.addEventListener("resize", resize);
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: "none",
-        willChange: "transform",
-      }}
-    />
-  );
+.neo-auth-card {
+  background: #FFFFFF;
+  border: 2.5px solid #111827;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0px #111827;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ══════════════════════════════════════════════════
-   SHIMMER CSS
-══════════════════════════════════════════════════ */
-const shimmerCSS = `
-@keyframes cosmicShimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+.neo-auth-input {
+  width: 100%;
+  background: #FFFFFF;
+  border: 2px solid #111827;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  box-shadow: 2.5px 2.5px 0px #111827;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
 }
-@keyframes floatIn {
-  0% { opacity: 0; transform: translateY(24px) scale(0.97); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+.neo-auth-input:focus {
+  border-color: #059669;
+  box-shadow: 3.5px 3.5px 0px #111827;
+  background: #FAF8F3;
 }
-@keyframes floatInDelay {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
+.neo-auth-input::placeholder {
+  color: #9CA3AF;
+  font-weight: 500;
 }
-.cosmic-shimmer-btn {
-  background: linear-gradient(
-    110deg,
-    #10B981 0%, #10B981 30%,
-    #34d399 50%,
-    #10B981 70%, #10B981 100%
-  ) !important;
-  background-size: 200% 100% !important;
-  animation: cosmicShimmer 3s ease-in-out infinite !important;
+
+.neo-auth-btn-primary {
+  width: 100%;
+  background: #00E599;
+  color: #111827;
+  border: 2.5px solid #111827;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px #111827;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  font-family: inherit;
 }
-.cosmic-shimmer-btn:hover {
-  box-shadow: 0 6px 24px rgba(16,185,129,0.35) !important;
+.neo-auth-btn-primary:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111827;
+  background: #00F5A0;
 }
-.cosmic-float-in {
-  animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.neo-auth-btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111827;
 }
-.cosmic-float-delay {
-  animation: floatInDelay 0.7s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+.neo-auth-btn-back {
+  background: #FFFFFF;
+  color: #111827;
+  border: 2px solid #111827;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0px #111827;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  font-family: inherit;
 }
-.cosmic-input:focus {
-  border-color: rgba(16,185,129,0.4) !important;
-  box-shadow: 0 0 0 3px rgba(16,185,129,0.08) !important;
+.neo-auth-btn-back:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #111827;
+  background: #F3F4F6;
 }
-.cosmic-input::placeholder { color: rgba(255,255,255,0.3); }
-.cosmic-input:-webkit-autofill,
-.cosmic-input:-webkit-autofill:hover,
-.cosmic-input:-webkit-autofill:focus,
-.cosmic-input:-webkit-autofill:active {
-  -webkit-text-fill-color: #fff !important;
-  -webkit-box-shadow: 0 0 0px 1000px rgba(9,9,11,0.95) inset !important;
-  box-shadow: 0 0 0px 1000px rgba(9,9,11,0.95) inset !important;
-  caret-color: #fff !important;
-  transition: background-color 9999s ease-in-out 0s;
+
+.neo-auth-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 2px solid #111827;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  box-shadow: 2px 2px 0px #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-.module-card-cosmic {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.module-card-cosmic:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(16,185,129,0.12) !important;
-  border-color: rgba(16,185,129,0.3) !important;
+
+.neo-auth-dots {
+  background-image: radial-gradient(#111827 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  opacity: 0.045;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 `;
 
-if (typeof document !== "undefined" && !document.getElementById("cosmic-auth-styles")) {
+if (typeof document !== "undefined" && !document.getElementById("auth-neobrutalism-css")) {
   const style = document.createElement("style");
-  style.id = "cosmic-auth-styles";
-  style.textContent = shimmerCSS;
+  style.id = "auth-neobrutalism-css";
+  style.textContent = authNeoCSS;
   document.head.appendChild(style);
 }
 
-/* ══════════════════════════════════════════════════
-   MODULE DATA for cards
-══════════════════════════════════════════════════ */
 const MODULES = [
-  { icon: FileText, title: "Interpretação", desc: "Análise e compreensão de textos", color: "#10B981" },
-  { icon: Volume2, title: "Fonologia", desc: "Sons, sílabas e acentuação", color: "#06B6D4" },
-  { icon: Puzzle, title: "Formação", desc: "Estrutura e formação de palavras", color: "#8B5CF6" },
-  { icon: BookMarked, title: "Classes", desc: "Classes gramaticais essenciais", color: "#EC4899" },
-  { icon: Network, title: "Sintaxe", desc: "Análise sintática e períodos", color: "#F59E0B" },
-  { icon: PenLine, title: "Ortografia", desc: "Escrita correta e regras", color: "#EF4444" },
+  { icon: FileText, title: "Interpretação", desc: "Análise e tipologia de textos", color: "#D1FAE5" },
+  { icon: Volume2, title: "Fonologia", desc: "Sons, sílabas e acentuação", color: "#FEF08A" },
+  { icon: Puzzle, title: "Formação", desc: "Estrutura e formação de palavras", color: "#BAE6FD" },
+  { icon: BookMarked, title: "Classes", desc: "Classes gramaticais essenciais", color: "#E9D5FF" },
+  { icon: Network, title: "Sintaxe", desc: "Período simples e composto", color: "#FED7AA" },
+  { icon: PenLine, title: "Redação", desc: "Norma culta e proposta IFRN", color: "#FECACA" },
 ];
 
 const FEATURES = [
-  { icon: Brain, title: "IA Corretora", desc: "Correção inteligente de redações" },
-  { icon: Target, title: "Treino Gamificado", desc: "Exercícios estilo Duolingo" },
-  { icon: Zap, title: "Foco Total", desc: "Pomodoro integrado para estudos" },
-  { icon: ShieldCheck, title: "Edital Mapeado", desc: "Conteúdo 100% alinhado ao IFRN" },
-  { icon: Sparkles, title: "Banco de Questões com IA", desc: "Questões geradas por IA no padrão FUNCERN" },
+  { icon: Brain, title: "IA Corretora IFRN", desc: "Correção nota a nota por competência", color: "#D1FAE5" },
+  { icon: Target, title: "Simulados Preditivos", desc: "Padrão de 10 anos da banca", color: "#FEF08A" },
+  { icon: Zap, title: "AURA Vision OCR", desc: "Tire fotos de redações manuscritas", color: "#BAE6FD" },
+  { icon: ShieldCheck, title: "Edital Mapeado", desc: "Conteúdo 100% focado no IFRN", color: "#E9D5FF" },
 ];
 
-/* ══════════════════════════════════════════════════
-   AUTH PAGE
-══════════════════════════════════════════════════ */
 export default function AuthPage({ onAuthSuccess, onBack }) {
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
@@ -251,9 +159,12 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) { setError(error.message); setLoading(false); return; }
-    // Login success, App.jsx will handle redirection based on isActive status
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setError(error.message);
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (onAuthSuccess) onAuthSuccess();
   };
@@ -306,398 +217,486 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
     setLoading(false);
   };
 
-  const inputStyle = {
-    width: "100%",
-    background: "rgba(9,9,11,0.7)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    borderRadius: 10,
-    padding: "13px 16px",
-    color: "#fff",
-    fontSize: 14,
-    fontFamily: "'Plus Jakarta Sans', sans-serif",
-    outline: "none",
-    transition: "border-color 0.2s, box-shadow 0.2s",
-    backdropFilter: "blur(4px)",
+  const switchMode = (newMode) => {
+    setMode(newMode);
+    setError("");
+    setMessage("");
   };
 
   const labelStyle = {
     display: "block",
-    fontSize: 11,
-    fontWeight: 800,
-    color: "rgba(255,255,255,0.35)",
+    fontSize: 12,
+    fontWeight: 900,
+    color: "#111827",
     textTransform: "uppercase",
-    marginBottom: 8,
-    letterSpacing: "0.08em",
+    marginBottom: 6,
+    letterSpacing: "0.05em",
   };
-
-  const switchMode = (newMode) => { setMode(newMode); setError(""); setMessage(""); };
 
   return (
     <div style={{
       minHeight: "100vh",
-      background: "#09090b",
-      fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+      background: "#FAF8F3",
+      fontFamily: "'Plus Jakarta Sans', sans-serif",
+      color: "#111827",
       position: "relative",
-      overflow: "hidden",
+      overflowX: "hidden"
     }}>
-      <StarfieldBackground />
+      {/* Background Dots */}
+      <div className="neo-auth-dots" />
 
-      {/* Radial glow */}
-      <div style={{
-        position: "fixed", inset: 0, zIndex: 1, pointerEvents: "none",
-        background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(16,185,129,0.07) 0%, transparent 70%)",
-      }} />
-
-      {/* Header */}
-      <nav className="nav-top-bar" style={{
+      {/* Top Navbar */}
+      <nav style={{
         position: "relative", zIndex: 10,
         display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "20px 32px",
-        borderBottom: "1px solid rgba(255,255,255,0.04)",
+        padding: "18px 28px",
+        background: "#FAF8F3",
+        borderBottom: "2.5px solid #111827"
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           {onBack && (
-            <button 
-              onClick={onBack}
-              style={{
-                background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)",
-                color: "#fff", padding: "6px 12px", borderRadius: 8, cursor: "pointer",
-                fontSize: 12, fontWeight: 600, fontFamily: "inherit"
-              }}
-            >
-              ← Voltar
+            <button onClick={onBack} className="neo-auth-btn-back">
+              <ArrowLeft size={16} /> Voltar
             </button>
           )}
-          <img src={logoTopadoNew} alt="Plataforma AURA — Português para o IFRN" style={{ height: 44, objectFit: "contain" }} />
+          <img
+            src={logoTopadoNew}
+            alt="Plataforma AURA — Português para o IFRN"
+            style={{ height: 44, objectFit: "contain", cursor: "pointer" }}
+            onClick={onBack}
+          />
         </div>
-        <button
-          onClick={() => switchMode("login")}
-          style={{
-            padding: "8px 20px", borderRadius: 8,
-            background: "transparent",
-            border: "1px solid rgba(16,185,129,0.3)",
-            color: "#fff", fontSize: 13, fontWeight: 700,
-            cursor: "pointer", fontFamily: "inherit",
-            transition: "all 0.2s",
-          }}
-          onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.1)"; }}
-          onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
-        >
-          Entrar
-        </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span className="neo-auth-sticker" style={{ background: "#00E599" }}>
+            PORTAL OFICIAL
+          </span>
+        </div>
       </nav>
 
-      {/* Split-Screen Hero */}
-      <div className="cosmic-float-in" style={{
+      {/* Split Main Hero Container */}
+      <div style={{
         position: "relative", zIndex: 5,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: "calc(100vh - 77px)",
-        padding: "40px 24px",
-        gap: 64,
+        minHeight: "calc(100vh - 80px)",
+        padding: "48px 24px",
+        gap: 56,
         flexWrap: "wrap",
+        maxWidth: 1200,
+        margin: "0 auto"
       }}>
-        {/* LEFT — Headline */}
-        <div style={{
-          flex: "1 1 380px",
-          maxWidth: 520,
-          textAlign: "left",
-        }}>
-          <img src={logoTopadoNew} alt="Plataforma AURA" style={{ height: 72, objectFit: "contain", marginBottom: 24, display: "block" }} />
+        {/* Left Side: Brand & Feature Value Stack */}
+        <div style={{ flex: "1 1 400px", maxWidth: 520, textAlign: "left" }}>
+          <div style={{ marginBottom: 18 }}>
+            <span className="neo-auth-sticker" style={{ background: "#FEF08A" }}>
+              ✦ ÁREA DO ALUNO • IFRN 2025
+            </span>
+          </div>
+
           <h1 style={{
-            fontSize: "clamp(32px, 5vw, 48px)",
+            fontSize: "clamp(32px, 4.8vw, 48px)",
             fontWeight: 900,
-            lineHeight: 1.15,
-            color: "#fff",
-            margin: 0,
-            letterSpacing: "-0.02em",
+            lineHeight: 1.1,
+            color: "#111827",
+            letterSpacing: "-0.035em",
+            marginBottom: 18
           }}>
-            Seu futuro começa aqui.{" "}
-            <br />
-            Preparação completa para o
+            Seu futuro começa aqui. Acesse a{" "}
+            <span style={{
+              background: "#00E599",
+              border: "2px solid #111827",
+              padding: "1px 6px",
+              borderRadius: 6,
+              boxShadow: "2px 2px 0px #111827",
+              display: "inline-block"
+            }}>
+              Plataforma AURA.
+            </span>
           </h1>
-          <h1 style={{
-            fontSize: "clamp(32px, 5vw, 48px)",
-            fontWeight: 900,
-            lineHeight: 1.15,
-            margin: "4px 0 0 0",
-            letterSpacing: "-0.02em",
-            color: "#10B981",
-            textShadow: "0 0 40px rgba(16,185,129,0.4), 0 0 80px rgba(16,185,129,0.15)",
-          }}>
-            Exame do IFRN.
-          </h1>
-          <p style={{
-            fontSize: 16, color: "rgba(255,255,255,0.45)",
-            marginTop: 20, lineHeight: 1.7, maxWidth: 420,
-          }}>
-            Domine a língua portuguesa com aulas focadas no edital do IFRN, exercícios interativos e inteligência artificial ao seu lado.
+
+          <p style={{ fontSize: 16, color: "#4B5563", lineHeight: 1.65, marginBottom: 28, fontWeight: 500 }}>
+            Entre na sua conta para continuar seus treinos de redação com IA, simulados adaptativos e trilha oficial para o Exame de Seleção do IFRN.
           </p>
 
-          {/* Feature pills */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 28 }}>
-            {FEATURES.map(f => (
-              <div key={f.title} style={{
-                display: "flex", alignItems: "center", gap: 7,
-                padding: "7px 14px", borderRadius: 20,
-                background: "rgba(16,185,129,0.06)",
-                border: "1px solid rgba(16,185,129,0.12)",
+          {/* Feature Badges Grid */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            {FEATURES.map((f) => (
+              <div key={f.title} className="neo-auth-card" style={{
+                padding: "14px 16px",
+                background: "#FFFFFF",
+                boxShadow: "3px 3px 0px #111827",
+                display: "flex", alignItems: "center", gap: 10
               }}>
-                <f.icon size={14} strokeWidth={1.5} color="#10B981" />
-                <span style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.6)" }}>{f.title}</span>
+                <div style={{
+                  width: 36, height: 36, borderRadius: 10,
+                  background: f.color, border: "2px solid #111827",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  boxShadow: "1.5px 1.5px 0px #111827", flexShrink: 0
+                }}>
+                  <f.icon size={18} color="#111827" />
+                </div>
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 900, color: "#111827" }}>{f.title}</div>
+                  <div style={{ fontSize: 11, color: "#6B7280" }}>{f.desc}</div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* RIGHT — Glassmorphism Login Form */}
-        <div style={{
-          flex: "1 1 380px",
-          maxWidth: 440,
-          width: "100%",
-        }}>
-          <div style={{
-            background: "rgba(9,9,11,0.4)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            border: "1px solid rgba(16,185,129,0.15)",
-            borderRadius: 20,
-            padding: "36px 32px",
-            boxShadow: "0 0 60px rgba(16,185,129,0.08), 0 20px 60px rgba(0,0,0,0.3)",
-            position: "relative",
+        {/* Right Side: Retro OS NeoBrutalist Form Card */}
+        <div style={{ flex: "1 1 380px", maxWidth: 460, width: "100%" }}>
+          <div className="neo-auth-card" style={{
+            padding: 0,
+            overflow: "hidden",
+            boxShadow: "7px 7px 0px #111827"
           }}>
-            {/* Neon glow behind */}
+            {/* Retro Window Title Bar */}
             <div style={{
-              position: "absolute", inset: -2, borderRadius: 22, zIndex: -1,
-              background: "transparent",
-              boxShadow: "0 0 25px rgba(16,185,129,0.15), 0 0 50px rgba(16,185,129,0.05)",
-              pointerEvents: "none",
-            }} />
+              display: "flex", alignItems: "center", justifyContent: "space-between",
+              padding: "12px 18px",
+              background: "#FEF08A",
+              borderBottom: "2.5px solid #111827"
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#EF4444", border: "1.5px solid #111827", display: "inline-block" }} />
+                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#FBBF24", border: "1.5px solid #111827", display: "inline-block" }} />
+                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#10B981", border: "1.5px solid #111827", display: "inline-block" }} />
+                <span style={{ fontSize: 12, fontWeight: 900, color: "#111827", marginLeft: 8, fontFamily: "'Space Grotesk', sans-serif" }}>
+                  AURA_AUTH_PORTAL.exe
+                </span>
+              </div>
 
-            <div style={{ textAlign: "center", marginBottom: 28 }}>
-              <h2 style={{ fontSize: 20, fontWeight: 800, color: "#fff", margin: 0 }}>
-                {mode === "login" ? "Bem-vindo de volta" : mode === "signup" ? "Crie sua conta" : "Recuperar senha"}
-              </h2>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.35)", marginTop: 6 }}>
-                {mode === "login" ? "Entre para continuar seus estudos" :
-                 mode === "signup" ? "Comece sua jornada de aprovação" :
-                 "Enviaremos um link de recuperação"}
-              </p>
+              <span style={{
+                fontSize: 11, fontWeight: 900, color: "#111827",
+                background: "#FFFFFF", padding: "2px 8px", borderRadius: 6, border: "1.5px solid #111827"
+              }}>
+                {mode === "login" ? "LOGIN" : mode === "signup" ? "CADASTRO" : "RECUPERAÇÃO"}
+              </span>
             </div>
 
-            {error && (
-              <div style={{
-                background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)",
-                borderRadius: 10, padding: "12px 16px", marginBottom: 16, fontSize: 13, color: "#f87171",
-              }}>{error}</div>
-            )}
-            {message && (
-              <div style={{
-                background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.2)",
-                borderRadius: 10, padding: "12px 16px", marginBottom: 16, fontSize: 13, color: "#34d399",
-              }}>{message}</div>
-            )}
-
-            {/* LOGIN */}
-            {mode === "login" && (
-              <form onSubmit={handleLogin}>
-                <div style={{ marginBottom: 16 }}>
-                  <label style={labelStyle}>Email</label>
-                  <input className="cosmic-input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="seu@email.com" required style={inputStyle} />
-                </div>
-                <div style={{ marginBottom: 24 }}>
-                  <label style={labelStyle}>Senha</label>
-                  <input className="cosmic-input" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required minLength={6} style={inputStyle} />
-                </div>
-                <button type="submit" disabled={loading} className="cosmic-shimmer-btn" style={{
-                  width: "100%", padding: "14px", borderRadius: 12,
-                  border: "none", color: "#fff", fontWeight: 700, fontSize: 14,
-                  cursor: loading ? "wait" : "pointer", fontFamily: "inherit",
-                  opacity: loading ? 0.7 : 1, transition: "all 0.2s",
-                  boxShadow: "0 4px 20px rgba(16,185,129,0.25)",
-                }}>
-                  {loading ? "Entrando..." : "Entrar"}
-                </button>
-                <div style={{ textAlign: "center", marginTop: 14 }}>
-                  <button type="button" onClick={() => switchMode("forgot")}
-                    style={{ background: "none", border: "none", color: "rgba(255,255,255,0.3)", fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
-                    onMouseEnter={e => e.currentTarget.style.color = "#10B981"}
-                    onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,0.3)"}
-                  >
-                    Esqueci minha senha
-                  </button>
-                </div>
-                <div style={{ textAlign: "center", marginTop: 20, paddingTop: 18, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.3)" }}>Não tem conta? </span>
-                  <button type="button" onClick={() => switchMode("signup")}
-                    style={{ background: "none", border: "none", color: "#10B981", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-                    Criar conta
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {/* SIGNUP */}
-            {mode === "signup" && (
-              <form onSubmit={handleSignup}>
-                <div style={{ marginBottom: 14 }}>
-                  <label style={labelStyle}>Nome</label>
-                  <input className="cosmic-input" type="text" value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="Seu nome" required style={inputStyle} />
-                </div>
-                <div style={{ marginBottom: 14 }}>
-                  <label style={labelStyle}>Email</label>
-                  <input className="cosmic-input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="seu@email.com" required style={inputStyle} />
-                </div>
-                <div style={{ marginBottom: 14 }}>
-                  <label style={labelStyle}>Senha</label>
-                  <input className="cosmic-input" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 6 caracteres" required minLength={6} style={inputStyle} />
-                </div>
-                <div style={{ marginBottom: 24 }}>
-                  <label style={labelStyle}>
-                    Código de Acesso
-                    <span style={{ fontWeight: 400, textTransform: "none", color: "rgba(255,255,255,0.2)", marginLeft: 6 }}>(fornecido pelo professor)</span>
-                  </label>
-                  <input className="cosmic-input" type="text" value={accessCode} onChange={e => setAccessCode(e.target.value.toUpperCase())} placeholder="XXXX-XXXX"
-                    style={{ ...inputStyle, fontFamily: "monospace", letterSpacing: "0.1em", textTransform: "uppercase" }} />
-                </div>
-                <button type="submit" disabled={loading} className="cosmic-shimmer-btn" style={{
-                  width: "100%", padding: "14px", borderRadius: 12,
-                  border: "none", color: "#fff", fontWeight: 700, fontSize: 14,
-                  cursor: loading ? "wait" : "pointer", fontFamily: "inherit",
-                  opacity: loading ? 0.7 : 1,
-                  boxShadow: "0 4px 20px rgba(16,185,129,0.25)",
-                }}>
-                  {loading ? "Criando conta..." : "Criar conta"}
-                </button>
-                <div style={{ textAlign: "center", marginTop: 20, paddingTop: 18, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.3)" }}>Já tem conta? </span>
-                  <button type="button" onClick={() => switchMode("login")}
-                    style={{ background: "none", border: "none", color: "#10B981", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-                    Entrar
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {/* FORGOT */}
-            {mode === "forgot" && (
-              recoveredCreds ? (
-                <div>
-                  <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.35)", marginBottom: 16 }}>
-                    <div style={{ color: "#10B981", fontSize: 11, fontWeight: 800, letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 10, textAlign: "center" }}>✓ Acesso restaurado</div>
-                    <div style={{ marginBottom: 10 }}>
-                      <div style={{ fontSize: 10, color: "rgba(255,255,255,0.45)", fontWeight: 700, textTransform: "uppercase", marginBottom: 4 }}>E-mail / Login</div>
-                      <div style={{ fontSize: 13, color: "#fff", background: "rgba(0,0,0,0.4)", padding: "10px 12px", borderRadius: 8, fontFamily: "ui-monospace, monospace", wordBreak: "break-all" }}>{recoveredCreds.email}</div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 10, color: "rgba(255,255,255,0.45)", fontWeight: 700, textTransform: "uppercase", marginBottom: 4 }}>Nova senha provisória</div>
-                      <div style={{ fontSize: 20, color: "#10B981", background: "rgba(0,0,0,0.4)", padding: "10px 12px", borderRadius: 8, fontFamily: "ui-monospace, monospace", letterSpacing: 6, fontWeight: 800, textAlign: "center" }}>{recoveredCreds.password}</div>
-                    </div>
-                    <p style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", margin: "12px 0 0", textAlign: "center", lineHeight: 1.5 }}>⚠️ Você será forçado a trocar a senha no primeiro acesso.</p>
-                  </div>
-                  <button type="button" onClick={() => { setRecoveredCreds(null); setForgotCpf(""); switchMode("login"); }}
-                    className="cosmic-shimmer-btn" style={{ width: "100%", padding: "14px", borderRadius: 12, border: "none", color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit", boxShadow: "0 4px 20px rgba(16,185,129,0.25)" }}>
-                    Ir para login
-                  </button>
-                </div>
-              ) : (
-              <form onSubmit={handleForgot}>
-                <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 12, marginBottom: 16, lineHeight: 1.5 }}>
-                  Informe o e-mail e o CPF usados na compra. Geramos uma nova senha provisória na hora — sem precisar de e-mail.
+            <div style={{ padding: "32px 28px" }}>
+              {/* Header inside form */}
+              <div style={{ textAlign: "center", marginBottom: 24 }}>
+                <h2 style={{ fontSize: 22, fontWeight: 900, color: "#111827", margin: 0 }}>
+                  {mode === "login" ? "Bem-vindo de volta!" : mode === "signup" ? "Criar sua conta" : "Recuperar Acesso"}
+                </h2>
+                <p style={{ fontSize: 13.5, color: "#6B7280", marginTop: 6, fontWeight: 500 }}>
+                  {mode === "login" ? "Informe seus dados para acessar seus estudos" :
+                   mode === "signup" ? "Preencha os campos para iniciar sua jornada" :
+                   "Informe seu email e CPF para restabelecer a senha"}
                 </p>
-                <div style={{ marginBottom: 14 }}>
-                  <label style={labelStyle}>Email</label>
-                  <input className="cosmic-input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="seu@email.com" required style={inputStyle} />
-                </div>
-                <div style={{ marginBottom: 22 }}>
-                  <label style={labelStyle}>CPF</label>
-                  <input className="cosmic-input" type="text" value={forgotCpf} onChange={e => setForgotCpf(e.target.value)} placeholder="000.000.000-00" required style={inputStyle} />
-                </div>
-                <button type="submit" disabled={loading} className="cosmic-shimmer-btn" style={{
-                  width: "100%", padding: "14px", borderRadius: 12,
-                  border: "none", color: "#fff", fontWeight: 700, fontSize: 14,
-                  cursor: loading ? "wait" : "pointer", fontFamily: "inherit",
-                  opacity: loading ? 0.7 : 1,
-                  boxShadow: "0 4px 20px rgba(16,185,129,0.25)",
+              </div>
+
+              {error && (
+                <div style={{
+                  background: "#FEE2E2", border: "2px solid #111827",
+                  borderRadius: 10, padding: "10px 14px", marginBottom: 18,
+                  fontSize: 13, color: "#B91C1C", fontWeight: 700,
+                  boxShadow: "2.5px 2.5px 0px #111827"
                 }}>
-                  {loading ? "Verificando..." : "Recuperar acesso"}
-                </button>
-                <div style={{ textAlign: "center", marginTop: 20, paddingTop: 18, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                  <button type="button" onClick={() => switchMode("login")}
-                    style={{ background: "none", border: "none", color: "#10B981", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-                    ← Voltar para login
-                  </button>
+                  ⚠️ {error}
                 </div>
-              </form>
-              )
-            )}
+              )}
+
+              {message && (
+                <div style={{
+                  background: "#D1FAE5", border: "2px solid #111827",
+                  borderRadius: 10, padding: "10px 14px", marginBottom: 18,
+                  fontSize: 13, color: "#065F46", fontWeight: 700,
+                  boxShadow: "2.5px 2.5px 0px #111827"
+                }}>
+                  ✓ {message}
+                </div>
+              )}
+
+              {/* MODE: LOGIN */}
+              {mode === "login" && (
+                <form onSubmit={handleLogin}>
+                  <div style={{ marginBottom: 16 }}>
+                    <label style={labelStyle}>E-mail</label>
+                    <input
+                      className="neo-auth-input"
+                      type="email"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      placeholder="seu@email.com"
+                      required
+                    />
+                  </div>
+
+                  <div style={{ marginBottom: 22 }}>
+                    <label style={labelStyle}>Senha</label>
+                    <input
+                      className="neo-auth-input"
+                      type="password"
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      required
+                      minLength={6}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="neo-auth-btn-primary"
+                  >
+                    {loading ? "Entrando no Painel..." : "Entrar na Plataforma"} <ArrowRight size={18} />
+                  </button>
+
+                  <div style={{ textAlign: "center", marginTop: 16 }}>
+                    <button
+                      type="button"
+                      onClick={() => switchMode("forgot")}
+                      style={{
+                        background: "none", border: "none",
+                        color: "#4B5563", fontSize: 13, fontWeight: 700,
+                        cursor: "pointer", fontFamily: "inherit", textDecoration: "underline"
+                      }}
+                    >
+                      Esqueci minha senha
+                    </button>
+                  </div>
+
+                  <div style={{
+                    textAlign: "center", marginTop: 22, paddingTop: 18,
+                    borderTop: "2px solid #111827", fontSize: 13.5
+                  }}>
+                    <span style={{ color: "#6B7280", fontWeight: 600 }}>Ainda não tem conta? </span>
+                    <button
+                      type="button"
+                      onClick={() => switchMode("signup")}
+                      style={{
+                        background: "none", border: "none",
+                        color: "#059669", fontSize: 13.5, fontWeight: 900,
+                        cursor: "pointer", fontFamily: "inherit", textDecoration: "underline"
+                      }}
+                    >
+                      Criar conta
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* MODE: SIGNUP */}
+              {mode === "signup" && (
+                <form onSubmit={handleSignup}>
+                  <div style={{ marginBottom: 14 }}>
+                    <label style={labelStyle}>Nome Completo</label>
+                    <input
+                      className="neo-auth-input"
+                      type="text"
+                      value={displayName}
+                      onChange={e => setDisplayName(e.target.value)}
+                      placeholder="Seu nome"
+                      required
+                    />
+                  </div>
+
+                  <div style={{ marginBottom: 14 }}>
+                    <label style={labelStyle}>E-mail</label>
+                    <input
+                      className="neo-auth-input"
+                      type="email"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      placeholder="seu@email.com"
+                      required
+                    />
+                  </div>
+
+                  <div style={{ marginBottom: 14 }}>
+                    <label style={labelStyle}>Criar Senha</label>
+                    <input
+                      className="neo-auth-input"
+                      type="password"
+                      value={password}
+                      onChange={e => setPassword(e.target.value)}
+                      placeholder="Mínimo 6 caracteres"
+                      required
+                      minLength={6}
+                    />
+                  </div>
+
+                  <div style={{ marginBottom: 22 }}>
+                    <label style={labelStyle}>
+                      Código de Acesso
+                      <span style={{ fontWeight: 600, color: "#6B7280", marginLeft: 4 }}>(opcional)</span>
+                    </label>
+                    <input
+                      className="neo-auth-input"
+                      type="text"
+                      value={accessCode}
+                      onChange={e => setAccessCode(e.target.value.toUpperCase())}
+                      placeholder="XXXX-XXXX"
+                      style={{ fontFamily: "monospace", letterSpacing: "0.08em" }}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="neo-auth-btn-primary"
+                  >
+                    {loading ? "Criando Conta..." : "Cadastrar e Entrar"} <ArrowRight size={18} />
+                  </button>
+
+                  <div style={{
+                    textAlign: "center", marginTop: 22, paddingTop: 18,
+                    borderTop: "2px solid #111827", fontSize: 13.5
+                  }}>
+                    <span style={{ color: "#6B7280", fontWeight: 600 }}>Já possui uma conta? </span>
+                    <button
+                      type="button"
+                      onClick={() => switchMode("login")}
+                      style={{
+                        background: "none", border: "none",
+                        color: "#059669", fontSize: 13.5, fontWeight: 900,
+                        cursor: "pointer", fontFamily: "inherit", textDecoration: "underline"
+                      }}
+                    >
+                      Fazer login
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* MODE: FORGOT */}
+              {mode === "forgot" && (
+                recoveredCreds ? (
+                  <div>
+                    <div style={{
+                      padding: "16px", borderRadius: 12,
+                      background: "#D1FAE5", border: "2px solid #111827",
+                      boxShadow: "3px 3px 0px #111827", marginBottom: 20
+                    }}>
+                      <div style={{ color: "#065F46", fontSize: 12, fontWeight: 900, textTransform: "uppercase", marginBottom: 8, textAlign: "center" }}>
+                        ✓ Acesso Recuperado com Sucesso!
+                      </div>
+                      <div style={{ marginBottom: 10 }}>
+                        <div style={{ fontSize: 11, color: "#064E3B", fontWeight: 800, textTransform: "uppercase", marginBottom: 3 }}>Login / E-mail</div>
+                        <div style={{ fontSize: 13.5, color: "#111827", background: "#FFFFFF", border: "1.5px solid #111827", padding: "8px 10px", borderRadius: 8, fontFamily: "monospace" }}>
+                          {recoveredCreds.email}
+                        </div>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 11, color: "#064E3B", fontWeight: 800, textTransform: "uppercase", marginBottom: 3 }}>Nova Senha Provisória</div>
+                        <div style={{ fontSize: 20, color: "#059669", background: "#FFFFFF", border: "1.5px solid #111827", padding: "10px", borderRadius: 8, fontFamily: "monospace", letterSpacing: 4, fontWeight: 900, textAlign: "center" }}>
+                          {recoveredCreds.password}
+                        </div>
+                      </div>
+                      <p style={{ fontSize: 11.5, color: "#064E3B", margin: "10px 0 0", textAlign: "center", fontWeight: 600 }}>
+                        ⚠️ Você poderá alterar esta senha provisória dentro do seu perfil.
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => { setRecoveredCreds(null); setForgotCpf(""); switchMode("login"); }}
+                      className="neo-auth-btn-primary"
+                    >
+                      Ir para Tela de Login <ArrowRight size={18} />
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleForgot}>
+                    <p style={{ color: "#4B5563", fontSize: 13, marginBottom: 18, lineHeight: 1.5, fontWeight: 500 }}>
+                      Informe o e-mail e o CPF cadastrados na aquisição da plataforma para gerarmos uma nova senha provisória imediatamente.
+                    </p>
+
+                    <div style={{ marginBottom: 14 }}>
+                      <label style={labelStyle}>E-mail</label>
+                      <input
+                        className="neo-auth-input"
+                        type="email"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        placeholder="seu@email.com"
+                        required
+                      />
+                    </div>
+
+                    <div style={{ marginBottom: 22 }}>
+                      <label style={labelStyle}>CPF</label>
+                      <input
+                        className="neo-auth-input"
+                        type="text"
+                        value={forgotCpf}
+                        onChange={e => setForgotCpf(e.target.value)}
+                        placeholder="000.000.000-00"
+                        required
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="neo-auth-btn-primary"
+                    >
+                      {loading ? "Verificando Dados..." : "Recuperar Acesso"} <ArrowRight size={18} />
+                    </button>
+
+                    <div style={{ textAlign: "center", marginTop: 18 }}>
+                      <button
+                        type="button"
+                        onClick={() => switchMode("login")}
+                        style={{
+                          background: "none", border: "none",
+                          color: "#111827", fontSize: 13, fontWeight: 800,
+                          cursor: "pointer", fontFamily: "inherit", textDecoration: "underline"
+                        }}
+                      >
+                        ← Voltar para login
+                      </button>
+                    </div>
+                  </form>
+                )
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════
-         MODULE CARDS SECTION
-      ══════════════════════════════════════════════ */}
-      <div className="cosmic-float-delay" style={{
-        position: "relative", zIndex: 5,
-        padding: "0 24px 60px",
-        maxWidth: 1100,
-        margin: "0 auto",
-      }}>
-        {/* Section title */}
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <div style={{
-            fontSize: 10, fontWeight: 800, color: "#10B981",
-            textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 8,
-          }}>
-            Conteúdo Completo
-          </div>
-          <h2 style={{
-            fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 900, color: "#fff",
-            margin: 0,
-          }}>
-            Tudo que você precisa para o IFRN
+      {/* Module Highlights in NeoBrutalism */}
+      <div style={{ padding: "0 24px 80px", maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 5 }}>
+        <div style={{ textAlign: "center", marginBottom: 36 }}>
+          <span className="neo-auth-sticker" style={{ background: "#FEF08A" }}>
+            CONTEÚDO PROGRAMÁTICO
+          </span>
+          <h2 style={{ fontSize: 26, fontWeight: 900, color: "#111827", margin: "12px 0 6px" }}>
+            Tudo o que você vai treinar na plataforma
           </h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.35)", marginTop: 8 }}>
-            6 áreas de estudo com aulas, exercícios e correção por IA
+          <p style={{ fontSize: 14, color: "#6B7280", margin: 0, fontWeight: 500 }}>
+            6 áreas centrais do edital do IFRN com exercícios, mapas e correção por IA
           </p>
         </div>
 
-        {/* Module grid */}
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: 16,
+          gap: 16
         }}>
           {MODULES.map(mod => (
-            <div key={mod.title} className="module-card-cosmic" style={{
-              background: "rgba(24,24,27,0.3)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
-              border: "1px solid rgba(255,255,255,0.04)",
-              borderBottom: `2px solid ${mod.color}40`,
-              borderRadius: 14,
-              padding: "24px 18px",
-              textAlign: "center",
-              cursor: "default",
-              boxShadow: `0 4px 20px ${mod.color}08`,
+            <div key={mod.title} className="neo-auth-card" style={{
+              padding: "20px 16px", textAlign: "center",
+              boxShadow: "3px 3px 0px #111827",
+              background: "#FFFFFF"
             }}>
-              {/* Crystal icon */}
               <div style={{
                 width: 44, height: 44, borderRadius: 12,
-                background: `linear-gradient(135deg, ${mod.color}15, ${mod.color}08)`,
-                border: `1px solid ${mod.color}25`,
+                background: mod.color, border: "2px solid #111827",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                margin: "0 auto 14px",
-                boxShadow: `0 0 16px ${mod.color}15`,
+                margin: "0 auto 12px", boxShadow: "2px 2px 0px #111827"
               }}>
-                <mod.icon size={20} strokeWidth={1.5} color={mod.color} />
+                <mod.icon size={20} color="#111827" />
               </div>
-              <div style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 4 }}>
+              <div style={{ fontSize: 14, fontWeight: 900, color: "#111827", marginBottom: 4 }}>
                 {mod.title}
               </div>
-              <div style={{ fontSize: 11, color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
+              <div style={{ fontSize: 11.5, color: "#6B7280", lineHeight: 1.4, fontWeight: 500 }}>
                 {mod.desc}
               </div>
             </div>
@@ -706,15 +705,17 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
       </div>
 
       {/* Footer */}
-      <div style={{
-        position: "relative", zIndex: 5,
-        textAlign: "center", padding: "32px 24px",
-        borderTop: "1px solid rgba(255,255,255,0.04)",
+      <footer style={{
+        padding: "36px 24px",
+        background: "#111827",
+        color: "#FFFFFF",
+        borderTop: "3px solid #111827",
+        textAlign: "center"
       }}>
-        <p style={{ fontSize: 12, color: "rgba(255,255,255,0.15)", margin: 0 }}>
-          PREPARATÓRIO IFRN — 9º ANO — PROFESSOR CHRISTIAN SIQUEIRA
+        <p style={{ fontSize: 13, color: "#9CA3AF", margin: 0, fontWeight: 600 }}>
+          PLATAFORMA AURA — PORTUGUÊS PARA O IFRN • TODOS OS DIREITOS RESERVADOS
         </p>
-      </div>
+      </footer>
     </div>
   );
 }
