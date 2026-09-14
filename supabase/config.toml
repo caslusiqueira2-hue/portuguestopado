@@ -1,0 +1,7 @@
+project_id = "stufyzragzrdcugwtfye"
+
+[functions.corrigir-texto]
+verify_jwt = false
+
+[functions.generate-routine]
+verify_jwt = false

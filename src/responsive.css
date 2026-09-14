@@ -1,0 +1,893 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+#lovable-badge,
+a[href*="lovable.dev"],
+aside:has(a[href*="lovable.dev"]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE & PREMIUM CONTENT PAGE OVERRIDES
+   Breakpoints: 480 (xs) · 768 (sm) · 1024 (md) · 1280 (lg) · 1536 (xl)
+══════════════════════════════════════════════════ */
+
+html, body, #root {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* ── Content Page Section Breathing Room ── */
+.lesson-container section {
+  margin-bottom: 72px !important;
+}
+
+/* ── Body Text Readability ── */
+.lesson-container main p,
+.lesson-container main span,
+.lesson-container main li,
+.lesson-container main div {
+  line-height: 1.65;
+}
+
+/* ── All Lesson Sidebars — Emerald Theme ── */
+.lesson-container aside,
+.lesson-container > div > aside:first-of-type {
+  border-right-color: rgba(16,185,129,0.08) !important;
+  background: linear-gradient(180deg, rgba(16,185,129,0.02) 0%, transparent 100%) !important;
+}
+
+/* ── Lesson Main Content Area ── */
+.lesson-container > main,
+.lesson-container > div > main {
+  padding: 48px 52px 100px !important;
+}
+
+/* ── Premium Bullet Points — Emerald ── */
+.lesson-container ul li::marker {
+  color: #10B981;
+}
+
+/* ── Quiz Confirm Buttons — Emerald Glow ── */
+.lesson-container button[style*="background: #C0392B"],
+.lesson-container button[style*="background: rgb(192, 57, 43)"] {
+  transition: all 0.25s !important;
+}
+
+/* Scrollbar styling for lesson sidebar */
+.lesson-container aside::-webkit-scrollbar {
+  width: 3px;
+}
+.lesson-container aside::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lesson-container aside::-webkit-scrollbar-thumb {
+  background: rgba(16,185,129,0.15);
+  border-radius: 10px;
+}
+
+/* ── Utility Classes for Responsiveness ── */
+.resp-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.resp-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ══════════════════════════════════════════════════
+   EXTRA-LARGE DESKTOP (≥1536px)
+══════════════════════════════════════════════════ */
+@media (min-width: 1536px) {
+  .edital-page {
+    max-width: 1100px !important;
+  }
+
+  .lesson-container > main,
+  .lesson-container > div > main {
+    padding: 56px 72px 120px !important;
+  }
+
+  .focus-setup-container > div {
+    max-width: 600px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   LARGE DESKTOP (1280–1535px)
+══════════════════════════════════════════════════ */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .edital-page {
+    max-width: 960px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MEDIUM / TABLET LANDSCAPE (1024–1279px)
+══════════════════════════════════════════════════ */
+@media (max-width: 1279px) {
+  nav {
+    padding: 0 20px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  nav {
+    padding: 0 16px !important;
+  }
+
+  /* Lesson sidebar collapses */
+  .lesson-container {
+    flex-direction: column !important;
+  }
+
+  .lesson-sidebar {
+    position: fixed !important;
+    left: -240px;
+    top: 60px;
+    bottom: 0;
+    z-index: 200;
+    background: #111 !important;
+    transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .lesson-sidebar.open {
+    left: 0 !important;
+  }
+
+  .lesson-main {
+    padding: 24px 20px 100px !important;
+  }
+  
+  .grid-md-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-md-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+}
+
+/* ══════════════════════════════════════════════════
+   TABLET PORTRAIT (769–1023px)
+══════════════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1023px) {
+  header > div {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+  }
+
+  main {
+    padding: 32px 24px 100px !important;
+  }
+
+  .edital-page {
+    padding: 36px 24px 100px !important;
+  }
+
+  .focus-setup-container {
+    padding: 36px 24px !important;
+  }
+
+  /* Module cards — 2 column minimum on tablet */
+  .module-card {
+    min-width: 220px !important;
+  }
+
+  /* Flashcards wider on tablet */
+  .flashcard-main {
+    max-width: 600px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SMALL TABLET / LARGE PHONE (601–768px)
+══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* Module Panel (Slide-in) */
+  .module-modal-container {
+    flex-direction: column !important;
+    padding: 32px 24px !important;
+    gap: 40px !important;
+    max-height: 90vh;
+    overflow-y: auto !important;
+  }
+
+  .module-modal-side {
+    width: 100% !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding-left: 0 !important;
+    padding-top: 32px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  nav:not(.nav-sales) {
+    flex-direction: column !important;
+    height: auto !important;
+    padding: 12px 16px !important;
+    gap: 12px !important;
+  }
+
+  nav > div:first-child {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .nav-pills-container {
+    overflow-x: auto !important;
+    width: 100% !important;
+    padding-bottom: 8px !important;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nav-pills-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .search-container {
+    width: 100% !important;
+    margin-top: 4px;
+  }
+
+  .context-badge {
+    display: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE (≤768px)
+══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .sales-hero,
+  .hero-sales,
+  .sales-section {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  .sales-hero-content,
+  .sales-section-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .section-subtitle {
+    max-width: 100% !important;
+    padding: 0 8px !important;
+  }
+
+  .sales-hero-content > * {
+    max-width: none !important;
+  }
+
+  .sales-hero-proof {
+    width: 100% !important;
+    margin-top: 40px !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    justify-items: start !important;
+  }
+
+  .sales-hero-proof > div {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  /* ── Fix header/nav width and margins on mobile ── */
+  header, 
+  nav,
+  .sidebar-mobile-header,
+  .top-tab-bar,
+  .nav-sales,
+  .hero-section,
+  .nav-top-bar {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .nav-sales img {
+    max-height: 28px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .nav-sales > div {
+    display: flex !important;
+    gap: 12px !important;
+    align-items: center !important;
+    max-width: 60% !important;
+    justify-content: flex-end !important;
+  }
+
+  /* Ensure containers of the header are also full width */
+  .hero-content-wrapper,
+  .top-tab-bar-container,
+  header > div,
+  nav > div {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+
+  /* ── Top Tab Bar — scroll horizontally on mobile ── */
+  .top-tab-bar {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    gap: 0 !important;
+    height: 48px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  .top-tab-bar > img {
+    display: block !important;
+    height: 28px !important;
+    width: auto !important;
+    margin-right: 12px !important;
+  }
+
+  .top-tab-bar > div {
+    width: auto !important;
+    flex: 1 !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  .top-tab-bar > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-tab-bar button {
+    padding: 0 10px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    height: 100% !important;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100vw;
+    overflow-x: hidden;
+  }
+
+  * {
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  /* Prevent any inline-styled containers from overflowing */
+  div[style*="maxWidth"] {
+    max-width: 100% !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* ── Home Hero ── */
+  header {
+    padding: 40px 16px 48px !important;
+  }
+
+  header > div {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  header h1 {
+    font-size: 28px !important;
+    text-align: center;
+  }
+
+  header p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  header .hero-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: 24px 16px 100px !important;
+  }
+
+  /* ── Stats bar: stack on mobile ── */
+  .hero-section + div > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    padding: 16px 20px !important;
+  }
+
+  .hero-section + div > div[style*="grid"] > div {
+    border-left: none !important;
+    padding-left: 0 !important;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 12px;
+  }
+
+  .hero-section + div > div[style*="grid"] > div:first-child {
+    border-top: none !important;
+    padding-top: 0 !important;
+  }
+
+  .track-rail-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .track-rail-arrows {
+    display: none !important;
+  }
+
+  /* ── Track Rail ── */
+  .track-rail-container {
+    padding-bottom: 12px !important;
+  }
+
+  .module-card {
+    min-width: 200px !important;
+  }
+
+  /* ── Clarity Lab ── */
+  .clarity-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .clarity-lab-view {
+    padding: 24px 20px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+
+  .feynman-step {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .feynman-step > div:first-child {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 10px !important;
+  }
+
+  /* ── Foco (Pomodoro) ── */
+  .focus-setup-container {
+    padding: 24px 16px !important;
+    align-items: flex-start !important;
+  }
+
+  .focus-setup-container > div {
+    max-width: 100% !important;
+  }
+
+  .focus-dashboard {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .focus-timer-ring {
+    width: 240px !important;
+    height: 240px !important;
+  }
+
+  .focus-metrics-panel {
+    width: 100% !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .focus-active-container {
+    padding: 16px !important;
+  }
+
+  .focus-timer-container {
+    width: 220px !important;
+    height: 220px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .focus-timer-container svg {
+    width: 220px !important;
+    height: 220px !important;
+  }
+
+  /* ── Flashcards ── */
+  .flashcard-main {
+    width: 100% !important;
+    padding: 0 16px !important;
+  }
+
+  .flashcard-view {
+    min-height: 380px !important;
+  }
+
+  .flashcard-controls {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .flashcard-controls button {
+    width: 100% !important;
+  }
+
+  /* ── Lesson Page ── */
+  .lesson-header {
+    padding: 0 16px !important;
+  }
+
+  .lesson-header h1 {
+    font-size: 20px !important;
+  }
+
+  .lesson-container > main,
+  .lesson-container > div > main {
+    padding: 24px 16px 80px !important;
+  }
+
+  /* ── Mobile Sidebar Toggle — show on mobile ── */
+  .mobile-sidebar-toggle {
+    display: flex !important;
+  }
+
+  /* ── Profile grid — stack on mobile ── */
+  .profile-grid {
+    grid-template-columns: 1fr !important;
+    justify-items: center;
+    gap: 20px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Grid 2-col to 1-col on mobile ── */
+  .resp-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Redação ── */
+  .redacao-result-container {
+    grid-template-columns: 1fr !important;
+  }
+
+  .redacao-result-container aside {
+    order: 2;
+  }
+
+  .redacao-result-container main {
+    order: 1;
+  }
+
+  .transcription-review-footer {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  /* ── Edital Mapeado ── */
+  .edital-page {
+    padding: 24px 16px 80px !important;
+  }
+
+  /* ── Corretor Topado ── */
+  iframe[title="Corretor Topado"] {
+    min-height: calc(100vh - 120px) !important;
+  }
+
+  /* ── Toast / Fixed elements ── */
+  div[style*="position: fixed"][style*="bottom: 32px"] {
+    left: 16px !important;
+    right: 16px !important;
+    transform: none !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+  
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .nav-sales {
+    padding: 0 16px !important;
+    height: auto !important;
+    min-height: 64px !important;
+    flex-direction: row !important; /* Keep logo and menu on same line if possible, or stack if small */
+    justify-content: space-between !important;
+  }
+  
+  .hero-sales {
+    padding-top: 100px !important;
+    padding-bottom: 40px !important;
+  }
+  
+  .section-padding {
+    padding: 60px 20px !important;
+  }
+  /* Foco — Achievements hexagons: 4→2 cols */
+  .focus-setup-container div[style*="repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  /* Foco — Daily challenges: 3→1 col */
+  .focus-setup-container div[style*="1fr 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Module cards smaller */
+  .module-card {
+    min-width: 160px !important;
+  }
+
+  .track-rail-container {
+    gap: 10px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   EXTRA-SMALL MOBILE (≤480px)
+══════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .top-tab-bar > img {
+    display: none !important;
+  }
+
+  .top-tab-bar button {
+    padding: 0 8px !important;
+    font-size: 10px !important;
+    gap: 4px !important;
+  }
+
+  .top-tab-bar button svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  .focus-setup-container {
+    padding: 20px 12px !important;
+  }
+
+  /* Typography */
+  h1 {
+    font-size: clamp(22px, 6vw, 32px) !important;
+    word-break: break-word;
+  }
+
+  h2 {
+    font-size: clamp(16px, 4.5vw, 22px) !important;
+  }
+
+  /* Nav pills compact */
+  .nav-pills-container {
+    gap: 4px !important;
+  }
+
+  .nav-pills-container button {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Search results */
+  .search-results-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   TINY MOBILE (≤380px)
+══════════════════════════════════════════════════ */
+@media (max-width: 380px) {
+  .module-card {
+    min-width: 140px !important;
+  }
+
+  .focus-setup-container div[style*="repeat(2"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  header h1 {
+    font-size: 22px !important;
+  }
+
+  .edital-page {
+    padding: 16px 12px 80px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   LANDSCAPE ORIENTATION — phones & small tablets
+══════════════════════════════════════════════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Reduce timer size in landscape */
+  .focus-timer-container {
+    width: 180px !important;
+    height: 180px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .focus-timer-container svg {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .focus-active-container {
+    padding: 8px 16px !important;
+  }
+
+  /* Reduce hero padding */
+  header {
+    padding: 20px 16px 24px !important;
+  }
+
+  /* Nav compact */
+  nav {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   COSMIC AUTH PAGE — RESPONSIVE
+══════════════════════════════════════════════════ */
+
+/* Tablet (≤768px): stack hero vertically, center text */
+@media (max-width: 768px) {
+  .cosmic-float-in {
+    flex-direction: column !important;
+    gap: 32px !important;
+    padding: 24px 20px !important;
+    min-height: auto !important;
+    justify-content: flex-start !important;
+    padding-top: 32px !important;
+  }
+
+  .cosmic-float-in > div:first-child {
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  .cosmic-float-in > div:first-child p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .cosmic-float-in > div:last-child {
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+
+  .cosmic-float-in > div:last-child > div {
+    padding: 28px 20px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Small mobile (≤480px): tighter spacing */
+@media (max-width: 480px) {
+  .cosmic-float-in {
+    padding: 16px 14px !important;
+    gap: 24px !important;
+  }
+
+  .cosmic-float-in > div:first-child h1 {
+    font-size: 26px !important;
+  }
+
+  .cosmic-float-in > div:first-child p {
+    font-size: 14px !important;
+  }
+
+  .cosmic-float-in > div:last-child > div {
+    padding: 24px 16px !important;
+  }
+}
+
+/* Tiny mobile (≤380px) */
+@media (max-width: 380px) {
+  .cosmic-float-in > div:first-child h1 {
+    font-size: 22px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   PRINT STYLES
+══════════════════════════════════════════════════ */
+@media print {
+  nav, .nav-pills-container, .search-container {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .edital-page {
+    max-width: 100% !important;
+    padding: 20px !important;
+  }
+}
+@media (max-width: 600px) {
+  .step-indicator {
+    gap: 4px !important;
+  }
+  
+  .step-dot {
+    width: 6px !important;
+    height: 6px !important;
+  }
+  
+  .step-dot-active {
+    width: 20px !important;
+  }
+  
+  .form-card {
+    padding: 16px !important;
+  }
+  
+  .btn-mobile-full {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  
+  .quiz-option {
+    padding: 12px !important;
+    font-size: 13px !important;
+  }
+}
