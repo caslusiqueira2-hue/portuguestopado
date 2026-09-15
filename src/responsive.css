@@ -891,3 +891,334 @@ html, body, #root {
     font-size: 13px !important;
   }
 }
+
+/* ══════════════════════════════════════════════════
+   NEOBRUTALISM UNIVERSAL SYSTEM — PLATAFORMA AURA
+   Applied across Dashboard, Lessons, Quizzes, Tools & Modals
+══════════════════════════════════════════════════ */
+
+:root {
+  --neo-canvas: #FAF8F3;
+  --neo-card-bg: #FFFFFF;
+  --neo-ink: #111827;
+  --neo-mint: #00E599;
+  --neo-mint-soft: #D1FAE5;
+  --neo-yellow: #FEF08A;
+  --neo-sky: #BAE6FD;
+  --neo-coral: #FECACA;
+  --neo-border-width: 2.5px;
+  --neo-border: 2.5px solid #111827;
+  --neo-shadow-sm: 2px 2px 0px #111827;
+  --neo-shadow: 4px 4px 0px #111827;
+  --neo-shadow-lg: 6px 6px 0px #111827;
+  --neo-shadow-xl: 8px 8px 0px #111827;
+}
+
+/* ── NeoBrutalist Base Canvas & Layout ── */
+.main-content-area {
+  background: var(--neo-canvas) !important;
+  color: var(--neo-ink) !important;
+}
+
+/* ── NeoBrutalist Utility Classes ── */
+.neo-box {
+  background: var(--neo-card-bg) !important;
+  border: var(--neo-border) !important;
+  box-shadow: var(--neo-shadow) !important;
+  border-radius: 16px !important;
+  color: var(--neo-ink) !important;
+  transition: all 0.15s ease !important;
+}
+
+.neo-box:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+}
+
+.neo-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 12px 20px !important;
+  border: var(--neo-border) !important;
+  box-shadow: var(--neo-shadow) !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: var(--neo-shadow-lg) !important;
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0px var(--neo-ink) !important;
+}
+
+.neo-btn-mint {
+  background: var(--neo-mint) !important;
+  color: var(--neo-ink) !important;
+}
+
+.neo-btn-yellow {
+  background: var(--neo-yellow) !important;
+  color: var(--neo-ink) !important;
+}
+
+.neo-btn-white {
+  background: #FFFFFF !important;
+  color: var(--neo-ink) !important;
+}
+
+/* ── Internal Cards & Panels Overrides ── */
+.main-content-area div[style*="background: rgba(24, 24, 27"],
+.main-content-area div[style*="background: rgba(24,24,27"],
+.main-content-area div[style*="background: rgb(24, 24, 27)"],
+.main-content-area div[style*="background: #18181b"] {
+  background: #FFFFFF !important;
+  border: 2.5px solid #111827 !important;
+  box-shadow: 5px 5px 0px #111827 !important;
+  border-radius: 18px !important;
+  color: #111827 !important;
+}
+
+/* Override dark texts inside white cards */
+.main-content-area div[style*="background: #FFFFFF"] h1,
+.main-content-area div[style*="background: #FFFFFF"] h2,
+.main-content-area div[style*="background: #FFFFFF"] h3,
+.main-content-area div[style*="background: #FFFFFF"] h4,
+.main-content-area div[style*="background: #FFFFFF"] p,
+.main-content-area div[style*="background: #FFFFFF"] span,
+.main-content-area h1,
+.main-content-area h2,
+.main-content-area h3 {
+  color: #111827 !important;
+}
+
+.main-content-area p {
+  color: #374151 !important;
+}
+
+/* ── Top Bar & Navigation ── */
+.top-tab-bar {
+  background: #FFFFFF !important;
+  border-bottom: 2.5px solid #111827 !important;
+  box-shadow: 0 3px 0px #111827 !important;
+}
+
+.top-tab-bar button {
+  color: #111827 !important;
+}
+
+/* ── Sidebar Styling ── */
+.app-sidebar,
+.app-sidebar-mobile {
+  background: #FFFFFF !important;
+  border-right: 2.5px solid #111827 !important;
+  box-shadow: 4px 0px 0px #111827 !important;
+}
+
+.sidebar-mobile-header {
+  background: #FEF08A !important;
+  border-bottom: 2.5px solid #111827 !important;
+  box-shadow: 0 2px 0px #111827 !important;
+}
+
+/* ── Module Cards (HomePage & Rails) ── */
+.module-card {
+  border: 2.5px solid #111827 !important;
+  box-shadow: 4px 4px 0px #111827 !important;
+  border-radius: 16px !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.module-card:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0px #111827 !important;
+}
+
+/* ── Module Panel Modal ── */
+.module-modal-container {
+  background: #FFFFFF !important;
+  border: 3px solid #111827 !important;
+  box-shadow: 8px 8px 0px #111827 !important;
+  border-radius: 20px !important;
+  color: #111827 !important;
+}
+
+/* ── Lesson Reader (LessonPage) ── */
+.lesson-container {
+  background: #FAF8F3 !important;
+  color: #111827 !important;
+}
+
+.lesson-container aside,
+.lesson-container > div > aside:first-of-type {
+  background: #FFFFFF !important;
+  border-right: 2.5px solid #111827 !important;
+  box-shadow: 4px 0 0 #111827 !important;
+}
+
+.lesson-container aside button {
+  border-radius: 10px !important;
+  transition: all 0.15s ease !important;
+}
+
+.lesson-container aside button:hover {
+  background: #FAF8F3 !important;
+  border: 1.5px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+}
+
+.lesson-container aside button.active,
+.lesson-container aside button[style*="background: rgba(16, 185, 129"] {
+  background: #00E599 !important;
+  color: #111827 !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 2.5px 2.5px 0px #111827 !important;
+  font-weight: 800 !important;
+}
+
+.lesson-container main {
+  background: #FAF8F3 !important;
+  color: #111827 !important;
+}
+
+.lesson-container main section {
+  background: #FFFFFF !important;
+  border: 2.5px solid #111827 !important;
+  box-shadow: 5px 5px 0px #111827 !important;
+  border-radius: 18px !important;
+  padding: 32px !important;
+  margin-bottom: 32px !important;
+}
+
+.lesson-container main section h1,
+.lesson-container main section h2,
+.lesson-container main section h3,
+.lesson-container main section h4 {
+  color: #111827 !important;
+  font-weight: 900 !important;
+}
+
+.lesson-container main section p,
+.lesson-container main section li {
+  color: #1f2937 !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+}
+
+/* Callout and highlight boxes inside lessons */
+.lesson-container .callout,
+.lesson-container div[style*="border-left"] {
+  border: 2px solid #111827 !important;
+  border-left: 6px solid #00E599 !important;
+  background: #ECFDF5 !important;
+  box-shadow: 3px 3px 0px #111827 !important;
+  border-radius: 12px !important;
+  color: #111827 !important;
+  padding: 16px 20px !important;
+}
+
+/* Quiz boxes inside lesson sections */
+.lesson-container .quiz-option,
+.lesson-container button[style*="border: 1px solid"] {
+  background: #FAF8F3 !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 3px 3px 0px #111827 !important;
+  border-radius: 12px !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  transition: all 0.15s ease !important;
+}
+
+.lesson-container .quiz-option:hover,
+.lesson-container button[style*="border: 1px solid"]:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 5px 5px 0px #111827 !important;
+  background: #FFFFFF !important;
+}
+
+/* ── Form Inputs Universal NeoBrutalism ── */
+.main-content-area input:not([type="checkbox"]):not([type="radio"]),
+.main-content-area textarea,
+.main-content-area select {
+  background: #FAF8F3 !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+  border-radius: 10px !important;
+  color: #111827 !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.main-content-area input:focus,
+.main-content-area textarea:focus,
+.main-content-area select:focus {
+  background: #FFFFFF !important;
+  border-color: #111827 !important;
+  box-shadow: 3px 3px 0px #00E599 !important;
+}
+
+/* ── Pomodoro / Foco Tool ── */
+.focus-setup-container,
+.focus-active-container {
+  color: #111827 !important;
+}
+
+.focus-setup-container div[style*="background: rgba(24, 24, 27"],
+.focus-active-container div[style*="background: rgba(24, 24, 27"] {
+  background: #FFFFFF !important;
+  border: 2.5px solid #111827 !important;
+  box-shadow: 6px 6px 0px #111827 !important;
+  border-radius: 20px !important;
+}
+
+/* ── Flashcards Tool ── */
+.flashcard-view {
+  background: #FFFFFF !important;
+  border: 3px solid #111827 !important;
+  box-shadow: 8px 8px 0px #111827 !important;
+  border-radius: 24px !important;
+  color: #111827 !important;
+}
+
+/* ── Simulado IA Page ── */
+.simulado-topic-chip {
+  background: #FAF8F3 !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+  border-radius: 10px !important;
+  color: #111827 !important;
+  font-weight: 800 !important;
+}
+
+.simulado-topic-chip.active {
+  background: #00E599 !important;
+  box-shadow: 3px 3px 0px #111827 !important;
+}
+
+/* ── Corretor Topado / IA Redação ── */
+.corretor-editor-card {
+  background: #FFFFFF !important;
+  border: 3px solid #111827 !important;
+  box-shadow: 6px 6px 0px #111827 !important;
+  border-radius: 20px !important;
+}
+
+/* ── Floating Mini Timer Badge ── */
+div[style*="position: fixed"][style*="bottom: 24px"][style*="right: 24px"] {
+  background: #FFFFFF !important;
+  border: 2.5px solid #111827 !important;
+  box-shadow: 4px 4px 0px #111827 !important;
+  border-radius: 14px !important;
+  color: #111827 !important;
+}

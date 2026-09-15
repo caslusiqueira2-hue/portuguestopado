@@ -23,15 +23,16 @@ import "./responsive.css";
 /* ══════════════════════════════════════════════════
    CONSTANTS
 ══════════════════════════════════════════════════ */
-const ACCENT = "#10B981"; // Emerald green
-const RED = "#C0392B";
-const BG = "#09090b"; // zinc-950
-const CARD_BG = "#18181b"; // zinc-900
-const CARD_BG_HOVER = "#27272a"; // zinc-800
-const BORDER = "rgba(255,255,255,0.06)";
-const BORDER_GLOW = "rgba(16,185,129,0.3)"; // emerald glow
+const ACCENT = "#00E599"; // Neon Mint
+const ACCENT_DARK = "#059669"; // Emerald
+const RED = "#EF4444";
+const BG = "#FAF8F3"; // Warm cream canvas
+const CARD_BG = "#FFFFFF"; // Clean white card
+const CARD_BG_HOVER = "#F9FAFB"; // Soft gray hover
+const BORDER = "#111827"; // Ink black border
+const BORDER_GLOW = "#111827";
 
-/* ── Cosmic Starfield for main app ── */
+/* ── NeoBrutalist Dynamic Grid Canvas ── */
 function CosmicBackground() {
   const canvasRef = useRef(null);
   useEffect(() => {
@@ -41,63 +42,36 @@ function CosmicBackground() {
     let animId;
     let w, h;
     const particles = [];
-    const COUNT = 90;
-    const SYMS = ["?", "!", ".", ",", ";", ":", "á", "é", "ã", "ç", "ê", "ô", "à", "•", "°", "—"];
-    const shootingStars = [];
-    function spawnStar() {
-      shootingStars.push({
-        x: Math.random() * w * 0.8, y: Math.random() * h * 0.4,
-        len: 60 + Math.random() * 80, speed: 4 + Math.random() * 4,
-        angle: Math.PI / 4 + (Math.random() - 0.5) * 0.3,
-        opacity: 0.5 + Math.random() * 0.3, life: 1,
-        decay: 0.008 + Math.random() * 0.008,
-      });
-    }
+    const COUNT = 45;
+    const SYMS = ["+", "×", "●", "■", "▲", "✦", "—", "A", "B", "C", "?", "!"];
     function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
     function init() {
       resize(); particles.length = 0;
       for (let i = 0; i < COUNT; i++) {
         particles.push({
           x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.12 - 0.03,
-          size: Math.random() * 1.8 + 0.6, opacity: Math.random() * 0.1 + 0.015,
-          type: Math.random() > 0.5 ? "symbol" : "dot",
-          symbol: SYMS[Math.floor(Math.random() * SYMS.length)], green: Math.random(),
+          vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.18 - 0.02,
+          size: Math.random() * 1.5 + 0.8, opacity: Math.random() * 0.12 + 0.03,
+          type: Math.random() > 0.4 ? "symbol" : "dot",
+          symbol: SYMS[Math.floor(Math.random() * SYMS.length)],
         });
       }
     }
-    let lastSpawn = 0;
-    function draw(ts) {
+    function draw() {
       ctx.clearRect(0, 0, w, h);
-      if (ts - lastSpawn > 2500 + Math.random() * 3500) { spawnStar(); lastSpawn = ts; }
       for (const p of particles) {
         p.x += p.vx; p.y += p.vy;
-        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
+        if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20;
         ctx.globalAlpha = p.opacity;
         if (p.type === "dot") {
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(16,${80 + Math.floor(p.green * 105)},129,0.6)`; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = "#111827"; ctx.fill();
         } else {
-          ctx.fillStyle = `rgba(16,${100 + Math.floor(p.green * 85)},129,0.5)`;
-          ctx.font = `${p.size * 7}px 'Plus Jakarta Sans', monospace`;
+          ctx.fillStyle = "#111827";
+          ctx.font = `bold ${p.size * 9}px 'Plus Jakarta Sans', monospace`;
           ctx.fillText(p.symbol, p.x, p.y);
         }
-      }
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const s = shootingStars[i];
-        s.x += Math.cos(s.angle) * s.speed; s.y += Math.sin(s.angle) * s.speed;
-        s.life -= s.decay;
-        if (s.life <= 0) { shootingStars.splice(i, 1); continue; }
-        const tX = s.x - Math.cos(s.angle) * s.len, tY = s.y - Math.sin(s.angle) * s.len;
-        const grad = ctx.createLinearGradient(tX, tY, s.x, s.y);
-        grad.addColorStop(0, "rgba(16,185,129,0)");
-        grad.addColorStop(0.7, `rgba(16,185,129,${s.opacity * s.life * 0.4})`);
-        grad.addColorStop(1, `rgba(255,255,255,${s.opacity * s.life})`);
-        ctx.globalAlpha = 1; ctx.beginPath(); ctx.moveTo(tX, tY); ctx.lineTo(s.x, s.y);
-        ctx.strokeStyle = grad; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.beginPath(); ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${s.life * 0.8})`; ctx.fill();
       }
       ctx.globalAlpha = 1;
       animId = requestAnimationFrame(draw);
@@ -106,7 +80,12 @@ function CosmicBackground() {
     window.addEventListener("resize", resize);
     return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
   }, []);
-  return <canvas ref={canvasRef} style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", willChange: "transform" }} />;
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
+      <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(#111827 1.2px, transparent 1.2px)", backgroundSize: "26px 26px", opacity: 0.28 }} />
+      <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, pointerEvents: "none" }} />
+    </div>
+  );
 }
 
 /* ── Icon Badge Wrapper ── */
@@ -716,29 +695,23 @@ function SidebarNavItem({ label, icon: Icon, active, onClick, variant, collapsed
       style={{
         width: "100%",
         display: "flex", alignItems: "center", gap: 12,
-        padding: collapsed ? "11px 0" : "11px 16px",
+        padding: collapsed ? "10px 0" : "10px 14px",
         justifyContent: collapsed ? "center" : "flex-start",
         borderRadius: 10,
-        border: "none",
-        background: active ? `${activeColor}12` : hov ? "rgba(255,255,255,0.04)" : "transparent",
-        color: active ? (isRed ? RED : "#fff") : hov ? "#ccc" : "#777",
+        border: active ? "2px solid #111827" : hov ? "2px solid #111827" : "2px solid transparent",
+        boxShadow: active || hov ? "2.5px 2.5px 0px #111827" : "none",
+        background: active ? (isRed ? "#FECACA" : "#00E599") : hov ? "#FAF8F3" : "transparent",
+        color: "#111827",
         fontSize: 13,
-        fontWeight: active ? 700 : 500,
+        fontWeight: active ? 900 : 700,
         cursor: "pointer",
         fontFamily: "inherit",
-        transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+        transition: "all 0.15s ease",
         position: "relative",
+        transform: active || hov ? "translate(-1px, -1px)" : "none",
       }}
     >
-      {active && (
-        <div style={{
-          position: "absolute", left: 0, top: "50%", transform: "translateY(-50%)",
-          width: 3, height: 20, borderRadius: "0 3px 3px 0",
-          background: activeColor,
-          boxShadow: `0 0 8px ${activeColor}60`,
-        }} />
-      )}
-      {Icon && <Icon size={18} strokeWidth={active ? 2 : 1.5} color={active ? activeColor : hov ? "#ccc" : "#666"} />}
+      {Icon && <Icon size={18} strokeWidth={active ? 2.5 : 2} color="#111827" />}
       {!collapsed && <span>{label}</span>}
     </button>
   );
@@ -929,9 +902,9 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
           position: "fixed", left: 0, top: 0,
           zIndex: 300,
           display: "flex", flexDirection: "column",
-          background: "rgba(9,9,11,0.5)",
-          backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)",
-          borderRight: "1px solid rgba(16,185,129,0.1)",
+          background: "#FFFFFF",
+          borderRight: "2.5px solid #111827",
+          boxShadow: "3px 0px 0px #111827",
           overflowY: "auto", overflowX: "hidden",
           transition: "width 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
           flexShrink: 0,
@@ -946,9 +919,9 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
         position: "fixed", left: 0, top: 0, zIndex: 300,
         display: "none",
         flexDirection: "column",
-        background: "rgba(9,9,11,0.95)",
-        backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)",
-        borderRight: "1px solid rgba(16,185,129,0.1)",
+        background: "#FFFFFF",
+        borderRight: "3px solid #111827",
+        boxShadow: "6px 0px 0px #111827",
         overflowY: "auto", overflowX: "hidden",
         transform: mobileOpen ? "translateX(0)" : "translateX(-100%)",
         transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -997,49 +970,47 @@ function ModuleCard({ modulo, area, onClick, size }) {
         width: isLarge ? 320 : isMedium ? 260 : 220,
         aspectRatio: "16/9",
         flexShrink: 0,
-        borderRadius: 20,
         overflow: "hidden",
         cursor: "pointer",
         position: "relative",
-        transform: hov ? "scale(1.04)" : "scale(1)",
-        transition: "all 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
-        boxShadow: hov
-          ? `0 20px 50px rgba(0,0,0,0.5), 0 0 20px rgba(16,185,129,0.12), 0 0 0 1px ${BORDER_GLOW}`
-          : `0 2px 12px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.06)`,
+        borderRadius: 18,
+        border: "2.5px solid #111827",
+        transform: hov ? "translate(-2px, -2px)" : "translate(0, 0)",
+        transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        boxShadow: hov ? "6px 6px 0px #111827" : "4px 4px 0px #111827",
         background: area.coverImage
           ? `url(${area.coverImage}) center/cover no-repeat`
-          : `linear-gradient(145deg, ${CARD_BG} 0%, rgba(24,24,27,0.8) 100%)`,
+          : `linear-gradient(145deg, ${CARD_BG} 0%, #FAF8F3 100%)`,
       }}
     >
-      {/* Glass overlay that catches light */}
+      {/* Glass overlay */}
       <div style={{
         position: "absolute", inset: 0, zIndex: 5,
-        background: hov
-          ? "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%, rgba(16,185,129,0.03) 100%)"
-          : "linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%)",
-        transition: "all 0.35s",
+        background: "rgba(0,0,0,0.15)",
+        transition: "all 0.2s",
         pointerEvents: "none",
       }} />
 
       {/* Icon accent top */}
       <div style={{
-        position: "absolute", top: 14, left: 16, zIndex: 6,
-        opacity: hov ? 0.9 : 0.5,
-        transition: "opacity 0.3s",
-        filter: hov ? "drop-shadow(0 0 6px rgba(16,185,129,0.3))" : "none",
+        position: "absolute", top: 12, left: 14, zIndex: 6,
+        background: "#FFFFFF", border: "2px solid #111827", borderRadius: 10,
+        boxShadow: "2px 2px 0px #111827", padding: "6px",
+        display: "flex", alignItems: "center", justifyContent: "center",
       }}>
-        {area.icon ? React.createElement(area.icon, { size: isLarge ? 22 : 18, strokeWidth: 1.5, color: ACCENT }) : null}
+        {area.icon ? React.createElement(area.icon, { size: isLarge ? 20 : 16, strokeWidth: 2.5, color: "#111827" }) : null}
       </div>
 
       {/* Progress percentage badge */}
       {modulo.progresso > 0 && (
         <div style={{
           position: "absolute", top: 12, right: 14, zIndex: 8,
-          background: "rgba(16,185,129,0.15)", backdropFilter: "blur(8px)",
-          border: "1px solid rgba(16,185,129,0.25)",
-          borderRadius: 20, padding: "3px 10px",
-          fontSize: 11, fontWeight: 800, color: ACCENT,
-          letterSpacing: "-0.02em",
+          background: "#FEF08A",
+          border: "2px solid #111827",
+          boxShadow: "2px 2px 0px #111827",
+          borderRadius: 8, padding: "2px 8px",
+          fontSize: 11, fontWeight: 900, color: "#111827",
+          letterSpacing: "-0.01em",
         }}>
           {modulo.progresso}%
         </div>
@@ -7400,10 +7371,10 @@ export default function App() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body { background: ${BG}; }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #18181b; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 99px; }
+        html, body { background: ${BG}; color: #111827; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FAF8F3; }
+        ::-webkit-scrollbar-thumb { background: #111827; border-radius: 99px; }
         @keyframes slideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
         @keyframes fadeInUp { from { opacity: 0; transform: translate(-50%, -48%); } to { opacity: 1; transform: translate(-50%, -50%); } }
         @keyframes hexPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
@@ -7423,9 +7394,8 @@ export default function App() {
         }
       `}</style>
 
-      <div style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", background: BG, minHeight: "100vh", color: "#fff", position: "relative" }}>
+      <div style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", background: BG, minHeight: "100vh", color: "#111827", position: "relative" }}>
         {(page === "home" || page === "treino" || page === "pomodoro" || page === "profile" || page === "edital" || page === "admin" || page === "ranking" || page === "simulado" || page === "rotina") && <CosmicBackground />}
-        {(page === "home" || page === "treino" || page === "pomodoro" || page === "profile" || page === "edital" || page === "admin" || page === "ranking" || page === "simulado" || page === "rotina") && <div style={{ position: "fixed", inset: 0, zIndex: 1, pointerEvents: "none", background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(16,185,129,0.05) 0%, transparent 70%)" }} />}
         <GlobalNav
           page={page}
           onHome={onHome}
@@ -7458,15 +7428,15 @@ export default function App() {
               {/* Top tab bar — Aulas, Treino, Corretor */}
               <div className="top-tab-bar nav-top-bar" style={{
                 position: "sticky", top: 0, zIndex: 190,
-                display: "flex", alignItems: "center", gap: 0,
-                padding: "0 8px",
-                height: 46,
-                background: "rgba(9,9,11,0.82)",
-                backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
-                borderBottom: "1px solid rgba(255,255,255,0.06)",
+                display: "flex", alignItems: "center", gap: 8,
+                padding: "0 16px",
+                height: 52,
+                background: "#FFFFFF",
+                borderBottom: "2.5px solid #111827",
+                boxShadow: "0 2px 0 #111827",
               }}>
-                <img src={logoTopadoNew} alt="Plataforma AURA" onClick={onHome} style={{ height: 34, objectFit: "contain", marginLeft: 8, marginRight: 16, cursor: "pointer" }} />
-                <div style={{ display: "flex", alignItems: "center", flex: 1, justifyContent: "center" }}>
+                <img src={logoTopadoNew} alt="Plataforma AURA" onClick={onHome} style={{ height: 36, objectFit: "contain", marginLeft: 4, marginRight: 16, cursor: "pointer" }} />
+                <div style={{ display: "flex", alignItems: "center", flex: 1, justifyContent: "center", gap: 6 }}>
                 {[
                   { label: "Aulas", icon: BookOpen, key: "aula", onClick: () => { onHome(); setTimeout(() => document.getElementById("trilhas")?.scrollIntoView({ behavior: "smooth" }), 100); } },
                   { label: "Trilha da Aprovação", icon: Target, key: "treino", isLocked: userPlan === 'basico' && !isAdmin },
@@ -7480,19 +7450,22 @@ export default function App() {
                   return (
                     <button key={item.key} onClick={onClick} style={{
                       display: "flex", alignItems: "center", gap: 7,
-                      padding: "0 18px", height: "100%",
-                      background: "none", border: "none", cursor: "pointer",
-                      fontFamily: "inherit", fontSize: 13, fontWeight: active ? 700 : 500,
-                      color: active ? "#fff" : "#888",
-                      borderBottom: active ? `2px solid ${item.key === "corretor" ? RED : ACCENT}` : "2px solid transparent",
-                      transition: "all 0.15s",
+                      padding: "6px 14px", height: 38,
+                      borderRadius: 10,
+                      background: active ? "#00E599" : "transparent",
+                      border: active ? "2px solid #111827" : "2px solid transparent",
+                      boxShadow: active ? "2px 2px 0px #111827" : "none",
+                      cursor: "pointer",
+                      fontFamily: "inherit", fontSize: 13, fontWeight: active ? 900 : 700,
+                      color: "#111827",
+                      transition: "all 0.15s ease",
                       position: "relative"
                     }}>
-                      <item.icon size={15} strokeWidth={active ? 2 : 1.5} color={active ? (item.key === "corretor" ? RED : ACCENT) : "#666"} />
+                      <item.icon size={16} strokeWidth={active ? 2.5 : 2} color="#111827" />
                       {item.label}
                       {item.isLocked && (
-                        <div style={{ position: "absolute", top: 4, right: 4, width: 12, height: 12, borderRadius: "50%", background: "#000", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <ShieldCheck size={8} color={ACCENT} />
+                        <div style={{ position: "absolute", top: 2, right: 2, width: 14, height: 14, borderRadius: "50%", background: "#FEF08A", border: "1.5px solid #111827", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <ShieldCheck size={9} color="#111827" strokeWidth={2.5} />
                         </div>
                       )}
                     </button>
