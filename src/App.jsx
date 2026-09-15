@@ -1297,28 +1297,30 @@ function ProfilePage({ user, onUpdateUser, onHome, onUpgrade, session, userPlan 
           </div>
 
           <div>
-            <label style={{ display: "block", fontSize: 11, fontWeight: 800, color: "#555", textTransform: "uppercase", marginBottom: 8 }}>Nome de Exibição</label>
+            <label style={{ display: "block", fontSize: 12, fontWeight: 900, color: "#111827", textTransform: "uppercase", marginBottom: 8 }}>Nome de Exibição</label>
             <input
               value={tempName}
               onChange={e => setTempName(e.target.value)}
               placeholder="Seu nome"
-              style={{ width: "100%", background: "#111", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, padding: "12px 16px", color: "#fff", fontSize: 15, fontFamily: "inherit", outline: "none" }}
+              style={{ width: "100%", background: "#FFFFFF", border: "2px solid #111827", boxShadow: "2px 2px 0px #111827", borderRadius: 8, padding: "12px 16px", color: "#111827", fontSize: 15, fontWeight: 700, fontFamily: "inherit", outline: "none" }}
             />
           </div>
 
           <div>
-            <label style={{ display: "block", fontSize: 11, fontWeight: 800, color: "#555", textTransform: "uppercase", marginBottom: 8 }}>Configurações de Idioma</label>
-            <div style={{ padding: "12px 16px", background: "rgba(255,255,255,0.03)", borderRadius: 6, border: "1px solid rgba(255,255,255,0.05)", fontSize: 14, color: "#aaa" }}>Português (Brasil)</div>
+            <label style={{ display: "block", fontSize: 12, fontWeight: 900, color: "#111827", textTransform: "uppercase", marginBottom: 8 }}>Configurações de Idioma</label>
+            <div style={{ padding: "12px 16px", background: "#FAF8F3", borderRadius: 8, border: "2px solid #111827", fontSize: 14, color: "#111827", fontWeight: 700 }}>Português (Brasil)</div>
           </div>
 
           <button
             onClick={save}
             style={{
               alignSelf: "flex-start", padding: "12px 32px",
-              background: saved ? "#22C97A" : "#fff",
-              color: saved ? "#fff" : "#111",
-              border: "none", borderRadius: 4, fontWeight: 800, fontSize: 13,
-              cursor: "pointer", transition: "all 0.3s ease"
+              background: saved ? "#00E599" : "#FEF08A",
+              color: "#111827",
+              border: "2px solid #111827",
+              boxShadow: "3px 3px 0px #111827",
+              cursor: "pointer", fontFamily: "inherit",
+              transition: "all 0.15s ease",
             }}
           >
             {saved ? "✓ Salvo" : "Salvar Alterações"}
@@ -2394,30 +2396,28 @@ const erros = [
 ];
 
 function Callout({ icon, title, children, color }) {
-  const c = color || "#4F7CFF";
-  // Glassmorphism info box with tinted background
+  const c = color || ACCENT;
   return (
     <div style={{
-      background: `linear-gradient(135deg, ${c}0a 0%, ${c}05 100%)`,
-      backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
-      border: `1px solid ${c}20`,
-      borderLeft: `3px solid ${c}`,
-      borderRadius: "0 12px 12px 0",
-      padding: "18px 20px",
+      background: "#FAF8F3",
+      border: `2px solid #111827`,
+      borderLeft: `5px solid ${c}`,
+      borderRadius: 12,
+      padding: "16px 20px",
       marginBottom: 20,
-      boxShadow: `0 4px 24px ${c}08, inset 0 1px 0 rgba(255,255,255,0.03)`,
+      boxShadow: "3px 3px 0px #111827",
     }}>
-      <p style={{ fontSize: 12, fontWeight: 800, color: c, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8, letterSpacing: "0.04em", textTransform: "uppercase" }}>
+      <p style={{ fontSize: 12, fontWeight: 900, color: c, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8, letterSpacing: "0.04em", textTransform: "uppercase" }}>
         <span style={{ fontSize: 16 }}>{icon}</span>{title}
       </p>
-      <div style={{ fontSize: 13, color: "#a1a1aa", lineHeight: 1.7 }}>{children}</div>
+      <div style={{ fontSize: 14, color: "#1F2937", lineHeight: 1.7, fontWeight: 600 }}>{children}</div>
     </div>
   );
 }
 
 function SectionDivider() {
   return (
-    <div style={{ height: 1, margin: "0 0 12px", background: "linear-gradient(90deg, transparent, rgba(113,113,122,0.15), transparent)" }} />
+    <div style={{ height: 2, margin: "0 0 16px", background: "#111827" }} />
   );
 }
 
@@ -2427,21 +2427,19 @@ function SectionTitle({ number, title, subtitle }) {
       <SectionDivider />
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
         <div style={{
-          width: 32, height: 32, borderRadius: 8,
-          background: `linear-gradient(135deg, ${ACCENT}25, ${ACCENT}10)`,
-          border: `1px solid ${ACCENT}35`,
+          width: 34, height: 34, borderRadius: 10,
+          background: "#FEF08A",
+          border: `2px solid #111827`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 13, fontWeight: 900, color: ACCENT, flexShrink: 0,
-          boxShadow: `0 0 12px ${ACCENT}10`,
+          fontSize: 14, fontWeight: 900, color: "#111827", flexShrink: 0,
+          boxShadow: `2px 2px 0px #111827`,
         }}>{number}</div>
         <h2 style={{
-          fontSize: 20, fontWeight: 900, margin: 0, letterSpacing: "-0.02em",
-          background: "linear-gradient(135deg, #10B981, #f0f0f0 70%)",
-          WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
+          fontSize: 22, fontWeight: 900, margin: 0, letterSpacing: "-0.02em",
+          color: "#111827",
         }}>{title}</h2>
       </div>
-      {subtitle && <p style={{ fontSize: 13, color: "#71717a", marginLeft: 44, lineHeight: 1.6 }}>{subtitle}</p>}
+      {subtitle && <p style={{ fontSize: 13, color: "#4B5563", marginLeft: 46, lineHeight: 1.6, fontWeight: 600 }}>{subtitle}</p>}
     </div>
   );
 }
@@ -2452,38 +2450,38 @@ function SecInferencia() {
       <SectionTitle number="1" title="Interpretar × Decodificar" subtitle="Não é a mesma coisa! Entender essa diferença já te coloca à frente na prova." />
       <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 18 }}>
         {[
-          { label: "INFERÊNCIA", color: "#4F7CFF", icon: "🧠", def: "Identificar informações IMPLÍCITAS — o que está nas entrelinhas.", acoes: ["Sair do explícito para o implícito", "Concluir ideias a partir do que está escrito", "Ir além das palavras sem inventar"] },
-          { label: "DECODIFICAÇÃO", color: "#22C97A", icon: "🔍", def: "Localizar informações EXPLÍCITAS — o que está literalmente escrito.", acoes: ["Buscar dados concretos no texto", "Verificar palavras-chave", "Confirmar informações diretas"] },
+          { label: "INFERÊNCIA", color: "#2563EB", bg: "#EFF6FF", icon: "🧠", def: "Identificar informações IMPLÍCITAS — o que está nas entrelinhas.", acoes: ["Sair do explícito para o implícito", "Concluir ideias a partir do que está escrito", "Ir além das palavras sem inventar"] },
+          { label: "DECODIFICAÇÃO", color: "#059669", bg: "#ECFDF5", icon: "🔍", def: "Localizar informações EXPLÍCITAS — o que está literalmente escrito.", acoes: ["Buscar dados concretos no texto", "Verificar palavras-chave", "Confirmar informações diretas"] },
         ].map(item => (
-          <div key={item.label} style={{ background: CARD_BG, border: `1px solid ${item.color}30`, borderTop: `3px solid ${item.color}`, borderRadius: 10, padding: "18px 16px" }}>
+          <div key={item.label} style={{ background: item.bg, border: `2px solid #111827`, borderTop: `4px solid ${item.color}`, borderRadius: 12, padding: "18px 16px", boxShadow: "3px 3px 0px #111827" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
               <span style={{ fontSize: 20 }}>{item.icon}</span>
-              <span style={{ fontSize: 11, fontWeight: 900, color: item.color, letterSpacing: "0.08em" }}>{item.label}</span>
+              <span style={{ fontSize: 12, fontWeight: 900, color: item.color, letterSpacing: "0.08em" }}>{item.label}</span>
             </div>
-            <p style={{ fontSize: 13, color: "#bbb", marginBottom: 12, lineHeight: 1.6 }}>{item.def}</p>
+            <p style={{ fontSize: 13, color: "#1F2937", marginBottom: 12, lineHeight: 1.6, fontWeight: 600 }}>{item.def}</p>
             {item.acoes.map((a, i) => (
               <div key={i} style={{ display: "flex", gap: 7, alignItems: "flex-start", marginBottom: 5 }}>
                 <span style={{ color: item.color, fontSize: 10, marginTop: 3, flexShrink: 0 }}>▸</span>
-                <span style={{ fontSize: 12, color: "#888" }}>{a}</span>
+                <span style={{ fontSize: 12, color: "#374151", fontWeight: 600 }}>{a}</span>
               </div>
             ))}
           </div>
         ))}
       </div>
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "18px 18px" }}>
-        <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", color: "#444", textTransform: "uppercase", marginBottom: 12 }}>💡 Mesmo texto, duas perguntas diferentes</p>
-        <div style={{ background: "#1e1e1e", borderLeft: "3px solid #F59E0B", borderRadius: "0 8px 8px 0", padding: "12px 14px", marginBottom: 14, fontSize: 13, fontStyle: "italic", color: "#ccc", lineHeight: 1.7 }}>
-          "A linguagem de sinais é uma língua real que requer habilidades expressivas, <strong style={{ color: "#fff", fontStyle: "normal" }}>assim como ocorre nas línguas faladas.</strong>"
+      <div style={{ background: "#FFFFFF", border: `2.5px solid #111827`, borderRadius: 16, padding: "20px", boxShadow: "4px 4px 0px #111827" }}>
+        <p style={{ fontSize: 12, fontWeight: 900, letterSpacing: "0.08em", color: "#111827", textTransform: "uppercase", marginBottom: 12 }}>💡 Mesmo texto, duas perguntas diferentes</p>
+        <div style={{ background: "#FAF8F3", border: "2px solid #111827", borderLeft: "5px solid #F59E0B", borderRadius: "0 10px 10px 0", padding: "14px 16px", marginBottom: 16, fontSize: 14, fontStyle: "italic", color: "#111827", lineHeight: 1.7 }}>
+          "A linguagem de sinais é uma língua real que requer habilidades expressivas, <strong style={{ color: "#111827", fontStyle: "normal", fontWeight: 900, textDecoration: "underline" }}>assim como ocorre nas línguas faladas.</strong>"
         </div>
-        <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+        <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           {[
-            { label: "🔍 DECODIFICAÇÃO", color: "#4F7CFF", q: "O texto afirma que a linguagem de sinais é uma língua real?", r: "→ Sim. Está explícito na primeira linha." },
-            { label: "🧠 INFERÊNCIA", color: "#22C97A", q: "O autor considera as linguagens de sinais e faladas equivalentes?", r: "→ Sim. A comparação implica equiparação." },
+            { label: "🔍 DECODIFICAÇÃO", color: "#2563EB", bg: "#EFF6FF", q: "O texto afirma que a linguagem de sinais é uma língua real?", r: "→ Sim. Está explícito na primeira linha." },
+            { label: "🧠 INFERÊNCIA", color: "#059669", bg: "#ECFDF5", q: "O autor considera as linguagens de sinais e faladas equivalentes?", r: "→ Sim. A comparação implica equiparação." },
           ].map(item => (
-            <div key={item.label} style={{ background: item.color + "10", border: `1px solid ${item.color}25`, borderRadius: 8, padding: "12px 14px" }}>
-              <p style={{ fontSize: 11, fontWeight: 800, color: item.color, margin: "0 0 6px" }}>{item.label}</p>
-              <p style={{ fontSize: 12, color: "#999", margin: "0 0 6px", lineHeight: 1.5 }}>{item.q}</p>
-              <p style={{ fontSize: 12, color: "#22C97A", margin: 0, fontWeight: 700 }}>{item.r}</p>
+            <div key={item.label} style={{ background: item.bg, border: `2px solid #111827`, borderRadius: 10, padding: "14px 16px", boxShadow: "2.5px 2.5px 0px #111827" }}>
+              <p style={{ fontSize: 12, fontWeight: 900, color: item.color, margin: "0 0 6px" }}>{item.label}</p>
+              <p style={{ fontSize: 13, color: "#1F2937", margin: "0 0 8px", lineHeight: 1.5, fontWeight: 600 }}>{item.q}</p>
+              <p style={{ fontSize: 13, color: item.color, margin: 0, fontWeight: 800 }}>{item.r}</p>
             </div>
           ))}
         </div>
@@ -2497,39 +2495,39 @@ function SecErros() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="2" title="Os 3 Erros Fatais de Interpretação" subtitle="Esses erros eliminam mais candidatos do que qualquer conteúdo gramatical." />
-      <Callout icon="⚠️" title="REGRA DE OURO" color="#F59E0B">
-        Na hora da prova: <strong style={{ color: "#fff" }}>esqueça sua opinião.</strong> O que vale é o que o AUTOR escreveu. Nada mais, nada menos.
+      <Callout icon="⚠️" title="REGRA DE OURO" color="#D97706">
+        Na hora da prova: <strong style={{ color: "#111827", fontWeight: 900 }}>esqueça sua opinião.</strong> O que vale é o que o AUTOR escreveu. Nada mais, nada menos.
       </Callout>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {erros.map((e, i) => (
-          <div key={i} style={{ background: CARD_BG, border: `1px solid ${aberto === i ? e.cor + "40" : BORDER}`, borderRadius: 10, overflow: "hidden", transition: "border-color 0.2s" }}>
+          <div key={i} style={{ background: CARD_BG, border: `2px solid #111827`, borderRadius: 12, overflow: "hidden", boxShadow: "3px 3px 0px #111827" }}>
             <button onClick={() => setAberto(aberto === i ? null : i)} style={{ width: "100%", padding: "14px 16px", background: "transparent", border: "none", display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", textAlign: "left", fontFamily: "inherit" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 34, height: 34, borderRadius: 8, flexShrink: 0, background: e.cor + "18", border: `1px solid ${e.cor}30`, display: "flex", alignItems: "center", justifyContent: "center" }}>{e.Icon ? React.createElement(e.Icon, { size: 17, strokeWidth: 1.5, color: e.cor }) : null}</div>
+                <div style={{ width: 36, height: 36, borderRadius: 10, flexShrink: 0, background: e.cor + "20", border: `2px solid #111827`, display: "flex", alignItems: "center", justifyContent: "center" }}>{e.Icon ? React.createElement(e.Icon, { size: 18, strokeWidth: 2, color: "#111827" }) : null}</div>
                 <div>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: 0 }}>{e.tipo}</p>
-                  <p style={{ fontSize: 11, color: "#555", margin: 0 }}>{e.def.slice(0, 55)}...</p>
+                  <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0 }}>{e.tipo}</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: 0, fontWeight: 600 }}>{e.def.slice(0, 55)}...</p>
                 </div>
               </div>
-              <span style={{ color: "#555", fontSize: 18, transition: "transform 0.2s", transform: aberto === i ? "rotate(180deg)" : "none" }}>⌄</span>
+              <span style={{ color: "#111827", fontSize: 18, fontWeight: 900, transition: "transform 0.2s", transform: aberto === i ? "rotate(180deg)" : "none" }}>⌄</span>
             </button>
             {aberto === i && (
-              <div style={{ padding: "0 16px 18px", borderTop: `1px solid ${BORDER}` }}>
-                <p style={{ fontSize: 13, color: "#bbb", lineHeight: 1.65, margin: "14px 0 14px" }}>{e.def}</p>
-                <div style={{ background: "#1e1e1e", borderLeft: `3px solid ${e.cor}`, borderRadius: "0 8px 8px 0", padding: "12px 14px", fontSize: 13, fontStyle: "italic", color: "#ccc", marginBottom: 14, lineHeight: 1.6 }}>{e.texto}</div>
+              <div style={{ padding: "0 16px 18px", borderTop: `2px solid #111827` }}>
+                <p style={{ fontSize: 14, color: "#1F2937", lineHeight: 1.65, margin: "14px 0 14px", fontWeight: 600 }}>{e.def}</p>
+                <div style={{ background: "#FAF8F3", border: "2px solid #111827", borderLeft: `5px solid ${e.cor}`, borderRadius: "0 8px 8px 0", padding: "12px 14px", fontSize: 13, fontStyle: "italic", color: "#111827", marginBottom: 14, lineHeight: 1.6 }}>{e.texto}</div>
                 <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
-                  <div style={{ background: "#FF6B4A10", border: "1px solid #FF6B4A25", borderRadius: 8, padding: "12px 14px" }}>
-                    <p style={{ fontSize: 11, fontWeight: 800, color: "#FF6B4A", margin: "0 0 5px" }}>INCORRETA</p>
-                    <p style={{ fontSize: 12, color: "#999", margin: 0, lineHeight: 1.5 }}>{e.errado}</p>
+                  <div style={{ background: "#FEE2E2", border: "2px solid #111827", borderRadius: 8, padding: "12px 14px" }}>
+                    <p style={{ fontSize: 11, fontWeight: 900, color: "#991B1B", margin: "0 0 5px" }}>INCORRETA</p>
+                    <p style={{ fontSize: 12, color: "#1F2937", margin: 0, lineHeight: 1.5, fontWeight: 600 }}>{e.errado}</p>
                   </div>
-                  <div style={{ background: "#22C97A10", border: "1px solid #22C97A25", borderRadius: 8, padding: "12px 14px" }}>
-                    <p style={{ fontSize: 11, fontWeight: 800, color: "#22C97A", margin: "0 0 5px" }}>CORRETA</p>
-                    <p style={{ fontSize: 12, color: "#999", margin: 0, lineHeight: 1.5 }}>{e.certo}</p>
+                  <div style={{ background: "#D1FAE5", border: "2px solid #111827", borderRadius: 8, padding: "12px 14px" }}>
+                    <p style={{ fontSize: 11, fontWeight: 900, color: "#065F46", margin: "0 0 5px" }}>CORRETA</p>
+                    <p style={{ fontSize: 12, color: "#1F2937", margin: 0, lineHeight: 1.5, fontWeight: 600 }}>{e.certo}</p>
                   </div>
                 </div>
-                <div style={{ background: e.cor + "10", border: `1px solid ${e.cor}25`, borderRadius: 8, padding: "9px 12px", display: "flex", gap: 7 }}>
-                  <span style={{ fontSize: 13 }}>💡</span>
-                  <p style={{ fontSize: 12, color: e.cor, margin: 0, fontWeight: 700 }}>{e.dica}</p>
+                <div style={{ background: "#FEF08A", border: `2px solid #111827`, borderRadius: 8, padding: "10px 14px", display: "flex", gap: 8, alignItems: "center" }}>
+                  <span style={{ fontSize: 14 }}>💡</span>
+                  <p style={{ fontSize: 12, color: "#111827", margin: 0, fontWeight: 800 }}>{e.dica}</p>
                 </div>
               </div>
             )}
@@ -2595,16 +2593,16 @@ function SecGeneros() {
       <SectionTitle number="3" title="Gêneros Textuais" subtitle="Todo texto se apresenta por meio de um gênero. Saber identificar qual é ele define como você vai interpretá-lo." />
 
       {/* ── O QUE É GÊNERO TEXTUAL ── */}
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
           <div style={{ width: 40, height: 40, borderRadius: 10, background: RED + "18", border: `1px solid ${RED}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>📌</div>
           <div>
-            <p style={{ fontSize: 14, fontWeight: 800, color: "#fff", margin: "0 0 8px" }}>O que é gênero textual?</p>
-            <p style={{ fontSize: 13, color: "#bbb", lineHeight: 1.7, margin: "0 0 14px" }}>
-              Gêneros textuais são <strong style={{ color: "#fff" }}>formas de expressão</strong> que a comunicação humana desenvolveu ao longo do tempo. Todo texto se apresenta por meio de um gênero — e a comunicação humana se baseia neles.
+            <p style={{ fontSize: 14, fontWeight: 800, color: "#111827", margin: "0 0 8px" }}>O que é gênero textual?</p>
+            <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.7, margin: "0 0 14px" }}>
+              Gêneros textuais são <strong style={{ color: "#111827" }}>formas de expressão</strong> que a comunicação humana desenvolveu ao longo do tempo. Todo texto se apresenta por meio de um gênero — e a comunicação humana se baseia neles.
             </p>
             {/* Os 4 fatores do gênero — visual igual ao quadro da apostila */}
-            <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#555", margin: "0 0 10px" }}>4 fatores que definem o gênero</p>
+            <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4B5563", margin: "0 0 10px" }}>4 fatores que definem o gênero</p>
             <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
               {[
                 { label: "FORMA", desc: "Estrutura do texto", icon: "📐", cor: "#4F7CFF" },
@@ -2616,7 +2614,7 @@ function SecGeneros() {
                   <span style={{ fontSize: 18, flexShrink: 0 }}>{f.icon}</span>
                   <div>
                     <p style={{ fontSize: 10, fontWeight: 900, color: f.cor, margin: 0, letterSpacing: "0.06em" }}>{f.label}</p>
-                    <p style={{ fontSize: 11, color: "#777", margin: 0 }}>{f.desc}</p>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>{f.desc}</p>
                   </div>
                 </div>
               ))}
@@ -2626,7 +2624,7 @@ function SecGeneros() {
       </div>
 
       {/* ── CARDS DE GÊNEROS — clicáveis ── */}
-      <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#444", marginBottom: 12 }}>
+      <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4B5563", marginBottom: 12 }}>
         Clique em um gênero para ver detalhes
       </p>
       <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 20 }}>
@@ -2645,13 +2643,13 @@ function SecGeneros() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ fontSize: 20 }}>{item.ico}</span>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: 0 }}>{item.g}</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0 }}>{item.g}</p>
               </div>
               <span style={{ fontSize: 14, color: sel === i ? item.cor : "#444", transition: "transform 0.2s", transform: sel === i ? "rotate(180deg)" : "none" }}>⌄</span>
             </div>
-            <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 10px", lineHeight: 1.55 }}>{item.def}</p>
+            <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 10px", lineHeight: 1.55 }}>{item.def}</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-              <p style={{ fontSize: 11, margin: 0 }}>📍 <span style={{ color: "#666" }}>{item.onde}</span></p>
+              <p style={{ fontSize: 11, margin: 0 }}>📍 <span style={{ color: "#4B5563" }}>{item.onde}</span></p>
             </div>
 
             {/* Expandido */}
@@ -2663,13 +2661,13 @@ function SecGeneros() {
                   {item.marcas.map((m, mi) => (
                     <div key={mi} style={{ display: "flex", gap: 7, alignItems: "flex-start" }}>
                       <div style={{ width: 16, height: 16, borderRadius: "50%", background: item.cor + "20", border: `1px solid ${item.cor}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, color: item.cor, fontWeight: 800, flexShrink: 0, marginTop: 1 }}>{mi + 1}</div>
-                      <span style={{ fontSize: 12, color: "#aaa" }}>{m}</span>
+                      <span style={{ fontSize: 12, color: "#4B5563" }}>{m}</span>
                     </div>
                   ))}
                 </div>
                 {/* Exemplo */}
                 <p style={{ fontSize: 10, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: item.cor, margin: "0 0 6px" }}>📝 Exemplo real</p>
-                <div style={{ background: "#1a1a1a", borderLeft: `3px solid ${item.cor}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", fontSize: 12, fontStyle: "italic", color: "#ccc", lineHeight: 1.6, marginBottom: 12 }}>
+                <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: `3px solid ${item.cor}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", fontSize: 12, fontStyle: "italic", color: "#374151", lineHeight: 1.6, marginBottom: 12 }}>
                   {item.ex}
                 </div>
                 {/* Dica prova */}
@@ -2677,7 +2675,7 @@ function SecGeneros() {
                   <span style={{ fontSize: 14, flexShrink: 0 }}>🎯</span>
                   <div>
                     <p style={{ fontSize: 11, fontWeight: 800, color: item.cor, margin: "0 0 2px" }}>{item.perguntaProva}</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: 0, lineHeight: 1.5 }}>{item.respostaProva}</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>{item.respostaProva}</p>
                   </div>
                 </div>
               </div>
@@ -2688,15 +2686,15 @@ function SecGeneros() {
 
       {/* ── TEXTO JORNALÍSTICO — REGRA DE OURO ── */}
       <Callout icon="🎯" title="REGRA DE OURO PARA A PROVA DO IFRN" color={RED}>
-        Texto jornalístico <strong style={{ color: "#fff" }}>sem imagens</strong>? É quase certo que é um destes três:{" "}
-        <strong style={{ color: "#fff" }}>artigo de opinião, notícia ou crônica.</strong>
+        Texto jornalístico <strong style={{ color: "#111827" }}>sem imagens</strong>? É quase certo que é um destes três:{" "}
+        <strong style={{ color: "#111827" }}>artigo de opinião, notícia ou crônica.</strong>
         <br />
-        A diferença está na <strong style={{ color: "#fff" }}>intencionalidade</strong>: o artigo defende, a notícia informa, a crônica reflete.
+        A diferença está na <strong style={{ color: "#111827" }}>intencionalidade</strong>: o artigo defende, a notícia informa, a crônica reflete.
       </Callout>
 
       {/* ── COMO IDENTIFICAR: FLUXOGRAMA MENTAL ── */}
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
-        <p style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#444", marginBottom: 16 }}>🧭 Fluxograma mental — como identificar o gênero</p>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
+        <p style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4B5563", marginBottom: 16 }}>🧭 Fluxograma mental — como identificar o gênero</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
           {[
             { perg: "O texto informa um fato recente com neutralidade?", sim: "→ NOTÍCIA", nao: "Continue..." },
@@ -2707,14 +2705,14 @@ function SecGeneros() {
             <div key={i} style={{ display: "flex", gap: 0 }}>
               {/* Linha vertical */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 28, flexShrink: 0 }}>
-                <div style={{ width: 10, height: 10, borderRadius: "50%", background: i === 0 ? RED : "#2a2a2a", border: `2px solid ${i === 0 ? RED : "#333"}`, flexShrink: 0, marginTop: 14 }} />
-                {i < 3 && <div style={{ width: 2, flex: 1, background: "#2a2a2a", minHeight: 20 }} />}
+                <div style={{ width: 10, height: 10, borderRadius: "50%", background: i === 0 ? RED : "#E5E7EB", border: "2px solid #111827", flexShrink: 0, marginTop: 14 }} />
+                {i < 3 && <div style={{ width: 2, flex: 1, background: "#111827", minHeight: 20 }} />}
               </div>
               <div style={{ flex: 1, paddingBottom: i < 3 ? 12 : 0, paddingTop: 8 }}>
-                <p style={{ fontSize: 13, color: "#ccc", fontWeight: 600, margin: "0 0 4px" }}>{item.perg}</p>
+                <p style={{ fontSize: 13, color: "#374151", fontWeight: 600, margin: "0 0 4px" }}>{item.perg}</p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "#22C97A15", border: "1px solid #22C97A30", color: "#22C97A", fontWeight: 700 }}>SIM {item.sim}</span>
-                  <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "rgba(255,255,255,0.04)", border: `1px solid ${BORDER}`, color: "#666" }}>NÃO {item.nao}</span>
+                  <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "#F3F4F6", border: `1px solid ${BORDER}`, color: "#4B5563" }}>NÃO {item.nao}</span>
                 </div>
               </div>
             </div>
@@ -2724,8 +2722,8 @@ function SecGeneros() {
 
       {/* ── MINI QUIZ DE GÊNEROS ── */}
       <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px" }}>
-        <p style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#444", marginBottom: 4 }}>⚡ Treino rápido — identifique o gênero</p>
-        <p style={{ fontSize: 12, color: "#555", marginBottom: 18 }}>Questões retiradas da apostila. Use o fluxograma!</p>
+        <p style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4B5563", marginBottom: 4 }}>⚡ Treino rápido — identifique o gênero</p>
+        <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 18 }}>Questões retiradas da apostila. Use o fluxograma!</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {quizGeneros.map((q, qi) => {
             const respAtual = quizResp?.[qi];
@@ -2736,8 +2734,8 @@ function SecGeneros() {
                 <div style={{ display: "flex", gap: 10, marginBottom: 12, alignItems: "flex-start" }}>
                   <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: RED + "20", border: `1px solid ${RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 900, color: RED, marginTop: 1 }}>{qi + 1}</span>
                   <div>
-                    <p style={{ fontSize: 11, fontWeight: 700, color: "#555", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.06em" }}>Leia o trecho e identifique o gênero:</p>
-                    <div style={{ background: "#161616", borderLeft: "3px solid #F59E0B", borderRadius: "0 8px 8px 0", padding: "10px 12px", fontSize: 13, fontStyle: "italic", color: "#ccc", lineHeight: 1.65 }}>
+                    <p style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.06em" }}>Leia o trecho e identifique o gênero:</p>
+                    <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderLeft: "3px solid #F59E0B", borderRadius: "0 8px 8px 0", padding: "10px 12px", fontSize: 13, fontStyle: "italic", color: "#374151", lineHeight: 1.65 }}>
                       {q.texto}
                     </div>
                   </div>
@@ -2752,7 +2750,7 @@ function SecGeneros() {
                     return (
                       <button key={oi} onClick={() => !quizRev && setQuizResp(r => ({ ...(r || {}), [qi]: oi }))}
                         style={{ padding: "9px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: quizRev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 7 }}>
-                        <span style={{ width: 18, height: 18, borderRadius: "50%", flexShrink: 0, background: "rgba(255,255,255,0.04)", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: cor }}>
+                        <span style={{ width: 18, height: 18, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: cor }}>
                           {revelado && oi === q.resposta ? "✓" : revelado && oi === respAtual && oi !== q.resposta ? "✗" : String.fromCharCode(65 + oi)}
                         </span>
                         {op}
@@ -2761,9 +2759,9 @@ function SecGeneros() {
                   })}
                 </div>
                 {revelado && (
-                  <div style={{ marginLeft: 32, background: "#161616", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px" }}>
+                  <div style={{ marginLeft: 32, background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px" }}>
                     <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 3px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
-                    <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.6 }}>{q.feedback}</p>
+                    <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.feedback}</p>
                   </div>
                 )}
               </div>
@@ -2783,10 +2781,10 @@ function SecGeneros() {
               {Object.keys(quizResp).filter(k => quizResp[Number(k)] === quizGeneros[Number(k)].resposta).length === quizGeneros.length ? "🏆" : "💪"}
             </span>
             <div>
-              <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: 0 }}>
+              <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0 }}>
                 {Object.keys(quizResp).filter(k => quizResp[Number(k)] === quizGeneros[Number(k)].resposta).length}/{quizGeneros.length} corretas
               </p>
-              <p style={{ fontSize: 11, color: "#888", margin: 0 }}>Continue para a próxima seção!</p>
+              <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Continue para a próxima seção!</p>
             </div>
           </div>
         )}
@@ -2812,18 +2810,18 @@ function SecTipologia() {
         <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
           <div>
             <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: t.cor, margin: "0 0 6px" }}>O que é</p>
-            <p style={{ fontSize: 13, color: "#ddd", lineHeight: 1.65, margin: "0 0 16px" }}>{t.desc}</p>
+            <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.65, margin: "0 0 16px" }}>{t.desc}</p>
             <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: t.cor, margin: "0 0 8px" }}>Como identificar</p>
             {t.marcas.map((m, i) => (
               <div key={i} style={{ display: "flex", gap: 7, alignItems: "flex-start", marginBottom: 6 }}>
                 <div style={{ width: 16, height: 16, borderRadius: "50%", background: t.cor + "20", border: `1px solid ${t.cor}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, color: t.cor, fontWeight: 800, flexShrink: 0, marginTop: 1 }}>{i + 1}</div>
-                <span style={{ fontSize: 12, color: "#aaa" }}>{m}</span>
+                <span style={{ fontSize: 12, color: "#4B5563" }}>{m}</span>
               </div>
             ))}
           </div>
           <div>
             <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: t.cor, margin: "0 0 8px" }}>Exemplo</p>
-            <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `3px solid ${t.cor}`, borderRadius: "0 8px 8px 0", padding: "14px 14px", fontSize: 13, fontStyle: "italic", color: "#ccc", lineHeight: 1.7, whiteSpace: "pre-line" }}>{t.ex}</div>
+            <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${t.cor}`, borderRadius: "0 8px 8px 0", padding: "14px 14px", fontSize: 13, fontStyle: "italic", color: "#374151", lineHeight: 1.7, whiteSpace: "pre-line" }}>{t.ex}</div>
           </div>
         </div>
       </div>
@@ -2845,19 +2843,19 @@ function SecIdeias() {
               <span style={{ fontSize: 18 }}>{item.icon}</span>
               <span style={{ fontSize: 10, fontWeight: 900, color: item.color, letterSpacing: "0.08em", background: item.color + "18", border: `1px solid ${item.color}30`, padding: "2px 8px", borderRadius: 20 }}>{item.label}</span>
             </div>
-            <p style={{ fontSize: 13, color: "#bbb", lineHeight: 1.65, margin: "0 0 12px" }}>{item.desc}</p>
+            <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.65, margin: "0 0 12px" }}>{item.desc}</p>
             {item.como.map((c, i) => (
               <div key={i} style={{ display: "flex", gap: 7, marginBottom: 5 }}>
                 <span style={{ color: item.color, fontSize: 10, marginTop: 3 }}>▸</span>
-                <span style={{ fontSize: 12, color: "#777" }}>{c}</span>
+                <span style={{ fontSize: 12, color: "#4B5563" }}>{c}</span>
               </div>
             ))}
           </div>
         ))}
       </div>
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "18px 18px" }}>
-        <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#444", marginBottom: 12 }}>🔬 Passe o mouse sobre cada parte para ver o rótulo</p>
-        <p style={{ fontSize: 13, color: "#bbb", lineHeight: 2.2, margin: 0 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "18px 18px" }}>
+        <p style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4B5563", marginBottom: 12 }}>🔬 Passe o mouse sobre cada parte para ver o rótulo</p>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 2.2, margin: 0 }}>
           <span title="IDEIA PRINCIPAL" style={{ background: RED + "25", borderBottom: `2px solid ${RED}`, padding: "1px 2px", cursor: "help", borderRadius: 2 }}>A linguagem de sinais é uma língua real que requer habilidades expressivas e comunicativas.</span>{" "}
           <span title="IDEIA SECUNDÁRIA — comparação" style={{ background: "#4F7CFF25", borderBottom: "2px solid #4F7CFF", padding: "1px 2px", cursor: "help", borderRadius: 2 }}>Os cientistas demonstraram que os circuitos cerebrais que dirigem a construção de orações na linguagem falada e na de sinais são essencialmente os mesmos.</span>{" "}
           <span title="IDEIA SECUNDÁRIA — dado adicional" style={{ background: "#22C97A25", borderBottom: "2px solid #22C97A", padding: "1px 2px", cursor: "help", borderRadius: 2 }}>Apesar da diferença das vias neurais que atuam para sua articulação.</span>
@@ -2866,7 +2864,7 @@ function SecIdeias() {
           {[{ label: "Ideia principal", color: RED }, { label: "Ideia sec. — comparação", color: "#4F7CFF" }, { label: "Ideia sec. — dado", color: "#22C97A" }].map(l => (
             <div key={l.label} style={{ display: "flex", alignItems: "center", gap: 5 }}>
               <div style={{ width: 10, height: 3, background: l.color, borderRadius: 2 }} />
-              <span style={{ fontSize: 10, color: "#555" }}>{l.label}</span>
+              <span style={{ fontSize: 10, color: "#4B5563" }}>{l.label}</span>
             </div>
           ))}
         </div>
@@ -2887,8 +2885,8 @@ function SecCitacao() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="6" title="Citação" subtitle="Diferentes formas de utilizar a voz de outro autor dentro do seu próprio texto." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
-        <p style={{ fontSize: 13, color: "#bbb", lineHeight: 1.7, margin: 0 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.7, margin: 0 }}>
           A citação se trata da utilização em seu texto de uma fala/escrita que já tinha sido utilizado em outro texto. Na verdade, sempre que se fala em citação, devemos nos lembrar das classificações desse fenômeno.
         </p>
       </div>
@@ -2899,15 +2897,15 @@ function SecCitacao() {
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ width: 34, height: 34, borderRadius: 8, flexShrink: 0, background: c.cor + "18", border: `1px solid ${c.cor}30`, display: "flex", alignItems: "center", justifyContent: "center" }}>{c.Icon ? React.createElement(c.Icon, { size: 17, strokeWidth: 1.5, color: c.cor }) : null}</div>
                 <div>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: 0 }}>{c.tipo}</p>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0 }}>{c.tipo}</p>
                 </div>
               </div>
-              <span style={{ color: "#555", fontSize: 18, transition: "transform 0.2s", transform: aberto === i ? "rotate(180deg)" : "none" }}>⌄</span>
+              <span style={{ color: "#4B5563", fontSize: 18, transition: "transform 0.2s", transform: aberto === i ? "rotate(180deg)" : "none" }}>⌄</span>
             </button>
             {aberto === i && (
               <div style={{ padding: "0 16px 18px", borderTop: `1px solid ${BORDER}` }}>
-                <p style={{ fontSize: 13, color: "#bbb", lineHeight: 1.65, margin: "14px 0 14px" }}>{c.def}</p>
-                <div style={{ background: "#1e1e1e", borderLeft: `3px solid ${c.cor}`, borderRadius: "0 8px 8px 0", padding: "12px 14px", fontSize: 13, fontStyle: "italic", color: "#ccc", margin: 0, lineHeight: 1.6 }}>{c.ex}</div>
+                <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.65, margin: "14px 0 14px" }}>{c.def}</p>
+                <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: `3px solid ${c.cor}`, borderRadius: "0 8px 8px 0", padding: "12px 14px", fontSize: 13, fontStyle: "italic", color: "#374151", margin: 0, lineHeight: 1.6 }}>{c.ex}</div>
               </div>
             )}
           </div>
@@ -2929,8 +2927,8 @@ function SecVariacao() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="7" title="Variação Linguística" subtitle="A língua não apresenta uma forma padrão única. Ela se manifesta de diversas formas em variados contextos." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
-        <p style={{ fontSize: 13, color: "#bbb", lineHeight: 1.7, margin: 0 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px 20px", marginBottom: 20 }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.7, margin: 0 }}>
           A língua não é estática. Ela apresenta formas diversas em suas múltiplas manifestações nos mais variados contextos. Compreender essas variações é essencial para a interpretação de textos de diferentes origens e épocas.
         </p>
       </div>
@@ -2939,9 +2937,9 @@ function SecVariacao() {
           <div key={i} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderLeft: `3px solid ${v.cor}`, borderRadius: 10, padding: "16px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
             <div style={{ flexShrink: 0 }}>{v.Icon ? React.createElement(v.Icon, { size: 20, strokeWidth: 1.5, color: v.cor }) : null}</div>
             <div>
-              <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 2px" }}>{v.tipo}</p>
+              <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 2px" }}>{v.tipo}</p>
               <p style={{ fontSize: 11, fontWeight: 700, color: v.cor, margin: "0 0 8px", textTransform: "uppercase", letterSpacing: "0.05em" }}>{v.subtipo}</p>
-              <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.5 }}>{v.def}</p>
+              <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.5 }}>{v.def}</p>
             </div>
           </div>
         ))}
@@ -2960,21 +2958,21 @@ function SecCoesaoCoerencia() {
           <div style={{ background: "#4F7CFF15", padding: "16px 20px", borderBottom: `1px solid ${BORDER}`, textAlign: "center" }}>
             <span style={{ fontSize: 24, display: "block", marginBottom: 6 }}>🔗</span>
             <h3 style={{ fontSize: 16, fontWeight: 900, color: "#4F7CFF", margin: 0, letterSpacing: "0.05em" }}>COESÃO</h3>
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#aaa", margin: "4px 0 0", textTransform: "uppercase" }}>Ligação de Ideias no Texto</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", margin: "4px 0 0", textTransform: "uppercase" }}>Ligação de Ideias no Texto</p>
           </div>
           <div style={{ padding: "20px" }}>
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                 <span style={{ background: "#4F7CFF20", color: "#4F7CFF", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 4, letterSpacing: "0.05em" }}>REFERENCIAL</span>
               </div>
-              <p style={{ fontSize: 13, color: "#bbb", margin: 0, lineHeight: 1.6 }}>Insere e retoma referentes no texto (evitando repetições através de pronomes, sinônimos, etc).</p>
+              <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.6 }}>Insere e retoma referentes no texto (evitando repetições através de pronomes, sinônimos, etc).</p>
             </div>
             <div style={{ height: 1, background: BORDER, margin: "16px 0" }} />
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                 <span style={{ background: "#4F7CFF20", color: "#4F7CFF", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 4, letterSpacing: "0.05em" }}>SEQUENCIAL</span>
               </div>
-              <p style={{ fontSize: 13, color: "#bbb", margin: 0, lineHeight: 1.6 }}>Utiliza conectivos (conjunções, preposições) para estabelecer ligação entre as ideias contidas na progressão textual.</p>
+              <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.6 }}>Utiliza conectivos (conjunções, preposições) para estabelecer ligação entre as ideias contidas na progressão textual.</p>
             </div>
           </div>
         </div>
@@ -2984,13 +2982,13 @@ function SecCoesaoCoerencia() {
           <div style={{ background: "#22C97A15", padding: "16px 20px", borderBottom: `1px solid ${BORDER}`, textAlign: "center" }}>
             <span style={{ fontSize: 24, display: "block", marginBottom: 6 }}>🧠</span>
             <h3 style={{ fontSize: 16, fontWeight: 900, color: "#22C97A", margin: 0, letterSpacing: "0.05em" }}>COERÊNCIA</h3>
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#aaa", margin: "4px 0 0", textTransform: "uppercase" }}>Estabelecimento de Sentido</p>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", margin: "4px 0 0", textTransform: "uppercase" }}>Estabelecimento de Sentido</p>
           </div>
           <div style={{ padding: "20px" }}>
-            <p style={{ fontSize: 13, color: "#bbb", margin: 0, lineHeight: 1.65 }}>
+            <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.65 }}>
               A coerência é estabelecida quando o leitor detém o conhecimento de mundo necessário para se ler aquele texto, além do conhecimento gramatical e interacional.
               <br /><br />
-              A coerência não se encontra apenas no texto explícito, mas na sua <strong style={{ color: "#ddd" }}>relação com o leitor</strong> e no sentido lógico global.
+              A coerência não se encontra apenas no texto explícito, mas na sua <strong style={{ color: "#374151" }}>relação com o leitor</strong> e no sentido lógico global.
             </p>
           </div>
         </div>
@@ -3010,8 +3008,8 @@ function SecQuiz() {
         <div style={{ background: corretas === quiz.length ? "#22C97A18" : "#F59E0B18", border: `1px solid ${corretas === quiz.length ? "#22C97A40" : "#F59E0B40"}`, borderRadius: 10, padding: "14px 18px", marginBottom: 20, display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 26 }}>{corretas === quiz.length ? "🏆" : corretas >= 2 ? "💪" : "📚"}</span>
           <div>
-            <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: 0 }}>{corretas}/{quiz.length} corretas</p>
-            <p style={{ fontSize: 12, color: "#888", margin: 0 }}>{corretas === quiz.length ? "Perfeito! Você dominou o conteúdo." : corretas >= 2 ? "Muito bom! Revise a questão errada." : "Releia o conteúdo e tente novamente."}</p>
+            <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0 }}>{corretas}/{quiz.length} corretas</p>
+            <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>{corretas === quiz.length ? "Perfeito! Você dominou o conteúdo." : corretas >= 2 ? "Muito bom! Revise a questão errada." : "Releia o conteúdo e tente novamente."}</p>
           </div>
         </div>
       )}
@@ -3024,7 +3022,7 @@ function SecQuiz() {
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${rev ? (acertou ? "#22C97A40" : "#FF6B4A40") : BORDER}`, borderRadius: 10, padding: "18px 18px", overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 10, marginBottom: 14, alignItems: "flex-start" }}>
                 <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED }}>{qi + 1}</span>
-                <p style={{ fontSize: 13, fontWeight: 600, color: "#ddd", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
+                <p style={{ fontSize: 13, fontWeight: 600, color: "#374151", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                 {q.opcoes.map((op, oi) => {
@@ -3036,7 +3034,7 @@ function SecQuiz() {
                   return (
                     <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "rgba(255,255,255,0.05)", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
+                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
                       </span>
                       {op}
@@ -3051,9 +3049,9 @@ function SecQuiz() {
                 >Confirmar resposta</button>
               )}
               {rev && (
-                <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
+                <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
             </div>
@@ -3079,18 +3077,18 @@ function SecResumo({ onHome, onNextLesson }) {
           <div key={i} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "14px 14px", display: "flex", gap: 10, alignItems: "flex-start" }}>
             <div style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0, background: RED + "15", border: `1px solid ${RED}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>{item.icon}</div>
             <div>
-              <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", margin: "0 0 3px" }}>{item.title}</p>
-              <p style={{ fontSize: 11, color: "#666", margin: 0, lineHeight: 1.5 }}>{item.desc}</p>
+              <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", margin: "0 0 3px" }}>{item.title}</p>
+              <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>{item.desc}</p>
             </div>
           </div>
         ))}
         <div style={{ background: `${ACCENT}12`, border: `1px solid ${ACCENT}30`, borderRadius: 10, padding: "14px 14px", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 6, textAlign: "center" }}>
           <span style={{ fontSize: 26 }}>🏆</span>
-          <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: 0 }}>Módulo concluído!</p>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0 }}>Módulo concluído!</p>
           <button onClick={onNextLesson || onHome} style={{
             marginTop: 6, padding: "10px 24px", borderRadius: 8,
             background: `linear-gradient(135deg, ${ACCENT}, #059669)`,
-            border: "none", color: "#fff", fontSize: 12, fontWeight: 700,
+            border: "none", color: "#111827", fontSize: 12, fontWeight: 700,
             cursor: "pointer", fontFamily: "inherit",
             boxShadow: `0 4px 16px rgba(16,185,129,0.25)`,
             transition: "all 0.25s",
@@ -3120,7 +3118,7 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
         style={{
           position: "fixed", bottom: 20, right: 20, zIndex: 300,
           width: 50, height: 50, borderRadius: "50%", background: RED,
-          color: "#fff", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
+          color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
           display: "none", alignItems: "center", justifyContent: "center", fontSize: 20,
           cursor: "pointer"
         }}
@@ -3131,7 +3129,7 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
 
       {/* SIDEBAR */}
       <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
-        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#444", marginBottom: 10 }}>Neste módulo</p>
+        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-fon-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
@@ -3142,7 +3140,7 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
           ))}
         </div>
         <div style={{ height: 1, background: BORDER, margin: "16px 0" }} />
-        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#1e1e1e", border: `1px solid ${BORDER}`, color: "#666", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
       </aside>
@@ -3157,7 +3155,7 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
             <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine as regras de fonologia e acentuação gráfica de acordo com a norma-padrão.</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {[`${sections.length} seções`, "Conteúdo oficial IFRN"].map(b => (
-                <div key={b} style={{ padding: "3px 10px", borderRadius: 20, background: "rgba(255,255,255,0.04)", border: `1px solid ${BORDER}`, fontSize: 10, color: "#555" }}>{b}</div>
+                <div key={b} style={{ padding: "3px 10px", borderRadius: 20, background: "#F3F4F6", border: `1px solid ${BORDER}`, fontSize: 10, color: "#4B5563" }}>{b}</div>
               ))}
             </div>
           </div>
@@ -3168,16 +3166,16 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
             <SectionTitle number="1" title="Tipos de Fonemas" subtitle="Diferença entre vogais, consoantes e semivogais." />
             <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 12 }}>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #4F7CFF" }}>
-                <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: "0 0 6px" }}>Vogais</p>
-                <p style={{ fontSize: 13, color: "#bbb", margin: 0, lineHeight: 1.5 }}>Sons emitidos sem obstrução. Em toda sílaba, há uma vogal, mas apenas uma!</p>
+                <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Vogais</p>
+                <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.5 }}>Sons emitidos sem obstrução. Em toda sílaba, há uma vogal, mas apenas uma!</p>
               </div>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #22C97A" }}>
-                <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: "0 0 6px" }}>Consoantes</p>
-                <p style={{ fontSize: 13, color: "#bbb", margin: 0, lineHeight: 1.5 }}>Sons emitidos com obstrução. São apoios para vogais.</p>
+                <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Consoantes</p>
+                <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.5 }}>Sons emitidos com obstrução. São apoios para vogais.</p>
               </div>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #F59E0B" }}>
-                <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: "0 0 6px" }}>Semivogais</p>
-                <p style={{ fontSize: 13, color: "#bbb", margin: 0, lineHeight: 1.5 }}>Na pronúncia de determinada palavra, as semivogais possuem um som mais fraco que as vogais.</p>
+                <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Semivogais</p>
+                <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.5 }}>Na pronúncia de determinada palavra, as semivogais possuem um som mais fraco que as vogais.</p>
               </div>
             </div>
           </section>
@@ -3187,29 +3185,29 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
           <section style={{ marginBottom: 52 }}>
             <SectionTitle number="2" title="Encontros Vocálicos" subtitle="Agrupamentos de vogais e semivogais." />
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
+              <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 4px" }}>DITONGO</p>
-                <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 10px" }}>Encontro de uma vogal e semivogal numa mesma sílaba.</p>
+                <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 10px" }}>Encontro de uma vogal e semivogal numa mesma sílaba.</p>
                 <div style={{ display: "flex", gap: 10 }}>
-                  <div style={{ flex: 1, background: "#1a1a1a", padding: "10px", borderRadius: 8 }}>
-                    <p style={{ fontSize: 11, color: "#666", margin: "0 0 4px" }}>Crescente (SV + V)</p>
-                    <p style={{ fontSize: 13, color: "#ddd", margin: 0 }}>sé-ri-e <span style={{ color: "#555" }}>(i=sv, e=v)</span></p>
+                  <div style={{ flex: 1, background: "#FAF8F3", border: "1.5px solid #111827", padding: "10px", borderRadius: 8 }}>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: "0 0 4px" }}>Crescente (SV + V)</p>
+                    <p style={{ fontSize: 13, color: "#374151", margin: 0 }}>sé-ri-e <span style={{ color: "#4B5563" }}>(i=sv, e=v)</span></p>
                   </div>
-                  <div style={{ flex: 1, background: "#1a1a1a", padding: "10px", borderRadius: 8 }}>
-                    <p style={{ fontSize: 11, color: "#666", margin: "0 0 4px" }}>Decrescente (V + SV)</p>
-                    <p style={{ fontSize: 13, color: "#ddd", margin: 0 }}>pai <span style={{ color: "#555" }}>(a=v, i=sv)</span></p>
+                  <div style={{ flex: 1, background: "#FAF8F3", border: "1.5px solid #111827", padding: "10px", borderRadius: 8 }}>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: "0 0 4px" }}>Decrescente (V + SV)</p>
+                    <p style={{ fontSize: 13, color: "#374151", margin: 0 }}>pai <span style={{ color: "#4B5563" }}>(a=v, i=sv)</span></p>
                   </div>
                 </div>
               </div>
-              <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
+              <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 4px" }}>TRITONGO</p>
-                <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 8px" }}>Sequência de SV + V + SV numa só sílaba.</p>
-                <p style={{ fontSize: 13, color: "#ddd", margin: 0, fontStyle: "italic" }}>Ex: Pa-ra-guai / quão</p>
+                <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px" }}>Sequência de SV + V + SV numa só sílaba.</p>
+                <p style={{ fontSize: 13, color: "#374151", margin: 0, fontStyle: "italic" }}>Ex: Pa-ra-guai / quão</p>
               </div>
-              <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
+              <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 4px" }}>HIATO</p>
-                <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 8px" }}>Vogais que pertencem a sílabas diferentes.</p>
-                <p style={{ fontSize: 13, color: "#ddd", margin: 0, fontStyle: "italic" }}>Ex: sa-í-da / po-e-si-a</p>
+                <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px" }}>Vogais que pertencem a sílabas diferentes.</p>
+                <p style={{ fontSize: 13, color: "#374151", margin: 0, fontStyle: "italic" }}>Ex: sa-í-da / po-e-si-a</p>
               </div>
             </div>
           </section>
@@ -3225,9 +3223,9 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
               { l: "Polissílabas", d: "4+ sílabas", e: "a-ve-ni-da, li-te-ra-tu-ra" }
               ].map(x => (
                 <div key={x.l} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 8, padding: "12px" }}>
-                  <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", margin: "0 0 2px" }}>{x.l}</p>
-                  <p style={{ fontSize: 11, color: "#666", margin: "0 0 6px" }}>{x.d}</p>
-                  <p style={{ fontSize: 12, color: "#999", margin: 0, fontStyle: "italic" }}>{x.e}</p>
+                  <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", margin: "0 0 2px" }}>{x.l}</p>
+                  <p style={{ fontSize: 11, color: "#4B5563", margin: "0 0 6px" }}>{x.d}</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: 0, fontStyle: "italic" }}>{x.e}</p>
                 </div>
               ))}
             </div>
@@ -3242,12 +3240,12 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
               { t: "Paroxítonas", d: "Penúltima sílaba", e: "dócil, suavemente, banana" },
               { t: "Proparoxítonas", d: "Antepenúltima sílaba", e: "máximo, parábola, íntimo" }
               ].map(x => (
-                <div key={x.t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#1e1e1e", padding: "14px", borderRadius: 8 }}>
+                <div key={x.t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#FAF8F3", border: "1.5px solid #111827", padding: "14px", borderRadius: 8 }}>
                   <div>
-                    <p style={{ fontSize: 13, fontWeight: 800, color: "#ddd", margin: "0 0 2px" }}>{x.t}</p>
-                    <p style={{ fontSize: 11, color: "#777", margin: 0 }}>{x.d}</p>
+                    <p style={{ fontSize: 13, fontWeight: 800, color: "#374151", margin: "0 0 2px" }}>{x.t}</p>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>{x.d}</p>
                   </div>
-                  <span style={{ fontSize: 12, color: "#aaa", fontStyle: "italic" }}>{x.e}</span>
+                  <span style={{ fontSize: 12, color: "#4B5563", fontStyle: "italic" }}>{x.e}</span>
                 </div>
               ))}
             </div>
@@ -3259,21 +3257,21 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
             <SectionTitle number="5" title="Acentuação Gráfica" subtitle="Regras fundamentais de acentuação." />
             <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
               <p style={{ fontSize: 12, fontWeight: 900, color: RED, margin: "0 0 8px", textTransform: "uppercase" }}>Monossílabos e Oxítonas</p>
-              <p style={{ fontSize: 13, color: "#bbb", margin: "0 0 6px" }}>Acentuam-se os terminados em <strong>a(s), e(s), o(s)</strong>.</p>
-              <p style={{ fontSize: 13, color: "#aaa", margin: 0 }}>Oxítonas também acentuam-se terminadas em <strong>em(ens)</strong>.</p>
+              <p style={{ fontSize: 13, color: "#374151", margin: "0 0 6px" }}>Acentuam-se os terminados em <strong>a(s), e(s), o(s)</strong>.</p>
+              <p style={{ fontSize: 13, color: "#4B5563", margin: 0 }}>Oxítonas também acentuam-se terminadas em <strong>em(ens)</strong>.</p>
             </div>
             <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
               <p style={{ fontSize: 12, fontWeight: 900, color: "#4F7CFF", margin: "0 0 8px", textTransform: "uppercase" }}>Paroxítonas</p>
-              <p style={{ fontSize: 13, color: "#bbb", margin: "0 0 6px" }}>SÃO ACENTUADOS OS QUE TERMINAM EM:</p>
-              <p style={{ fontSize: 12, color: "#aaa", margin: 0, lineHeight: 1.6 }}>-L, -R, -N, -X, -PS, -OM(ONS), -Ã(S), -ÃO(S), -UM(UNS), -I(S), -U(S), DITONGO ORAL</p>
+              <p style={{ fontSize: 13, color: "#374151", margin: "0 0 6px" }}>SÃO ACENTUADOS OS QUE TERMINAM EM:</p>
+              <p style={{ fontSize: 12, color: "#4B5563", margin: 0, lineHeight: 1.6 }}>-L, -R, -N, -X, -PS, -OM(ONS), -Ã(S), -ÃO(S), -UM(UNS), -I(S), -U(S), DITONGO ORAL</p>
             </div>
             <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
               <p style={{ fontSize: 12, fontWeight: 900, color: "#22C97A", margin: "0 0 8px", textTransform: "uppercase" }}>Proparoxítonas</p>
-              <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: 0 }}>TODAS SÃO ACENTUADAS!</p>
+              <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0 }}>TODAS SÃO ACENTUADAS!</p>
             </div>
             <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
               <p style={{ fontSize: 12, fontWeight: 900, color: "#F59E0B", margin: "0 0 8px", textTransform: "uppercase" }}>Regra do Hiato</p>
-              <p style={{ fontSize: 13, color: "#bbb", margin: 0 }}>Acentuam-se o "I" e "U" tônicos quando formam hiato com a vogal anterior, sozinhos na sílaba ou com "S".</p>
+              <p style={{ fontSize: 13, color: "#374151", margin: 0 }}>Acentuam-se o "I" e "U" tônicos quando formam hiato com a vogal anterior, sozinhos na sílaba ou com "S".</p>
             </div>
           </section>
         </div>
@@ -3300,8 +3298,8 @@ function SecQuizFormacao() {
         <div style={{ background: corretas === quizFormacao.length ? "#22C97A18" : "#F59E0B18", border: `1px solid ${corretas === quizFormacao.length ? "#22C97A40" : "#F59E0B40"}`, borderRadius: 10, padding: "14px 18px", marginBottom: 20, display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 26 }}>{corretas === quizFormacao.length ? "🏆" : corretas >= 2 ? "💪" : "📚"}</span>
           <div>
-            <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: 0 }}>{corretas}/{quizFormacao.length} corretas</p>
-            <p style={{ fontSize: 12, color: "#888", margin: 0 }}>{corretas === quizFormacao.length ? "Perfeito! Você dominou o conteúdo." : "Revise os conceitos de processos de formação e tente novamente."}</p>
+            <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0 }}>{corretas}/{quizFormacao.length} corretas</p>
+            <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>{corretas === quizFormacao.length ? "Perfeito! Você dominou o conteúdo." : "Revise os conceitos de processos de formação e tente novamente."}</p>
           </div>
         </div>
       )}
@@ -3314,7 +3312,7 @@ function SecQuizFormacao() {
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${rev ? (acertou ? "#22C97A40" : "#FF6B4A40") : BORDER}`, borderRadius: 10, padding: "18px 18px", overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 10, marginBottom: 14, alignItems: "flex-start" }}>
                 <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED }}>{qi + 1}</span>
-                <p style={{ fontSize: 13, fontWeight: 600, color: "#ddd", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
+                <p style={{ fontSize: 13, fontWeight: 600, color: "#374151", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                 {q.opcoes.map((op, oi) => {
@@ -3326,7 +3324,7 @@ function SecQuizFormacao() {
                   return (
                     <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "rgba(255,255,255,0.05)", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
+                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
                       </span>
                       {op}
@@ -3341,9 +3339,9 @@ function SecQuizFormacao() {
                 >Confirmar resposta</button>
               )}
               {rev && (
-                <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
+                <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
             </div>
@@ -3361,10 +3359,10 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
-    <div style={{ display: "flex", flex: 1, minHeight: 0 }}>
+    <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
       {/* SIDEBAR */}
       <aside style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
-        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#444", marginBottom: 10 }}>Neste módulo</p>
+        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} onClick={() => { setActiveSec(i); document.getElementById(`sec-form-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
@@ -3375,7 +3373,7 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
           ))}
         </div>
         <div style={{ height: 1, background: BORDER, margin: "16px 0" }} />
-        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#1e1e1e", border: `1px solid ${BORDER}`, color: "#666", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
       </aside>
@@ -3392,33 +3390,33 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
           <section style={{ marginBottom: 52 }}>
             <SectionTitle number="1" title="Derivação" subtitle="Formação a partir de um único radical." />
 
-            <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px", marginBottom: 20 }}>
-              <p style={{ fontSize: 13, color: "#bbb", margin: "0 0 16px" }}>A derivação parte sempre de um <strong>único radical</strong> (diferente da composição).</p>
+            <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 20 }}>
+              <p style={{ fontSize: 13, color: "#374151", margin: "0 0 16px" }}>A derivação parte sempre de um <strong>único radical</strong> (diferente da composição).</p>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ borderLeft: "3px solid #4F7CFF", paddingLeft: 14 }}>
-                  <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", margin: "0 0 4px" }}>Prefixal</p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Acréscimo de prefixo à palavra primitiva.</p>
-                  <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>Ex: crer → <span style={{ color: "#fff" }}>des</span>crer | ler → <span style={{ color: "#fff" }}>re</span>ler</p>
+                  <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Prefixal</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo de prefixo à palavra primitiva.</p>
+                  <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>Ex: crer → <span style={{ color: "#111827" }}>des</span>crer | ler → <span style={{ color: "#111827" }}>re</span>ler</p>
                 </div>
                 <div style={{ borderLeft: "3px solid #22C97A", paddingLeft: 14 }}>
-                  <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", margin: "0 0 4px" }}>Sufixal</p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Acréscimo de sufixo, podendo mudar a classe gramatical.</p>
-                  <p style={{ fontSize: 12, color: "#22C97A", margin: 0 }}>Ex: atual → atual<span style={{ color: "#fff" }}>izar</span> | feliz → feliz<span style={{ color: "#fff" }}>mente</span></p>
+                  <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Sufixal</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo de sufixo, podendo mudar a classe gramatical.</p>
+                  <p style={{ fontSize: 12, color: "#22C97A", margin: 0 }}>Ex: atual → atual<span style={{ color: "#111827" }}>izar</span> | feliz → feliz<span style={{ color: "#111827" }}>mente</span></p>
                 </div>
                 <div style={{ borderLeft: "3px solid #F59E0B", paddingLeft: 14 }}>
-                  <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", margin: "0 0 4px" }}>Prefixal e Sufixal</p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Acréscimo não simultâneo (se tirar um, a palavra ainda existe).</p>
-                  <p style={{ fontSize: 12, color: "#F59E0B", margin: 0 }}>Ex: <span style={{ color: "#fff" }}>des</span>leal<span style={{ color: "#fff" }}>dade</span> | <span style={{ color: "#fff" }}>in</span>feliz<span style={{ color: "#fff" }}>mente</span></p>
+                  <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Prefixal e Sufixal</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo não simultâneo (se tirar um, a palavra ainda existe).</p>
+                  <p style={{ fontSize: 12, color: "#F59E0B", margin: 0 }}>Ex: <span style={{ color: "#111827" }}>des</span>leal<span style={{ color: "#111827" }}>dade</span> | <span style={{ color: "#111827" }}>in</span>feliz<span style={{ color: "#111827" }}>mente</span></p>
                 </div>
                 <div style={{ borderLeft: "3px solid #EC4899", paddingLeft: 14 }}>
-                  <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", margin: "0 0 4px" }}>Parassintética</p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Acréscimo SIMULTÂNEO de afixos (não existe só com um).</p>
-                  <p style={{ fontSize: 12, color: "#EC4899", margin: 0 }}>Ex: <span style={{ color: "#fff" }}>e</span>mud<span style={{ color: "#fff" }}>ecer</span> (não existe "emudo" nem "mudecer")</p>
+                  <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Parassintética</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo SIMULTÂNEO de afixos (não existe só com um).</p>
+                  <p style={{ fontSize: 12, color: "#EC4899", margin: 0 }}>Ex: <span style={{ color: "#111827" }}>e</span>mud<span style={{ color: "#111827" }}>ecer</span> (não existe "emudo" nem "mudecer")</p>
                 </div>
                 <div style={{ borderLeft: "3px solid #8B5CF6", paddingLeft: 14 }}>
-                  <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", margin: "0 0 4px" }}>Regressiva / Imprópria</p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Regressiva: redução (comprar → a compra). Imprópria: muda de classe ("o andar", "falei baixo").</p>
+                  <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Regressiva / Imprópria</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Regressiva: redução (comprar → a compra). Imprópria: muda de classe ("o andar", "falei baixo").</p>
                 </div>
               </div>
             </div>
@@ -3430,17 +3428,17 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
             <SectionTitle number="2" title="Composição" subtitle="União de dois ou mais radicais." />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 6px" }}>Justaposição</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 10px", lineHeight: 1.5 }}>Não ocorre alteração fonética (perda de som) ao juntar os radicais.</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Justaposição</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Não ocorre alteração fonética (perda de som) ao juntar os radicais.</p>
                 <div style={{ background: "#22C97A15", borderLeft: "2px solid #22C97A", padding: "8px 10px", borderRadius: "0 6px 6px 0" }}>
-                  <p style={{ fontSize: 12, color: "#ddd", margin: 0, fontStyle: "italic" }}>couve-flor, passatempo, girassol</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, fontStyle: "italic" }}>couve-flor, passatempo, girassol</p>
                 </div>
               </div>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 6px" }}>Aglutinação</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 10px", lineHeight: 1.5 }}>Ocorre supressão de um ou mais elementos fonéticos.</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Aglutinação</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Ocorre supressão de um ou mais elementos fonéticos.</p>
                 <div style={{ background: "#F59E0B15", borderLeft: "2px solid #F59E0B", padding: "8px 10px", borderRadius: "0 6px 6px 0" }}>
-                  <p style={{ fontSize: 12, color: "#ddd", margin: 0, fontStyle: "italic" }}>embora (em boa hora), planalto (plano alto)</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, fontStyle: "italic" }}>embora (em boa hora), planalto (plano alto)</p>
                 </div>
               </div>
             </div>
@@ -3456,12 +3454,12 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
               { t: "Onomatopeia", d: "Imitação de sons e vozes da natureza.", e: "miau, zum-zum, chocalhar" },
               { t: "Estrangeirismo", d: "Incorporação de palavras de outra língua.", e: "shopping, sutiã, abaju" }
               ].map(x => (
-                <div key={x.t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#1e1e1e", padding: "14px", borderRadius: 8 }}>
+                <div key={x.t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#FAF8F3", border: "1.5px solid #111827", padding: "14px", borderRadius: 8 }}>
                   <div>
-                    <p style={{ fontSize: 13, fontWeight: 800, color: "#ddd", margin: "0 0 2px" }}>{x.t}</p>
-                    <p style={{ fontSize: 11, color: "#777", margin: 0 }}>{x.d}</p>
+                    <p style={{ fontSize: 13, fontWeight: 800, color: "#374151", margin: "0 0 2px" }}>{x.t}</p>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>{x.d}</p>
                   </div>
-                  <span style={{ fontSize: 12, color: "#aaa", fontStyle: "italic" }}>{x.e}</span>
+                  <span style={{ fontSize: 12, color: "#4B5563", fontStyle: "italic" }}>{x.e}</span>
                 </div>
               ))}
             </div>
@@ -3493,8 +3491,8 @@ function SecQuizClasses() {
         <div style={{ background: corretas === quizClasses.length ? "#22C97A18" : "#F59E0B18", border: `1px solid ${corretas === quizClasses.length ? "#22C97A40" : "#F59E0B40"}`, borderRadius: 10, padding: "14px 18px", marginBottom: 20, display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 26 }}>{corretas === quizClasses.length ? "🏆" : corretas >= 2 ? "💪" : "📚"}</span>
           <div>
-            <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: 0 }}>{corretas}/{quizClasses.length} corretas</p>
-            <p style={{ fontSize: 12, color: "#888", margin: 0 }}>{corretas === quizClasses.length ? "Perfeito! Você dominou o conteúdo." : "Revise a função de cada classe de palavras."}</p>
+            <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0 }}>{corretas}/{quizClasses.length} corretas</p>
+            <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>{corretas === quizClasses.length ? "Perfeito! Você dominou o conteúdo." : "Revise a função de cada classe de palavras."}</p>
           </div>
         </div>
       )}
@@ -3507,7 +3505,7 @@ function SecQuizClasses() {
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${rev ? (acertou ? "#22C97A40" : "#FF6B4A40") : BORDER}`, borderRadius: 10, padding: "18px 18px", overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 10, marginBottom: 14, alignItems: "flex-start" }}>
                 <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED }}>{qi + 1}</span>
-                <p style={{ fontSize: 13, fontWeight: 600, color: "#ddd", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
+                <p style={{ fontSize: 13, fontWeight: 600, color: "#374151", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                 {q.opcoes.map((op, oi) => {
@@ -3519,7 +3517,7 @@ function SecQuizClasses() {
                   return (
                     <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "rgba(255,255,255,0.05)", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
+                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
                       </span>
                       {op}
@@ -3534,9 +3532,9 @@ function SecQuizClasses() {
                 >Confirmar resposta</button>
               )}
               {rev && (
-                <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
+                <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
             </div>
@@ -3554,10 +3552,10 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
-    <div style={{ display: "flex", flex: 1, minHeight: 0 }}>
+    <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
       {/* SIDEBAR */}
       <aside style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
-        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#444", marginBottom: 10 }}>Neste módulo</p>
+        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} onClick={() => { setActiveSec(i); document.getElementById(`sec-clas-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
@@ -3568,7 +3566,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
           ))}
         </div>
         <div style={{ height: 1, background: BORDER, margin: "16px 0" }} />
-        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#1e1e1e", border: `1px solid ${BORDER}`, color: "#666", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
       </aside>
@@ -3581,7 +3579,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
             <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{modulo.title}</h1>
             <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Compreenda as funções de cada classe de palavras na construção do sentido do texto.</p>
           </div>
-          <button onClick={onClarityLab} style={{ padding: "10px 20px", background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: 8, color: RED, fontSize: 12, fontWeight: 800, cursor: "pointer", letterSpacing: "0.04em" }}>MODO FEYNMAN</button>
+          <button onClick={onClarityLab} style={{ padding: "10px 20px", background: "#F3F4F6", border: `1px solid ${BORDER}`, borderRadius: 8, color: RED, fontSize: 12, fontWeight: 800, cursor: "pointer", letterSpacing: "0.04em" }}>MODO FEYNMAN</button>
         </div>
 
         <div id="sec-clas-0" style={{ scrollMarginTop: 68 }}>
@@ -3593,29 +3591,29 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO</p>
-                  <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", marginBottom: 16 }}>PALAVRA DETERMINADA – NÚCLEO</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}>O <b style={{ color: "#4F7CFF" }}>GAROTO</b> INTELIGENTE</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}>AQUELE <b style={{ color: "#4F7CFF" }}>CANTO</b> MATINAL</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 4px", textAlign: "center" }}>O <b style={{ color: "#4F7CFF" }}>CANTAR</b> MATINAL</p>
-                  <p style={{ fontSize: 11, color: "#888", textAlign: "center", marginBottom: 8 }}>("cantar" passa de verbo a substantivo)</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: 0, textAlign: "center" }}>OS BONS <b style={{ color: "#4F7CFF" }}>ESTUDANTES</b></p>
+                  <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>PALAVRA DETERMINADA – NÚCLEO</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O <b style={{ color: "#4F7CFF" }}>GAROTO</b> INTELIGENTE</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE <b style={{ color: "#4F7CFF" }}>CANTO</b> MATINAL</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 4px", textAlign: "center" }}>O <b style={{ color: "#4F7CFF" }}>CANTAR</b> MATINAL</p>
+                  <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 8 }}>("cantar" passa de verbo a substantivo)</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS BONS <b style={{ color: "#4F7CFF" }}>ESTUDANTES</b></p>
                 </div>
 
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px", textAlign: "center" }}>ADJETIVO</p>
-                  <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", marginBottom: 16 }}>DETERMINANTE – QUALIFICADOR</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}>O GAROTO <b style={{ color: "#22C97A" }}>INTELIGENTE</b></p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>MATINAL</b></p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: 0, textAlign: "center" }}>OS <b style={{ color: "#22C97A" }}>BONS</b> ESTUDANTES</p>
+                  <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE – QUALIFICADOR</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O GAROTO <b style={{ color: "#22C97A" }}>INTELIGENTE</b></p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>MATINAL</b></p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS <b style={{ color: "#22C97A" }}>BONS</b> ESTUDANTES</p>
                 </div>
               </div>
 
               {/* Box Locuções */}
               <div style={{ background: "#22C97A15", border: "1px solid #22C97A40", borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px" }}>LOCUÇÕES</p>
-                <p style={{ fontSize: 12, color: "#ddd", margin: "0 0 16px" }}>Expressões que expressam o sentido de uma palavra.</p>
-                <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>MATINAL</b> (Adjetivo)</p>
-                <p style={{ fontSize: 13, color: "#fff", margin: "0 0 16px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>DA MANHÃ</b> (Locução adjetiva)</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px" }}>Expressões que expressam o sentido de uma palavra.</p>
+                <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>MATINAL</b> (Adjetivo)</p>
+                <p style={{ fontSize: 13, color: "#111827", margin: "0 0 16px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>DA MANHÃ</b> (Locução adjetiva)</p>
                 <p style={{ fontSize: 13, fontWeight: 800, color: "#22C97A", margin: 0, textAlign: "center" }}>LOCUÇÃO ADJETIVA = PREPOSIÇÃO + SUBSTANTIVO</p>
               </div>
 
@@ -3623,35 +3621,35 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 10px", textAlign: "center" }}>ARTIGO</p>
-                  <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", marginBottom: 16 }}>DETERMINANTE ESPECIFICADOR</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#F59E0B" }}>O</b> ESTUDANTE</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: 0, textAlign: "center" }}><b style={{ color: "#F59E0B" }}>A</b> ESTUDANTE</p>
+                  <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE ESPECIFICADOR</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#F59E0B" }}>O</b> ESTUDANTE</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}><b style={{ color: "#F59E0B" }}>A</b> ESTUDANTE</p>
                 </div>
 
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#EC4899", margin: "0 0 10px", textAlign: "center" }}>NUMERAL</p>
-                  <p style={{ fontSize: 11, color: "#aaa", textAlign: "center", marginBottom: 16 }}>DETERMINANTE QUANTIFICADOR</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#EC4899" }}>DOIS</b> GAROTOS</p>
-                  <p style={{ fontSize: 13, color: "#fff", margin: 0, textAlign: "center" }}><b style={{ color: "#EC4899" }}>MEIA</b> PIZZA</p>
+                  <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE QUANTIFICADOR</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#EC4899" }}>DOIS</b> GAROTOS</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}><b style={{ color: "#EC4899" }}>MEIA</b> PIZZA</p>
                 </div>
               </div>
 
               {/* Substantivo Concreto e Abstrato */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO CONCRETO</p>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO CONCRETO</p>
                   <p style={{ fontSize: 11, color: "#4F7CFF", textAlign: "center", marginBottom: 16 }}>EXISTÊNCIA INDEPENDENTE</p>
-                  <p style={{ fontSize: 13, color: "#ddd", margin: "0 0 4px", textAlign: "center" }}>Caderno</p>
-                  <p style={{ fontSize: 13, color: "#ddd", margin: "0 0 4px", textAlign: "center" }}>Flor</p>
-                  <p style={{ fontSize: 13, color: "#ddd", margin: 0, textAlign: "center" }}>Ar</p>
+                  <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Caderno</p>
+                  <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Flor</p>
+                  <p style={{ fontSize: 13, color: "#374151", margin: 0, textAlign: "center" }}>Ar</p>
                 </div>
 
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO ABSTRATO</p>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO ABSTRATO</p>
                   <p style={{ fontSize: 11, color: "#EC4899", textAlign: "center", marginBottom: 16 }}>EXISTÊNCIA DEPENDENTE</p>
-                  <p style={{ fontSize: 13, color: "#ddd", margin: "0 0 4px", textAlign: "center" }}>Saudade</p>
-                  <p style={{ fontSize: 13, color: "#ddd", margin: "0 0 4px", textAlign: "center" }}>Coragem</p>
-                  <p style={{ fontSize: 13, color: "#ddd", margin: 0, textAlign: "center" }}>Acesso</p>
+                  <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Saudade</p>
+                  <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Coragem</p>
+                  <p style={{ fontSize: 13, color: "#374151", margin: 0, textAlign: "center" }}>Acesso</p>
                 </div>
               </div>
             </div>
@@ -3662,28 +3660,28 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
           <section style={{ marginBottom: 52 }}>
             <SectionTitle number="2" title="Pronomes" subtitle="Substituem ou acompanham o nome." />
 
-            <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20, marginBottom: 20 }}>
-              <p style={{ fontSize: 14, color: "#fff", margin: "0 0 10px" }}>Pronome é a palavra que se usa em lugar do nome, ou a ele se refere, ou ainda, que acompanha o nome qualificando-o de alguma forma.</p>
+            <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 20, marginBottom: 20 }}>
+              <p style={{ fontSize: 14, color: "#111827", margin: "0 0 10px" }}>Pronome é a palavra que se usa em lugar do nome, ou a ele se refere, ou ainda, que acompanha o nome qualificando-o de alguma forma.</p>
               <div style={{ background: "#F59E0B15", borderLeft: "3px solid #F59E0B", padding: "10px 14px", borderRadius: "0 8px 8px 0" }}>
-                <p style={{ fontSize: 13, color: "#ddd", margin: 0 }}><strong>Dica do gramatiqueiro:</strong> os pronomes exercem um enorme valor coesivo no texto. Portanto, muita atenção aos seus valores anafóricos, catafóricos e dêiticos.</p>
+                <p style={{ fontSize: 13, color: "#374151", margin: 0 }}><strong>Dica do gramatiqueiro:</strong> os pronomes exercem um enorme valor coesivo no texto. Portanto, muita atenção aos seus valores anafóricos, catafóricos e dêiticos.</p>
               </div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 52 }}>
               {/* Pronomes Pessoais Table */}
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, overflow: "hidden" }}>
-                <div style={{ background: "#222", padding: "12px 16px", borderBottom: `1px solid ${BORDER}` }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: 0, textAlign: "center" }}>TABELA DOS PRONOMES PESSOAIS</p>
+                <div style={{ background: "#F3F4F6", border: "1.5px solid #111827", padding: "12px 16px", borderBottom: `1px solid ${BORDER}` }}>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0, textAlign: "center" }}>TABELA DOS PRONOMES PESSOAIS</p>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 2fr", gap: 1, background: BORDER }}>
                   {/* Header */}
-                  <div style={{ background: "#1a1a1a", padding: 12 }}></div>
-                  <div style={{ background: "#1a1a1a", padding: 12, display: "flex", alignItems: "center", justifyContent: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#aaa", margin: 0 }}>CASO RETO</p></div>
-                  <div style={{ background: "#1a1a1a", padding: 12 }}>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: "#aaa", margin: "0 0 8px", textAlign: "center" }}>CASO OBLÍQUO</p>
+                  <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 12 }}></div>
+                  <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 12, display: "flex", alignItems: "center", justifyContent: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#4B5563", margin: 0 }}>CASO RETO</p></div>
+                  <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 12 }}>
+                    <p style={{ fontSize: 12, fontWeight: 800, color: "#4B5563", margin: "0 0 8px", textAlign: "center" }}>CASO OBLÍQUO</p>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                      <p style={{ fontSize: 11, color: "#888", margin: 0, textAlign: "center" }}>Átonos</p>
-                      <p style={{ fontSize: 11, color: "#888", margin: 0, textAlign: "center" }}>Tônicos</p>
+                      <p style={{ fontSize: 11, color: "#4B5563", margin: 0, textAlign: "center" }}>Átonos</p>
+                      <p style={{ fontSize: 11, color: "#4B5563", margin: 0, textAlign: "center" }}>Tônicos</p>
                     </div>
                   </div>
                   {/* Rows */}
@@ -3696,12 +3694,12 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                     ["3ª P. plural", "Eles/Elas", "Se, Os, As, Lhes", "Consigo, Eles/Elas"],
                   ].map((row, i) => (
                     <div key={i} style={{ display: "contents" }}>
-                      <div style={{ background: CARD_BG, padding: "10px 12px", display: "flex", alignItems: "center" }}><p style={{ fontSize: 12, color: "#ddd", margin: 0 }}>{row[0]}</p></div>
-                      <div style={{ background: CARD_BG, padding: "10px 12px", display: "flex", alignItems: "center", justifyContent: "center" }}><p style={{ fontSize: 12, color: "#fff", margin: 0 }}>{row[1]}</p></div>
+                      <div style={{ background: CARD_BG, padding: "10px 12px", display: "flex", alignItems: "center" }}><p style={{ fontSize: 12, color: "#374151", margin: 0 }}>{row[0]}</p></div>
+                      <div style={{ background: CARD_BG, padding: "10px 12px", display: "flex", alignItems: "center", justifyContent: "center" }}><p style={{ fontSize: 12, color: "#111827", margin: 0 }}>{row[1]}</p></div>
                       <div style={{ background: CARD_BG, padding: "10px 12px" }}>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, height: "100%", alignItems: "center" }}>
-                          <p style={{ fontSize: 12, color: "#aaa", margin: 0, textAlign: "center" }}>{row[2]}</p>
-                          <p style={{ fontSize: 12, color: "#aaa", margin: 0, textAlign: "center" }}>{row[3]}</p>
+                          <p style={{ fontSize: 12, color: "#4B5563", margin: 0, textAlign: "center" }}>{row[2]}</p>
+                          <p style={{ fontSize: 12, color: "#4B5563", margin: 0, textAlign: "center" }}>{row[3]}</p>
                         </div>
                       </div>
                     </div>
@@ -3710,17 +3708,17 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* Atenção BOX */}
-              <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: RED, margin: "0 0 8px" }}>ATENÇÃO, FORMAS ESPECIAIS!</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
                   <div>
-                    <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 10px", lineHeight: 1.5 }}>Verbos terminados em <strong>-z, -s ou -r</strong>: o pronome assume a forma <strong>lo, los, la, las</strong>.</p>
+                    <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Verbos terminados em <strong>-z, -s ou -r</strong>: o pronome assume a forma <strong>lo, los, la, las</strong>.</p>
                     <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>fiz + o = fi-lo</p>
                     <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>fazeis + o = fazê-lo</p>
                     <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>dizer + a = dizê-la</p>
                   </div>
                   <div>
-                    <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 10px", lineHeight: 1.5 }}>Verbos terminados em <strong>som nasal</strong>: o pronome assume as formas <strong>no, nos, na, nas</strong>.</p>
+                    <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Verbos terminados em <strong>som nasal</strong>: o pronome assume as formas <strong>no, nos, na, nas</strong>.</p>
                     <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>viram + o = viram-no</p>
                     <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>repõe + os = repõe-nos</p>
                     <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>retém + a = retém-na</p>
@@ -3729,9 +3727,9 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* Uniformidade de Tratamento */}
-              <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 8px" }}>Uniformidade de Tratamento</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 12px", lineHeight: 1.5 }}>Ao longo do texto, não mude a pessoa do tratamento. Se chamamos alguém de "você", não usamos "te" ou "teu".</p>
+              <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 8px" }}>Uniformidade de Tratamento</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 12px", lineHeight: 1.5 }}>Ao longo do texto, não mude a pessoa do tratamento. Se chamamos alguém de "você", não usamos "te" ou "teu".</p>
                 <p style={{ fontSize: 12, color: "#FF6B4A", margin: "0 0 4px" }}>✗ Quando você vier, eu te abraçarei e enrolar-me-ei nos teus cabelos.</p>
                 <p style={{ fontSize: 12, color: "#22C97A", margin: "0 0 4px" }}>✓ Quando você vier, eu a abraçarei e enrolar-me-ei nos seus cabelos.</p>
                 <p style={{ fontSize: 12, color: "#22C97A", margin: 0 }}>✓ Quando tu vieres, eu te abraçarei e enrolar-me-ei nos teus cabelos.</p>
@@ -3740,84 +3738,84 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               {/* Grid 2 cols for Possessivos and Demonstrativos */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 10px" }}>Pronomes Demonstrativos</p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 12px" }}>Explicita posição em relação ao espaço, tempo ou discurso.</p>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Demonstrativos</p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 12px" }}>Explicita posição em relação ao espaço, tempo ou discurso.</p>
 
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>No espaço:</p>
-                  <ul style={{ margin: "0 0 12px", paddingLeft: 16, color: "#bbb", fontSize: 12, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>No espaço:</p>
+                  <ul style={{ margin: "0 0 12px", paddingLeft: 16, color: "#374151", fontSize: 12, lineHeight: 1.6 }}>
                     <li><strong>Este</strong> carro (aqui): perto de quem fala.</li>
                     <li><strong>Esse</strong> carro (aí): perto de quem ouve.</li>
                     <li><strong>Aquele</strong> carro (lá): afastado de ambos.</li>
                   </ul>
 
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>No tempo:</p>
-                  <ul style={{ margin: "0 0 12px", paddingLeft: 16, color: "#bbb", fontSize: 12, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>No tempo:</p>
+                  <ul style={{ margin: "0 0 12px", paddingLeft: 16, color: "#374151", fontSize: 12, lineHeight: 1.6 }}>
                     <li><strong>Este</strong> ano: presente.</li>
                     <li><strong>Esse</strong> ano: passado próximo.</li>
                     <li><strong>Aquele</strong> ano: passado distante.</li>
                   </ul>
 
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>"O", "A" como demonstrativos:</p>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.5 }}>Quando antecedem "que" e equivalem a "aquele/aquela".<br />Ex: Não ouvi <strong>o</strong> que disseste. (aquilo que)</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>"O", "A" como demonstrativos:</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.5 }}>Quando antecedem "que" e equivalem a "aquele/aquela".<br />Ex: Não ouvi <strong>o</strong> que disseste. (aquilo que)</p>
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                   <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                    <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 10px" }}>Pronomes Possessivos</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 8px" }}>Indicam a pessoa gramatical e posse.</p>
-                    <p style={{ fontSize: 12, color: "#ddd", margin: "0 0 4px" }}><strong>1ª pessoa:</strong> meu, minha, nosso, nossa.</p>
-                    <p style={{ fontSize: 12, color: "#ddd", margin: "0 0 4px" }}><strong>2ª pessoa:</strong> teu, tua, vosso, vossa.</p>
-                    <p style={{ fontSize: 12, color: "#ddd", margin: 0 }}><strong>3ª pessoa:</strong> seu, sua.</p>
+                    <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Possessivos</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px" }}>Indicam a pessoa gramatical e posse.</p>
+                    <p style={{ fontSize: 12, color: "#374151", margin: "0 0 4px" }}><strong>1ª pessoa:</strong> meu, minha, nosso, nossa.</p>
+                    <p style={{ fontSize: 12, color: "#374151", margin: "0 0 4px" }}><strong>2ª pessoa:</strong> teu, tua, vosso, vossa.</p>
+                    <p style={{ fontSize: 12, color: "#374151", margin: 0 }}><strong>3ª pessoa:</strong> seu, sua.</p>
                   </div>
 
                   <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                    <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 10px" }}>Pronomes Indefinidos & Interrogativos</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 8px", lineHeight: 1.5 }}><strong>Indefinidos:</strong> algum, nenhum, todo, muito, pouco, tanto, quanto, qualquer, tudo, nada, algo.</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: 0 }}><strong>Interrogativos:</strong> Que, Quem, Qual, Quanto.</p>
+                    <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Indefinidos & Interrogativos</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px", lineHeight: 1.5 }}><strong>Indefinidos:</strong> algum, nenhum, todo, muito, pouco, tanto, quanto, qualquer, tudo, nada, algo.</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}><strong>Interrogativos:</strong> Que, Quem, Qual, Quanto.</p>
                   </div>
                 </div>
               </div>
 
               {/* Pronomes Relativos */}
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 10px" }}>Pronomes Relativos</p>
-                <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 16px", lineHeight: 1.5 }}>Representam nomes já mencionados anteriormente e com os quais se relacionam. Introduzem as orações subordinadas adjetivas.</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Relativos</p>
+                <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 16px", lineHeight: 1.5 }}>Representam nomes já mencionados anteriormente e com os quais se relacionam. Introduzem as orações subordinadas adjetivas.</p>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                   <div style={{ border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
-                    <div style={{ background: "#222", padding: "8px 12px", borderBottom: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: 0 }}>VARIÁVEIS</p></div>
+                    <div style={{ background: "#F3F4F6", border: "1.5px solid #111827", padding: "8px 12px", borderBottom: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: 0 }}>VARIÁVEIS</p></div>
                     <div style={{ padding: 12, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                      <p style={{ fontSize: 12, color: "#bbb", margin: 0 }}>o qual, os quais<br />cujo, cujos<br />quanto, quantos</p>
-                      <p style={{ fontSize: 12, color: "#bbb", margin: 0 }}>a qual, as quais<br />cuja, cujas<br />quanta, quantas</p>
+                      <p style={{ fontSize: 12, color: "#374151", margin: 0 }}>o qual, os quais<br />cujo, cujos<br />quanto, quantos</p>
+                      <p style={{ fontSize: 12, color: "#374151", margin: 0 }}>a qual, as quais<br />cuja, cujas<br />quanta, quantas</p>
                     </div>
                   </div>
                   <div style={{ border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
-                    <div style={{ background: "#222", padding: "8px 12px", borderBottom: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: 0 }}>INVARIÁVEIS</p></div>
+                    <div style={{ background: "#F3F4F6", border: "1.5px solid #111827", padding: "8px 12px", borderBottom: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: 0 }}>INVARIÁVEIS</p></div>
                     <div style={{ padding: 12 }}>
-                      <p style={{ fontSize: 12, color: "#bbb", margin: 0 }}>quem, que, onde</p>
+                      <p style={{ fontSize: 12, color: "#374151", margin: 0 }}>quem, que, onde</p>
                     </div>
                   </div>
                 </div>
 
                 <div style={{ marginTop: 20, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <div style={{ background: "#1a1a1a", borderLeft: "3px solid #4F7CFF", padding: "10px 14px" }}>
-                      <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>O Pronome "QUE"</p>
-                      <p style={{ fontSize: 11, color: "#999", margin: 0, lineHeight: 1.5 }}>Relativo universal. Pode ser substituído por "o qual" e variações. Ás vezes equivale a "o que/coisa que".</p>
+                    <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "3px solid #4F7CFF", padding: "10px 14px" }}>
+                      <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>O Pronome "QUE"</p>
+                      <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>Relativo universal. Pode ser substituído por "o qual" e variações. Ás vezes equivale a "o que/coisa que".</p>
                     </div>
-                    <div style={{ background: "#1a1a1a", borderLeft: "3px solid #22C97A", padding: "10px 14px" }}>
-                      <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>O qual, a qual...</p>
-                      <p style={{ fontSize: 11, color: "#999", margin: 0, lineHeight: 1.5 }}>Usados por clareza ou após preposições mais fortes. Ex: ...sitio da minha tia, <strong>o qual</strong> visitei.</p>
+                    <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "3px solid #22C97A", padding: "10px 14px" }}>
+                      <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>O qual, a qual...</p>
+                      <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>Usados por clareza ou após preposições mais fortes. Ex: ...sitio da minha tia, <strong>o qual</strong> visitei.</p>
                     </div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    <div style={{ background: "#1a1a1a", borderLeft: "3px solid #F59E0B", padding: "10px 14px" }}>
-                      <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>O Pronome "CUJO"</p>
-                      <p style={{ fontSize: 11, color: "#999", margin: 0, lineHeight: 1.5 }}>Concorda com o consequente. Indica posse. Ex: O caderno <strong>cujas folhas</strong> estão rasgadas.</p>
+                    <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "3px solid #F59E0B", padding: "10px 14px" }}>
+                      <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>O Pronome "CUJO"</p>
+                      <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>Concorda com o consequente. Indica posse. Ex: O caderno <strong>cujas folhas</strong> estão rasgadas.</p>
                     </div>
-                    <div style={{ background: "#1a1a1a", borderLeft: "3px solid #EC4899", padding: "10px 14px" }}>
-                      <p style={{ fontSize: 12, fontWeight: 700, color: "#ddd", margin: "0 0 4px" }}>Os relativos ONDE e QUEM</p>
-                      <p style={{ fontSize: 11, color: "#999", margin: 0, lineHeight: 1.5 }}><strong>Onde:</strong> só indica lugar (substituível por "em que").<br /><strong>Quem:</strong> refere-se a pessoa, precedido de preposição.</p>
+                    <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "3px solid #EC4899", padding: "10px 14px" }}>
+                      <p style={{ fontSize: 12, fontWeight: 700, color: "#374151", margin: "0 0 4px" }}>Os relativos ONDE e QUEM</p>
+                      <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}><strong>Onde:</strong> só indica lugar (substituível por "em que").<br /><strong>Quem:</strong> refere-se a pessoa, precedido de preposição.</p>
                     </div>
                   </div>
                 </div>
@@ -3838,17 +3836,17 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                 { t: "EXISTÊNCIA", e: "Há muitos alunos", c: "#F59E0B" }
               ].map(x => (
                 <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderTop: `3px solid ${x.c}`, borderRadius: 8, padding: 12 }}>
-                  <p style={{ fontSize: 11, fontWeight: 900, color: "#fff", margin: "0 0 8px" }}>{x.t}</p>
-                  <p style={{ fontSize: 11, color: "#999", margin: 0, lineHeight: 1.5 }}>Ex: {x.e}</p>
+                  <p style={{ fontSize: 11, fontWeight: 900, color: "#111827", margin: "0 0 8px" }}>{x.t}</p>
+                  <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>Ex: {x.e}</p>
                 </div>
               ))}
             </div>
 
             {/* MARIO */}
-            <div style={{ background: "#222", border: `1px solid ${RED}40`, borderRadius: 10, padding: 20, marginBottom: 20, position: "relative", overflow: "hidden" }}>
+            <div style={{ background: "#F3F4F6", border: `2px solid ${RED}`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 20, marginBottom: 20, position: "relative", overflow: "hidden" }}>
               <div style={{ position: "absolute", top: -20, right: -20, opacity: 0.1, fontSize: 150, fontWeight: 900, color: RED, userSelect: "none" }}>M</div>
               <p style={{ fontSize: 13, fontWeight: 900, color: RED, margin: "0 0 8px" }}>VERBOS IRREGULARES (MARIO)</p>
-              <p style={{ fontSize: 12, color: "#ccc", margin: "0 0 16px", maxWidth: "80%" }}>Verbos terminados em -IAR que conjugam diferentemente dos outros.</p>
+              <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", maxWidth: "80%" }}>Verbos terminados em -IAR que conjugam diferentemente dos outros.</p>
 
               <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 20, alignItems: "center" }}>
                 <div>
@@ -3863,8 +3861,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                   ))}
                 </div>
                 <div style={{ borderLeft: `1px solid ${BORDER}`, paddingLeft: 20 }}>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 6px" }}>Exemplo (Eu): <span style={{ color: RED }}>medeio</span> / <span style={{ color: RED }}>anseio</span> / <span style={{ color: RED }}>remedeio</span></p>
-                  <p style={{ fontSize: 12, color: "#aaa", margin: 0 }}>Exemplo (Ele): <span style={{ color: RED }}>odeia</span> / <span style={{ color: RED }}>medeia</span> / <span style={{ color: RED }}>intermedeia</span></p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 6px" }}>Exemplo (Eu): <span style={{ color: RED }}>medeio</span> / <span style={{ color: RED }}>anseio</span> / <span style={{ color: RED }}>remedeio</span></p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Exemplo (Ele): <span style={{ color: RED }}>odeia</span> / <span style={{ color: RED }}>medeia</span> / <span style={{ color: RED }}>intermedeia</span></p>
                 </div>
               </div>
             </div>
@@ -3872,36 +3870,36 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
             {/* Vozes Verbais */}
             <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, overflow: "hidden", marginBottom: 20 }}>
               <div style={{ background: RED, padding: "12px 16px" }}>
-                <p style={{ fontSize: 14, fontWeight: 900, color: "#fff", margin: 0, textAlign: "center" }}>VOZES VERBAIS</p>
+                <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0, textAlign: "center" }}>VOZES VERBAIS</p>
               </div>
               <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
-                <div style={{ background: "#2C1E16", border: "1px solid #F59E0B40", borderRadius: 6, padding: 12 }}>
+                <div style={{ background: "#FFFBEB", border: "1.5px solid #F59E0B", borderRadius: 6, padding: 12 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: "#F59E0B", margin: "0 0 6px", textAlign: "center" }}>VOZ ATIVA: QUANDO O SUJEITO PRATICA A AÇÃO</p>
-                  <p style={{ fontSize: 12, color: "#fff", margin: 0, textAlign: "center" }}>LUCAS BANHOU A CRIANÇA.</p>
+                  <p style={{ fontSize: 12, color: "#111827", margin: 0, textAlign: "center" }}>LUCAS BANHOU A CRIANÇA.</p>
                 </div>
-                <div style={{ background: "#2C1E16", border: "1px solid #F59E0B40", borderRadius: 6, padding: 12 }}>
+                <div style={{ background: "#FFFBEB", border: "1.5px solid #F59E0B", borderRadius: 6, padding: 12 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: "#F59E0B", margin: "0 0 6px", textAlign: "center" }}>VOZ PASSIVA: QUANDO O SUJEITO SOFRE A AÇÃO</p>
-                  <p style={{ fontSize: 12, color: "#fff", margin: 0, textAlign: "center" }}>A CRIANÇA FOI BANHADA POR LUCAS.</p>
+                  <p style={{ fontSize: 12, color: "#111827", margin: 0, textAlign: "center" }}>A CRIANÇA FOI BANHADA POR LUCAS.</p>
                 </div>
-                <div style={{ background: "#2C1E16", border: "1px solid #F59E0B40", borderRadius: 6, padding: 12 }}>
+                <div style={{ background: "#FFFBEB", border: "1.5px solid #F59E0B", borderRadius: 6, padding: 12 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: "#F59E0B", margin: "0 0 6px", textAlign: "center" }}>VOZ REFLEXIVA: QUANDO O SUJEITO PRATICA E SOFRE A AÇÃO</p>
-                  <p style={{ fontSize: 12, color: "#fff", margin: 0, textAlign: "center" }}>LUCAS BANHOU-SE NO RIO.</p>
+                  <p style={{ fontSize: 12, color: "#111827", margin: 0, textAlign: "center" }}>LUCAS BANHOU-SE NO RIO.</p>
                 </div>
 
                 <div style={{ marginTop: 16 }}>
-                  <p style={{ fontSize: 12, fontWeight: 900, color: "#fff", margin: "0 0 12px", textAlign: "center", background: "#333", padding: "8px", borderRadius: 4 }}>TROCA DAS VOZES VERBAIS</p>
+                  <p style={{ fontSize: 12, fontWeight: 900, color: "#111827", margin: "0 0 12px", textAlign: "center", background: "#333", padding: "8px", borderRadius: 4 }}>TROCA DAS VOZES VERBAIS</p>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
-                    <div style={{ background: "#8B5CF6", padding: 12, borderRadius: 6, textAlign: "center", color: "#fff", fontSize: 11, fontWeight: 800 }}>LUCAS</div>
-                    <div style={{ background: "#3B82F6", padding: 12, borderRadius: 6, textAlign: "center", color: "#fff", fontSize: 11, fontWeight: 800 }}>COMPROU</div>
-                    <div style={{ background: "#84CC16", padding: 12, borderRadius: 6, textAlign: "center", color: "#fff", fontSize: 11, fontWeight: 800 }}>UMA CASA.</div>
+                    <div style={{ background: "#8B5CF6", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>LUCAS</div>
+                    <div style={{ background: "#3B82F6", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>COMPROU</div>
+                    <div style={{ background: "#84CC16", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>UMA CASA.</div>
                   </div>
                   <div style={{ display: "flex", justifyContent: "center", margin: "-10px 0 10px" }}>
-                    <span style={{ fontSize: 24, color: "#555" }}>↓</span>
+                    <span style={{ fontSize: 24, color: "#4B5563" }}>↓</span>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
-                    <div style={{ background: "#8B5CF6", padding: 12, borderRadius: 6, textAlign: "center", color: "#fff", fontSize: 11, fontWeight: 800 }}>UMA CASA</div>
-                    <div style={{ background: "#3B82F6", padding: 12, borderRadius: 6, textAlign: "center", color: "#fff", fontSize: 11, fontWeight: 800 }}>FOI COMPRADA</div>
-                    <div style={{ background: "#84CC16", padding: 12, borderRadius: 6, textAlign: "center", color: "#fff", fontSize: 11, fontWeight: 800 }}>POR LUCAS.</div>
+                    <div style={{ background: "#8B5CF6", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>UMA CASA</div>
+                    <div style={{ background: "#3B82F6", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>FOI COMPRADA</div>
+                    <div style={{ background: "#84CC16", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>POR LUCAS.</div>
                   </div>
                 </div>
               </div>
@@ -3909,75 +3907,75 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 16px", textAlign: "center" }}>FORMAS NOMINAIS</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 16px", textAlign: "center" }}>FORMAS NOMINAIS</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
-                  <div style={{ textAlign: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 4px" }}>Infinitivo</p><p style={{ fontSize: 11, color: "#888", margin: 0 }}>Termina em -r</p></div>
-                  <div style={{ textAlign: "center", borderLeft: `1px solid ${BORDER}`, borderRight: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 4px" }}>Gerúndio</p><p style={{ fontSize: 11, color: "#888", margin: 0 }}>Termin. em -ndo</p></div>
-                  <div style={{ textAlign: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 4px" }}>Particípio</p><p style={{ fontSize: 11, color: "#888", margin: 0 }}>-ado, -ido ou irreg.</p></div>
+                  <div style={{ textAlign: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 4px" }}>Infinitivo</p><p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Termina em -r</p></div>
+                  <div style={{ textAlign: "center", borderLeft: `1px solid ${BORDER}`, borderRight: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 4px" }}>Gerúndio</p><p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Termin. em -ndo</p></div>
+                  <div style={{ textAlign: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 4px" }}>Particípio</p><p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>-ado, -ido ou irreg.</p></div>
                 </div>
               </div>
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 8px", textAlign: "center" }}>LOCUÇÃO VERBAL</p>
-                <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 12px", textAlign: "center" }}>Junção de verbos para expressar um evento.</p>
-                <div style={{ background: "#1a1a1a", border: `1px solid ${BORDER}`, borderRadius: 6, padding: 10, textAlign: "center" }}>
-                  <p style={{ fontSize: 12, color: "#ddd", margin: 0 }}><strong>Estou fazendo</strong> várias coisas.<br /><span style={{ fontSize: 10, color: "#666" }}>(Estou = auxiliar | fazendo = principal)</span></p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>LOCUÇÃO VERBAL</p>
+                <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 12px", textAlign: "center" }}>Junção de verbos para expressar um evento.</p>
+                <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: 10, textAlign: "center" }}>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0 }}><strong>Estou fazendo</strong> várias coisas.<br /><span style={{ fontSize: 10, color: "#4B5563" }}>(Estou = auxiliar | fazendo = principal)</span></p>
                 </div>
               </div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {/* Particípio Abundante Box */}
-              <div style={{ background: "#222", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div style={{ background: "#F3F4F6", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: RED, margin: "0 0 12px", textAlign: "center" }}>PARTICÍPIO ABUNDANTE</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 16px", textAlign: "center", lineHeight: 1.5 }}>Verbos que possuem duas formas no particípio. Use o verbo auxiliar correto:</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", textAlign: "center", lineHeight: 1.5 }}>Verbos que possuem duas formas no particípio. Use o verbo auxiliar correto:</p>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
                   <div style={{ border: `1px solid ${BORDER}`, background: CARD_BG, borderRadius: 8, padding: 16 }}>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 8px", textAlign: "center" }}>FORMA REGULAR (ado/ido)</p>
+                    <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px", textAlign: "center" }}>FORMA REGULAR (ado/ido)</p>
                     <p style={{ fontSize: 11, color: "#4F7CFF", margin: "0 0 14px", textAlign: "center", fontWeight: 700 }}>VERBOS AUXILIARES: TER ou HAVER</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Ex: Ele já <strong style={{ color: "#fff" }}>tinha aceitado</strong>.</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: 0 }}>Ex: Eu <strong style={{ color: "#fff" }}>havia pagado</strong> a conta.</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Ex: Ele já <strong style={{ color: "#111827" }}>tinha aceitado</strong>.</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Ex: Eu <strong style={{ color: "#111827" }}>havia pagado</strong> a conta.</p>
                   </div>
                   <div style={{ border: `1px solid ${BORDER}`, background: CARD_BG, borderRadius: 8, padding: 16 }}>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 8px", textAlign: "center" }}>FORMA IRREGULAR (curta)</p>
+                    <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px", textAlign: "center" }}>FORMA IRREGULAR (curta)</p>
                     <p style={{ fontSize: 11, color: "#F59E0B", margin: "0 0 14px", textAlign: "center", fontWeight: 700 }}>VERBOS AUXILIARES: SER ou ESTAR</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 4px" }}>Ex: O acordo <strong style={{ color: "#fff" }}>foi aceito</strong>.</p>
-                    <p style={{ fontSize: 12, color: "#aaa", margin: 0 }}>Ex: A conta já <strong style={{ color: "#fff" }}>está paga</strong>.</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Ex: O acordo <strong style={{ color: "#111827" }}>foi aceito</strong>.</p>
+                    <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Ex: A conta já <strong style={{ color: "#111827" }}>está paga</strong>.</p>
                   </div>
                 </div>
               </div>
 
               {/* Modos Verbais */}
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", margin: "0 0 12px", textAlign: "center" }}>MODOS VERBAIS & CORRELAÇÃO</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 12px", textAlign: "center" }}>MODOS VERBAIS & CORRELAÇÃO</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 20 }}>
                   <div style={{ background: "#22C97A15", padding: "12px", borderRadius: 8, textAlign: "center" }}>
                     <p style={{ fontSize: 12, fontWeight: 800, color: "#22C97A", margin: "0 0 4px" }}>INDICATIVO</p>
-                    <p style={{ fontSize: 11, color: "#aaa", margin: 0 }}>Certeza ("cheguei")</p>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Certeza ("cheguei")</p>
                   </div>
                   <div style={{ background: "#F59E0B15", padding: "12px", borderRadius: 8, textAlign: "center" }}>
                     <p style={{ fontSize: 12, fontWeight: 800, color: "#F59E0B", margin: "0 0 4px" }}>SUBJUNTIVO</p>
-                    <p style={{ fontSize: 11, color: "#aaa", margin: 0 }}>Dúvida / Hipótese ("chegasse")</p>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Dúvida / Hipótese ("chegasse")</p>
                   </div>
                   <div style={{ background: "#EC489915", padding: "12px", borderRadius: 8, textAlign: "center" }}>
                     <p style={{ fontSize: 12, fontWeight: 800, color: "#EC4899", margin: "0 0 4px" }}>IMPERATIVO</p>
-                    <p style={{ fontSize: 11, color: "#aaa", margin: 0 }}>Ordem</p>
+                    <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Ordem</p>
                   </div>
                 </div>
 
-                <p style={{ fontSize: 12, color: "#ddd", margin: "0 0 12px", fontWeight: 700 }}>Correlação Verbal (Simultaneidade na oração):</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 12px", fontWeight: 700 }}>Correlação Verbal (Simultaneidade na oração):</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
-                  <div style={{ background: "#1a1a1a", border: `1px solid ${BORDER}`, borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 11, color: "#aaa" }}>Pretérito Imperfeito (Sub) ⇆ Futuro do Pretérito (Ind)</span>
-                    <span style={{ fontSize: 12, color: "#ddd" }}>Se eu <span style={{ color: RED }}>tivesse</span> estudado, <span style={{ color: RED }}>teria</span> passado.</span>
+                  <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: 11, color: "#4B5563" }}>Pretérito Imperfeito (Sub) ⇆ Futuro do Pretérito (Ind)</span>
+                    <span style={{ fontSize: 12, color: "#374151" }}>Se eu <span style={{ color: RED }}>tivesse</span> estudado, <span style={{ color: RED }}>teria</span> passado.</span>
                   </div>
-                  <div style={{ background: "#1a1a1a", border: `1px solid ${BORDER}`, borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 11, color: "#aaa" }}>Presente (Sub) ⇆ Presente (Ind)</span>
-                    <span style={{ fontSize: 12, color: "#ddd" }}><span style={{ color: RED }}>Quero</span> que todos <span style={{ color: RED }}>aprendam</span>.</span>
+                  <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: 11, color: "#4B5563" }}>Presente (Sub) ⇆ Presente (Ind)</span>
+                    <span style={{ fontSize: 12, color: "#374151" }}><span style={{ color: RED }}>Quero</span> que todos <span style={{ color: RED }}>aprendam</span>.</span>
                   </div>
-                  <div style={{ background: "#1a1a1a", border: `1px solid ${BORDER}`, borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: 11, color: "#aaa" }}>Futuro (Sub) ⇆ Futuro do Presente (Ind)</span>
-                    <span style={{ fontSize: 12, color: "#ddd" }}>Quando vocês <span style={{ color: RED }}>errarem</span>, <span style={{ color: RED }}>aprenderão</span> também.</span>
+                  <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: 11, color: "#4B5563" }}>Futuro (Sub) ⇆ Futuro do Presente (Ind)</span>
+                    <span style={{ fontSize: 12, color: "#374151" }}>Quando vocês <span style={{ color: RED }}>errarem</span>, <span style={{ color: RED }}>aprenderão</span> também.</span>
                   </div>
                 </div>
               </div>
@@ -3986,16 +3984,16 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 10px" }}>ADVÉRBIOS E LOCUÇÕES ADVERBIAIS</p>
                 <div style={{ borderLeft: "3px solid #4F7CFF", paddingLeft: 12, marginBottom: 16 }}>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 6px", lineHeight: 1.5 }}>Modificam verbo, adjetivo ou outro advérbio. São palavras <strong style={{ color: "#fff" }}>INVARIÁVEIS</strong>.</p>
-                  <p style={{ fontSize: 12, color: "#fff", margin: 0 }}>Neymar joga <strong style={{ color: "#4F7CFF" }}>bem</strong>. / Neymar joga <strong style={{ color: "#4F7CFF" }}>muito</strong> bem. / Neymar é feio <strong style={{ color: "#4F7CFF" }}>demais</strong>.</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: "0 0 6px", lineHeight: 1.5 }}>Modificam verbo, adjetivo ou outro advérbio. São palavras <strong style={{ color: "#111827" }}>INVARIÁVEIS</strong>.</p>
+                  <p style={{ fontSize: 12, color: "#111827", margin: 0 }}>Neymar joga <strong style={{ color: "#4F7CFF" }}>bem</strong>. / Neymar joga <strong style={{ color: "#4F7CFF" }}>muito</strong> bem. / Neymar é feio <strong style={{ color: "#4F7CFF" }}>demais</strong>.</p>
                 </div>
 
-                <p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 8px" }}>Sempre exprimem circunstâncias:</p>
-                <p style={{ fontSize: 12, color: "#aaa", margin: "0 0 16px" }}>Lugar, intensidade, tempo, modo, meio, instrumento, afirmação, negação...</p>
+                <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px" }}>Sempre exprimem circunstâncias:</p>
+                <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 16px" }}>Lugar, intensidade, tempo, modo, meio, instrumento, afirmação, negação...</p>
 
-                <div style={{ background: "#1a1a1a", border: `1px solid ${BORDER}`, borderRadius: 6, padding: 12 }}>
-                  <p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 6px" }}>Locução Adverbial (duas ou mais palavras):</p>
-                  <ul style={{ margin: 0, paddingLeft: 16, color: "#bbb", fontSize: 12, lineHeight: 1.6 }}>
+                <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: 12 }}>
+                  <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 6px" }}>Locução Adverbial (duas ou mais palavras):</p>
+                  <ul style={{ margin: 0, paddingLeft: 16, color: "#374151", fontSize: 12, lineHeight: 1.6 }}>
                     <li><strong>Lugar:</strong> à esquerda, à direita, de longe, por aqui.</li>
                     <li><strong>Afirmação:</strong> por certo, sem dúvida.</li>
                     <li><strong>Modo:</strong> às pressas, frente a frente, de cor.</li>
@@ -4007,36 +4005,36 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               {/* PREPOSIÇÕES */}
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px" }}>PREPOSIÇÕES</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 12px", lineHeight: 1.5 }}>São conectivos solicitados por um nome (substantivo, adjetivo, advérbio) ou verbo.</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 12px", lineHeight: 1.5 }}>São conectivos solicitados por um nome (substantivo, adjetivo, advérbio) ou verbo.</p>
 
-                <div style={{ background: "#1a1a1a", border: `1px solid ${BORDER}`, borderRadius: 6, padding: 12, marginBottom: 16 }}>
+                <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: 12, marginBottom: 16 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: "#22C97A", margin: "0 0 6px", textAlign: "center" }}>AS PREPOSIÇÕES (Ritmo Escravos de Jó)</p>
-                  <p style={{ fontSize: 11, color: "#ccc", margin: 0, textAlign: "center", lineHeight: 1.5 }}>A, ANTE, APÓS<br />ATÉ, COM, CONTRA, DE,<br />DESDE, ENTRE, PARA, EM, PERANTE, POR<br />SEM, SOBRE, TRÁS,<br />SEM, SOB, TRÁS,<br />SEM, SOB, TRÁS, TRÁS, TRÁS.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0, textAlign: "center", lineHeight: 1.5 }}>A, ANTE, APÓS<br />ATÉ, COM, CONTRA, DE,<br />DESDE, ENTRE, PARA, EM, PERANTE, POR<br />SEM, SOBRE, TRÁS,<br />SEM, SOB, TRÁS,<br />SEM, SOB, TRÁS, TRÁS, TRÁS.</p>
                 </div>
 
-                <p style={{ fontSize: 12, fontWeight: 800, color: "#ddd", margin: "0 0 8px" }}>Valor Semântico das Preposições:</p>
+                <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px" }}>Valor Semântico das Preposições:</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Posse:</strong> Livros <u>do</u> professor.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Causa:</strong> Morreram <u>de</u> desnutrição.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Matéria:</strong> Artefatos <u>de</u> couro.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Assunto:</strong> Discutimos <u>sobre</u> as obras.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Companhia:</strong> Iremos <u>com</u> você.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Finalidade:</strong> Preparamo-nos <u>para</u> os festejos.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Instrumento:</strong> Feriu-se <u>com</u> a faca.</p>
-                  <p style={{ fontSize: 11, color: "#bbb", margin: 0 }}><strong>Tempo:</strong> Prazo <u>de</u> 20 dias.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Posse:</strong> Livros <u>do</u> professor.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Causa:</strong> Morreram <u>de</u> desnutrição.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Matéria:</strong> Artefatos <u>de</u> couro.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Assunto:</strong> Discutimos <u>sobre</u> as obras.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Companhia:</strong> Iremos <u>com</u> você.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Finalidade:</strong> Preparamo-nos <u>para</u> os festejos.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Instrumento:</strong> Feriu-se <u>com</u> a faca.</p>
+                  <p style={{ fontSize: 11, color: "#374151", margin: 0 }}><strong>Tempo:</strong> Prazo <u>de</u> 20 dias.</p>
                 </div>
               </div>
 
               {/* CONJUNÇÕES */}
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 10px" }}>CONJUNÇÕES</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 16px", lineHeight: 1.5 }}>Conectivos que ligam orações ou termos de mesmo valor sintático.</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", lineHeight: 1.5 }}>Conectivos que ligam orações ou termos de mesmo valor sintático.</p>
 
                 <div style={{ border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "2fr 3fr 3fr", background: "#222", borderBottom: `1px solid ${BORDER}` }}>
-                    <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#ddd", margin: 0 }}>TIPO</p></div>
-                    <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#ddd", margin: 0 }}>CONECTIVOS</p></div>
-                    <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#ddd", margin: 0 }}>EXEMPLOS</p></div>
+                  <div style={{ display: "grid", gridTemplateColumns: "2fr 3fr 3fr", background: "#F3F4F6", border: "1.5px solid #111827", borderBottom: `1px solid ${BORDER}` }}>
+                    <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#374151", margin: 0 }}>TIPO</p></div>
+                    <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#374151", margin: 0 }}>CONECTIVOS</p></div>
+                    <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#374151", margin: 0 }}>EXEMPLOS</p></div>
                   </div>
                   {[
                     ["ADITIVAS", "E, Nem, Não só... mas também", "Não só comi como também bebi."],
@@ -4054,8 +4052,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                   ].map((row, i) => (
                     <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 3fr 3fr", borderBottom: i < 11 ? `1px solid ${BORDER}` : "none", background: i % 2 === 0 ? "transparent" : "#1a1a1a" }}>
                       <div style={{ padding: "10px", display: "flex", alignItems: "center" }}><p style={{ fontSize: 11, fontWeight: 700, color: "#F59E0B", margin: 0 }}>{row[0]}</p></div>
-                      <div style={{ padding: "10px", display: "flex", alignItems: "center", borderLeft: `1px solid ${BORDER}` }}><p style={{ fontSize: 11, color: "#ddd", margin: 0, lineHeight: 1.4 }}>{row[1]}</p></div>
-                      <div style={{ padding: "10px", display: "flex", alignItems: "center", borderLeft: `1px solid ${BORDER}` }}><p style={{ fontSize: 11, color: "#aaa", margin: 0, lineHeight: 1.4, fontStyle: "italic" }}>{row[2]}</p></div>
+                      <div style={{ padding: "10px", display: "flex", alignItems: "center", borderLeft: `1px solid ${BORDER}` }}><p style={{ fontSize: 11, color: "#374151", margin: 0, lineHeight: 1.4 }}>{row[1]}</p></div>
+                      <div style={{ padding: "10px", display: "flex", alignItems: "center", borderLeft: `1px solid ${BORDER}` }}><p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.4, fontStyle: "italic" }}>{row[2]}</p></div>
                     </div>
                   ))}
                 </div>
@@ -4064,8 +4062,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               {/* INTERJEIÇÃO */}
               <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderLeft: "4px solid #EC4899", borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#EC4899", margin: "0 0 6px" }}>INTERJEIÇÃO</p>
-                <p style={{ fontSize: 12, color: "#bbb", margin: "0 0 8px", lineHeight: 1.5 }}>Expressa sentimentos e emoções agudas. Raramente abordada, mas importante.</p>
-                <p style={{ fontSize: 12, color: "#ddd", margin: 0, fontStyle: "italic", fontWeight: 700 }}>Meu Deus! Droga! Parabéns!</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: "0 0 8px", lineHeight: 1.5 }}>Expressa sentimentos e emoções agudas. Raramente abordada, mas importante.</p>
+                <p style={{ fontSize: 12, color: "#374151", margin: 0, fontStyle: "italic", fontWeight: 700 }}>Meu Deus! Droga! Parabéns!</p>
               </div>
 
             </div>
@@ -4109,8 +4107,8 @@ function SecFraseOracao() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="1" title="Frase, Oração e Período" subtitle="A base da organização das sentenças." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px", marginBottom: 18 }}>
-        <p style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, margin: "0 0 16px" }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 18 }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, margin: "0 0 16px" }}>
           Na sintaxe, não estudamos a classificação gramatical (morfologia), mas sim as <strong style={{ color: RED }}>funções</strong> que as palavras exercem na frase.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
@@ -4119,26 +4117,26 @@ function SecFraseOracao() {
             { t: "ORAÇÃO", d: "Frase que contém verbo (ou locução).", e: "Tenha um bom dia!" },
             { t: "PERÍODO", d: "Organização de uma ou mais orações.", e: "Período Simples ou Composto." }
           ].map(x => (
-            <div key={x.t} style={{ background: "rgba(255,255,255,0.03)", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
+            <div key={x.t} style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
               <p style={{ fontSize: 11, fontWeight: 900, color: RED, marginBottom: 4 }}>{x.t}</p>
-              <p style={{ fontSize: 12, color: "#fff", marginBottom: 6 }}>{x.d}</p>
-              <p style={{ fontSize: 11, color: "#666", fontStyle: "italic" }}>Ex: {x.e}</p>
+              <p style={{ fontSize: 12, color: "#111827", marginBottom: 6 }}>{x.d}</p>
+              <p style={{ fontSize: 11, color: "#4B5563", fontStyle: "italic" }}>Ex: {x.e}</p>
             </div>
           ))}
         </div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", marginBottom: 12 }}>PERÍODO SIMPLES</p>
-          <p style={{ fontSize: 12, color: "#888", marginBottom: 10 }}>Possui apenas uma oração (chamada de oração absoluta).</p>
-          <div style={{ background: "#1a1a1a", padding: 10, borderRadius: 6, fontSize: 13, color: RED }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 12 }}>PERÍODO SIMPLES</p>
+          <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Possui apenas uma oração (chamada de oração absoluta).</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 10, borderRadius: 6, fontSize: 13, color: RED }}>
             "Tenha um bom dia!"
           </div>
         </div>
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", marginBottom: 12 }}>PERÍODO COMPOSTO</p>
-          <p style={{ fontSize: 12, color: "#888", marginBottom: 10 }}>Possui duas ou mais orações.</p>
-          <div style={{ background: "#1a1a1a", padding: 10, borderRadius: 6, fontSize: 13, color: RED }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 12 }}>PERÍODO COMPOSTO</p>
+          <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Possui duas ou mais orações.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 10, borderRadius: 6, fontSize: 13, color: RED }}>
             "Tenha um bom dia e acredite no futuro!"
           </div>
         </div>
@@ -4152,7 +4150,7 @@ function SecEstruturaOracao() {
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="2" title="A Estrutura da Oração" subtitle="A ordem direta dos elementos sintáticos." />
       <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "24px", textAlign: "center" }}>
-        <p style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>ORDEM DIRETA</p>
+        <p style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>ORDEM DIRETA</p>
         <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
           {[
             { label: "SUJEITO", content: "O ALUNO", color: "#4F7CFF" },
@@ -4183,8 +4181,8 @@ function SecClassificacaoVerbo() {
           { t: "BITRANSITIVO", d: "Possui dois complementos (Direto e Indireto).", e: "Dei o presente ao João." }
         ].map(x => (
           <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-            <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", marginBottom: 6 }}>{x.t}</p>
-            <p style={{ fontSize: 12, color: "#888", marginBottom: 8 }}>{x.d}</p>
+            <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 6 }}>{x.t}</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 8 }}>{x.d}</p>
             <p style={{ fontSize: 12, color: RED, fontWeight: 600, fontStyle: "italic" }}>Ex: {x.e}</p>
           </div>
         ))}
@@ -4204,10 +4202,10 @@ function SecTermosSintaticos() {
           { t: "PREDICATIVO DO SUJEITO", d: "Atributo dado ao sujeito.", e: "O professor é poeta." },
           { t: "ADJUNTO ADVERBIAL", d: "Circunstância (lugar, tempo, modo...).", e: "O professor ensina com amor." }
         ].map(x => (
-          <div key={x.t} style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `4px solid ${RED}`, borderRadius: "0 10px 10px 0", padding: 18 }}>
-            <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", marginBottom: 4 }}>{x.t}</p>
-            <p style={{ fontSize: 12, color: "#888", marginBottom: 8 }}>{x.d}</p>
-            <div style={{ padding: "8px 12px", background: "#000", borderRadius: 6, fontSize: 13, color: "#ccc" }}>
+          <div key={x.t} style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `4px solid ${RED}`, borderRadius: "0 10px 10px 0", padding: 18 }}>
+            <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 4 }}>{x.t}</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 8 }}>{x.d}</p>
+            <div style={{ padding: "8px 12px", background: "#FAF8F3", border: "1.5px solid #111827", borderRadius: 6, fontSize: 13, color: "#374151" }}>
               {x.e.split(' ').map((word, i) => (
                 <span key={i} style={{ color: (i === x.e.split(' ').length - 1 || (x.t === "OBJETO INDIRETO" && i >= 3)) ? "#fff" : "inherit", fontWeight: (i === x.e.split(' ').length - 1 || (x.t === "OBJETO INDIRETO" && i >= 3)) ? 800 : 400 }}>{word} </span>
               ))}
@@ -4234,8 +4232,8 @@ function SecTermosSintaticos2() {
         ].map(x => (
           <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
             <p style={{ fontSize: 12, fontWeight: 900, color: RED, marginBottom: 6 }}>{x.t}</p>
-            <p style={{ fontSize: 12, color: "#888", marginBottom: 10, lineHeight: 1.5 }}>{x.d}</p>
-            <p style={{ fontSize: 12, color: "#fff", fontStyle: "italic" }}>Ex: {x.e}</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10, lineHeight: 1.5 }}>{x.d}</p>
+            <p style={{ fontSize: 12, color: "#111827", fontStyle: "italic" }}>Ex: {x.e}</p>
           </div>
         ))}
       </div>
@@ -4247,11 +4245,11 @@ function SecAdjuntoVsComplemento() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="6" title="Adjunto Adnominal vs Complemento Nominal" subtitle="O terror dos concursos decodificado." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 12, padding: 24 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           <div style={{ background: "rgba(79,124,255,0.05)", border: "1px solid rgba(79,124,255,0.2)", borderRadius: 10, padding: 16 }}>
             <h4 style={{ color: "#4F7CFF", fontSize: 13, marginBottom: 12, fontWeight: 900 }}>ADJUNTO ADNOMINAL</h4>
-            <ul style={{ fontSize: 12, color: "#aaa", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 8 }}>
+            <ul style={{ fontSize: 12, color: "#4B5563", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 8 }}>
               <li>Acompanha substantivo <strong>concreto ou abstrato</strong>.</li>
               <li>Tem valor <strong>ATIVO</strong> (pratica a ação).</li>
               <li>Podem ser: Artigo, Adjetivo, Locução Adjetiva, Numeral, Pronome.</li>
@@ -4259,7 +4257,7 @@ function SecAdjuntoVsComplemento() {
           </div>
           <div style={{ background: "rgba(34,201,122,0.05)", border: "1px solid rgba(34,201,122,0.2)", borderRadius: 10, padding: 16 }}>
             <h4 style={{ color: "#22C97A", fontSize: 13, marginBottom: 12, fontWeight: 900 }}>COMPLEMENTO NOMINAL</h4>
-            <ul style={{ fontSize: 12, color: "#aaa", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 8 }}>
+            <ul style={{ fontSize: 12, color: "#4B5563", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 8 }}>
               <li>Acompanha <strong>adjetivo, advérbio ou substantivo abstrato</strong>.</li>
               <li>Tem valor <strong>PASSIVO</strong> (sofre a ação).</li>
               <li>Sempre vem preposicionado (Termo preposicionado).</li>
@@ -4283,8 +4281,8 @@ function SecEstudoSujeito() {
           { t: "SUJEITO INDETERMINADO", d: "Não se quer ou não se pode identificar.", e: "Quebraram a janela / Precisa-se de trabalhadores." }
         ].map(x => (
           <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-            <p style={{ fontSize: 12, fontWeight: 900, color: "#fff", marginBottom: 6 }}>{x.t}</p>
-            <p style={{ fontSize: 12, color: "#666", marginBottom: 10 }}>{x.d}</p>
+            <p style={{ fontSize: 12, fontWeight: 900, color: "#111827", marginBottom: 6 }}>{x.t}</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>{x.d}</p>
             <p style={{ fontSize: 12, color: RED, fontStyle: "italic" }}>Ex: {x.e}</p>
           </div>
         ))}
@@ -4298,30 +4296,30 @@ function SecSujeitoInexistente() {
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="8" title="Sujeito Inexistente (Verbos Impessoais)" subtitle="Regras fundamentais para redação e gramática." />
       <div style={{ background: RED + "0a", border: `1px solid ${RED}20`, borderRadius: 12, padding: "24px" }}>
-        <p style={{ fontSize: 12, color: "#fff", marginBottom: 16, fontWeight: 700 }}>VERBOS QUE NÃO TÊM SUJEITO (Sempre no Singular!*) :</p>
+        <p style={{ fontSize: 12, color: "#111827", marginBottom: 16, fontWeight: 700 }}>VERBOS QUE NÃO TÊM SUJEITO (Sempre no Singular!*) :</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <div style={{ background: "#111", padding: 14, borderRadius: 8 }}>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
             <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>HAVER</p>
-            <p style={{ fontSize: 12, color: "#999" }}>Sentido de EXISTÊNCIA ou TEMPO DECORRIDO.</p>
-            <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>Ex: Houve muitos problemas / Há anos não te vejo.</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Sentido de EXISTÊNCIA ou TEMPO DECORRIDO.</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: Houve muitos problemas / Há anos não te vejo.</p>
           </div>
-          <div style={{ background: "#111", padding: 14, borderRadius: 8 }}>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
             <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>FAZER</p>
-            <p style={{ fontSize: 12, color: "#999" }}>Sentido de TEMPO DECORRIDO.</p>
-            <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>Ex: Faz dez anos / Fazia meses.</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Sentido de TEMPO DECORRIDO.</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: Faz dez anos / Fazia meses.</p>
           </div>
-          <div style={{ background: "#111", padding: 14, borderRadius: 8 }}>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
             <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>FENÔMENOS DA NATUREZA</p>
-            <p style={{ fontSize: 12, color: "#999" }}>Sentido denotativo (real).</p>
-            <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>Ex: Choveu muito em São Paulo.</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Sentido denotativo (real).</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: Choveu muito em São Paulo.</p>
           </div>
-          <div style={{ background: "#111", padding: 14, borderRadius: 8 }}>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
             <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>INDICAÇÃO DE TEMPO</p>
-            <p style={{ fontSize: 12, color: "#999" }}>Horas, datas e distâncias.</p>
-            <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>Ex: São duas horas / É meio-dia.</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Horas, datas e distâncias.</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: São duas horas / É meio-dia.</p>
           </div>
         </div>
-        <div style={{ marginTop: 16, padding: 12, background: "#000", border: `1px solid ${BORDER}`, borderRadius: 8, fontSize: 11, color: "#666" }}>
+        <div style={{ marginTop: 16, padding: 12, background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 8, fontSize: 11, color: "#4B5563" }}>
           *Nota: Verbos impessoais concordam com o número da hora/data (ex: É uma hora / São dez horas).
         </div>
       </div>
@@ -4333,38 +4331,38 @@ function SecConcordanciaVerbal() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="9" title="Concordância Verbal" subtitle="A relação de concordância entre o sujeito e o verbo." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px", marginBottom: 18 }}>
-        <p style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, margin: "0 0 16px" }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 18 }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, margin: "0 0 16px" }}>
           Regra Geral: O verbo deve concordar com o <strong style={{ color: RED }}>núcleo do sujeito</strong> em número e pessoa.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-          <div style={{ background: "rgba(255,255,255,0.03)", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
-            <p style={{ fontSize: 13, color: "#fff", marginBottom: 6 }}>O menino comeu o bolo.</p>
-            <p style={{ fontSize: 11, color: "#666" }}>Singular (menino) → Verbo no Singular</p>
+          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
+            <p style={{ fontSize: 13, color: "#111827", marginBottom: 6 }}>O menino comeu o bolo.</p>
+            <p style={{ fontSize: 11, color: "#4B5563" }}>Singular (menino) → Verbo no Singular</p>
           </div>
-          <div style={{ background: "rgba(255,255,255,0.03)", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
-            <p style={{ fontSize: 13, color: "#fff", marginBottom: 6 }}>Os meninos comeram o bolo.</p>
-            <p style={{ fontSize: 11, color: "#666" }}>Plural (meninos) → Verbo no Plural</p>
+          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
+            <p style={{ fontSize: 13, color: "#111827", marginBottom: 6 }}>Os meninos comeram o bolo.</p>
+            <p style={{ fontSize: 11, color: "#4B5563" }}>Plural (meninos) → Verbo no Plural</p>
           </div>
         </div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <Callout icon="⚠️" title="Perigo! Verbo Antes do Sujeito" color="#F59E0B">
-          <p style={{ fontSize: 13, color: "#fff" }}>Existe muitos problemas. (❌ Errado)</p>
-          <p style={{ fontSize: 13, color: "#fff" }}><strong>Existem</strong> muitos problemas. (✅ Correto)</p>
+          <p style={{ fontSize: 13, color: "#111827" }}>Existe muitos problemas. (❌ Errado)</p>
+          <p style={{ fontSize: 13, color: "#111827" }}><strong>Existem</strong> muitos problemas. (✅ Correto)</p>
         </Callout>
 
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>EXPRESSÕES PARTITIVAS</p>
-          <p style={{ fontSize: 12, color: "#888", marginBottom: 10 }}>(A maioria de, Grande parte de, etc. + Plural)</p>
-          <p style={{ fontSize: 13, color: "#fff" }}>A maioria das pessoas <strong>gosta/gostam</strong> de gramática.</p>
-          <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>*Ambas as formas são aceitas.</p>
+          <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>(A maioria de, Grande parte de, etc. + Plural)</p>
+          <p style={{ fontSize: 13, color: "#111827" }}>A maioria das pessoas <strong>gosta/gostam</strong> de gramática.</p>
+          <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>*Ambas as formas são aceitas.</p>
         </div>
 
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>ESTADOS UNIDOS / NOMES NO PLURAL</p>
-          <div style={{ fontSize: 13, color: "#fff", display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ fontSize: 13, color: "#111827", display: "flex", flexDirection: "column", gap: 6 }}>
             <p>Estados Unidos <strong>é</strong> uma nação poderosa. (Sem artigo → Singular)</p>
             <p><strong>Os</strong> Estados Unidos <strong>são</strong> uma potência. (Com artigo → Plural)</p>
           </div>
@@ -4372,8 +4370,8 @@ function SecConcordanciaVerbal() {
 
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>UM DOS QUE</p>
-          <p style={{ fontSize: 13, color: "#fff" }}>Um dos que <strong>participou/participaram</strong>...</p>
-          <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>*Preferencialmente no plural, mas o singular é aceito.</p>
+          <p style={{ fontSize: 13, color: "#111827" }}>Um dos que <strong>participou/participaram</strong>...</p>
+          <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>*Preferencialmente no plural, mas o singular é aceito.</p>
         </div>
       </div>
     </section>
@@ -4385,48 +4383,48 @@ function SecConcordanciaNominal() {
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="10" title="Concordância Nominal" subtitle="A relação entre o substantivo e seus determinantes." />
       <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "24px" }}>
-        <p style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, marginBottom: 20 }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, marginBottom: 20 }}>
           Diz respeito à relação do <strong>substantivo</strong> com seus determinantes (artigo, adjetivo, pronome, numeral).
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <div style={{ background: "#111", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 13, color: "#fff" }}>O menino lindo <strong>comeu</strong> o bolo.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
+            <p style={{ fontSize: 13, color: "#111827" }}>O menino lindo <strong>comeu</strong> o bolo.</p>
           </div>
-          <div style={{ background: "#111", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 13, color: "#fff" }}>Os meninos lindos <strong>comeram</strong> os bolos.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
+            <p style={{ fontSize: 13, color: "#111827" }}>Os meninos lindos <strong>comeram</strong> os bolos.</p>
           </div>
         </div>
       </div>
 
       <div style={{ marginTop: 24 }}>
-        <p style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 16 }}>PLURAL DOS SUBSTANTIVOS COMPOSTOS</p>
+        <p style={{ fontSize: 14, fontWeight: 800, color: "#111827", marginBottom: 16 }}>PLURAL DOS SUBSTANTIVOS COMPOSTOS</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-          <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 18 }}>
             <p style={{ fontSize: 12, fontWeight: 900, color: RED, marginBottom: 10 }}>CLASSES QUE VARIAM (Vão ao plural)</p>
-            <p style={{ fontSize: 12, color: "#888" }}>Substantivos, Adjetivos, Pronomes, Numerais.</p>
-            <p style={{ fontSize: 12, color: "#fff", marginTop: 10, fontStyle: "italic" }}>Ex: Beija-flores, Guardas-civis.</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Substantivos, Adjetivos, Pronomes, Numerais.</p>
+            <p style={{ fontSize: 12, color: "#111827", marginTop: 10, fontStyle: "italic" }}>Ex: Beija-flores, Guardas-civis.</p>
           </div>
-          <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-            <p style={{ fontSize: 12, fontWeight: 900, color: "#444", marginBottom: 10 }}>CLASSES QUE NÃO VARIAM (Ficam no singular)</p>
-            <p style={{ fontSize: 12, color: "#888" }}>Advérbios, Verbos, Prefixos.</p>
-            <p style={{ fontSize: 12, color: "#fff", marginTop: 10, fontStyle: "italic" }}>Ex: Guarda-roupas (Guarda é verbo).</p>
+          <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 18 }}>
+            <p style={{ fontSize: 12, fontWeight: 900, color: "#4B5563", marginBottom: 10 }}>CLASSES QUE NÃO VARIAM (Ficam no singular)</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Advérbios, Verbos, Prefixos.</p>
+            <p style={{ fontSize: 12, color: "#111827", marginTop: 10, fontStyle: "italic" }}>Ex: Guarda-roupas (Guarda é verbo).</p>
           </div>
         </div>
       </div>
 
       <div style={{ marginTop: 24 }}>
-        <p style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 16 }}>CASOS ESPECIAIS: É BOM / É PRECISO / É PROIBIDO</p>
-        <div style={{ background: "#111", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+        <p style={{ fontSize: 14, fontWeight: 800, color: "#111827", marginBottom: 16 }}>CASOS ESPECIAIS: É BOM / É PRECISO / É PROIBIDO</p>
+        <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 18 }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             <div>
-              <p style={{ fontSize: 12, color: "#666", marginBottom: 6 }}>Sem determinante (Invariável):</p>
-              <p style={{ fontSize: 13, color: "#fff" }}>Maçã é <strong>bom</strong> para a saúde.</p>
-              <p style={{ fontSize: 13, color: "#fff" }}>É <strong>proibido</strong> entrada.</p>
+              <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 6 }}>Sem determinante (Invariável):</p>
+              <p style={{ fontSize: 13, color: "#111827" }}>Maçã é <strong>bom</strong> para a saúde.</p>
+              <p style={{ fontSize: 13, color: "#111827" }}>É <strong>proibido</strong> entrada.</p>
             </div>
             <div>
-              <p style={{ fontSize: 12, color: "#666", marginBottom: 6 }}>Com determinante (Varia):</p>
-              <p style={{ fontSize: 13, color: "#fff" }}><strong>A</strong> maçã é <strong>boa</strong> para a saúde.</p>
-              <p style={{ fontSize: 13, color: "#fff" }}>É <strong>proibida a</strong> entrada.</p>
+              <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 6 }}>Com determinante (Varia):</p>
+              <p style={{ fontSize: 13, color: "#111827" }}><strong>A</strong> maçã é <strong>boa</strong> para a saúde.</p>
+              <p style={{ fontSize: 13, color: "#111827" }}>É <strong>proibida a</strong> entrada.</p>
             </div>
           </div>
         </div>
@@ -4439,20 +4437,20 @@ function SecPeriodoComposto() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="11" title="O Período Composto" subtitle="Coordenação vs Subordinação." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "24px" }}>
-        <p style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, marginBottom: 20 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "24px" }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, marginBottom: 20 }}>
           O período composto é aquele formado por duas ou mais orações.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           <div style={{ background: "rgba(192,57,43,0.05)", border: "1px solid rgba(192,57,43,0.15)", borderRadius: 8, padding: 16 }}>
             <p style={{ fontSize: 13, fontWeight: 800, color: RED, marginBottom: 8 }}>COORDENAÇÃO</p>
-            <p style={{ fontSize: 12, color: "#888" }}>Orações independentes sintaticamente. Fazem sentido sozinhas.</p>
-            <p style={{ fontSize: 12, color: "#fff", marginTop: 8 }}>Ex: Fui à praia <strong>e</strong> tomei sorvete.</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Orações independentes sintaticamente. Fazem sentido sozinhas.</p>
+            <p style={{ fontSize: 12, color: "#111827", marginTop: 8 }}>Ex: Fui à praia <strong>e</strong> tomei sorvete.</p>
           </div>
-          <div style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: 8, padding: 16 }}>
-            <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 8 }}>SUBORDINAÇÃO</p>
-            <p style={{ fontSize: 12, color: "#888" }}>Orações dependentes. Uma exerce função sintática em relação à outra.</p>
-            <p style={{ fontSize: 12, color: "#fff", marginTop: 8 }}>Ex: Quero <strong>que você seja feliz</strong>.</p>
+          <div style={{ background: "#F3F4F6", border: `1px solid ${BORDER}`, borderRadius: 8, padding: 16 }}>
+            <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", marginBottom: 8 }}>SUBORDINAÇÃO</p>
+            <p style={{ fontSize: 12, color: "#4B5563" }}>Orações dependentes. Uma exerce função sintática em relação à outra.</p>
+            <p style={{ fontSize: 12, color: "#111827", marginTop: 8 }}>Ex: Quero <strong>que você seja feliz</strong>.</p>
           </div>
         </div>
       </div>
@@ -4466,10 +4464,10 @@ function SecSubstantivas() {
       <SectionTitle number="12" title="Orações Subordinadas Substantivas" subtitle="Exercem função de substantivo." />
       <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "20px" }}>
         <Callout icon="💡" title="Truque de Mestre: O Método ISSO" color="#3B82F6">
-          <p style={{ fontSize: 13, color: "#fff" }}>
+          <p style={{ fontSize: 13, color: "#111827" }}>
             As orações substantivas podem ser substituídas pela palavra <strong>"ISSO"</strong>.
           </p>
-          <p style={{ fontSize: 13, color: "#fff", marginTop: 8 }}>
+          <p style={{ fontSize: 13, color: "#111827", marginTop: 8 }}>
             É preciso <strong>que você estude</strong>. → É preciso <strong>ISSO</strong>.
           </p>
         </Callout>
@@ -4483,10 +4481,10 @@ function SecSubstantivas() {
             { nome: "Apositiva", func: "Aposto", ex: "Só peço uma coisa: que seja honesto." },
             { nome: "Predicativa", func: "Predicativo", ex: "A verdade é que eu te amo." },
           ].map((item, idx) => (
-            <div key={idx} style={{ background: "#111", padding: 14, borderRadius: 8, border: "1px solid rgba(255,255,255,0.04)" }}>
+            <div key={idx} style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
               <p style={{ fontSize: 11, fontWeight: 800, color: RED, textTransform: "uppercase", marginBottom: 4 }}>{item.nome}</p>
-              <p style={{ fontSize: 10, color: "#555", marginBottom: 8 }}>Função: {item.func}</p>
-              <p style={{ fontSize: 12, color: "#fff" }}>{item.ex}</p>
+              <p style={{ fontSize: 10, color: "#4B5563", marginBottom: 8 }}>Função: {item.func}</p>
+              <p style={{ fontSize: 12, color: "#111827" }}>{item.ex}</p>
             </div>
           ))}
         </div>
@@ -4499,22 +4497,22 @@ function SecAdjetivas() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="13" title="Orações Subordinadas Adjetivas" subtitle="Exercem função de adjetivo." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px" }}>
-        <p style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, marginBottom: 20 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px" }}>
+        <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, marginBottom: 20 }}>
           Sempre iniciadas por <strong>Pronome Relativo</strong> (Que, o qual, no qual).
         </p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ background: "#111", borderLeft: `4px solid ${RED}`, padding: 18, borderRadius: "0 8px 8px 0" }}>
-            <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", marginBottom: 6 }}>RESTRITIVA (Sem vírgula)</p>
-            <p style={{ fontSize: 12, color: "#888", marginBottom: 10 }}>Restringe o sentido a uma parte específica do grupo.</p>
-            <p style={{ fontSize: 13, color: "#fff" }}>Os alunos <strong>que estudam muito</strong> passarão.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: `4px solid ${RED}`, padding: 18, borderRadius: "0 8px 8px 0" }}>
+            <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 6 }}>RESTRITIVA (Sem vírgula)</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Restringe o sentido a uma parte específica do grupo.</p>
+            <p style={{ fontSize: 13, color: "#111827" }}>Os alunos <strong>que estudam muito</strong> passarão.</p>
           </div>
 
-          <div style={{ background: "#111", borderLeft: "4px solid #444", padding: 18, borderRadius: "0 8px 8px 0" }}>
-            <p style={{ fontSize: 13, fontWeight: 900, color: "#fff", marginBottom: 6 }}>EXPLICATIVA (Com vírgula)</p>
-            <p style={{ fontSize: 12, color: "#888", marginBottom: 10 }}>Refere-se a todo o grupo, adicionando uma informação extra.</p>
-            <p style={{ fontSize: 13, color: "#fff" }}>O homem, <strong>que é mortal</strong>, deve aproveitar a vida.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "4px solid #444", padding: 18, borderRadius: "0 8px 8px 0" }}>
+            <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 6 }}>EXPLICATIVA (Com vírgula)</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Refere-se a todo o grupo, adicionando uma informação extra.</p>
+            <p style={{ fontSize: 13, color: "#111827" }}>O homem, <strong>que é mortal</strong>, deve aproveitar a vida.</p>
           </div>
         </div>
       </div>
@@ -4540,13 +4538,13 @@ function SecAdverbiais() {
       <SectionTitle number="14" title="Orações Subordinadas Adverbiais" subtitle="Exercem função de advérbio (circunstância)." />
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         {adverbiais.map((a, idx) => (
-          <div key={idx} style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+          <div key={idx} style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
               <p style={{ fontSize: 12, fontWeight: 900, color: RED }}>{a.tipo.toUpperCase()}</p>
-              <span style={{ fontSize: 9, color: "#444" }}>#{idx + 1}</span>
+              <span style={{ fontSize: 9, color: "#4B5563" }}>#{idx + 1}</span>
             </div>
-            <p style={{ fontSize: 12, color: "#fff", marginBottom: 8, lineHeight: 1.4 }}>{a.ex}</p>
-            <p style={{ fontSize: 10, color: "#555" }}>Conectivos: {a.conj}</p>
+            <p style={{ fontSize: 12, color: "#111827", marginBottom: 8, lineHeight: 1.4 }}>{a.ex}</p>
+            <p style={{ fontSize: 10, color: "#4B5563" }}>Conectivos: {a.conj}</p>
           </div>
         ))}
       </div>
@@ -4566,14 +4564,14 @@ function SecCoordenadas() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="15" title="Orações Coordenadas" subtitle="Independência sintática e conectivos." />
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px" }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {coordenadas.map((c, i) => (
             <div key={i} style={{ background: "rgba(255,255,255,0.02)", padding: 16, borderRadius: 8, border: `1px solid ${BORDER}` }}>
               <p style={{ fontSize: 13, fontWeight: 800, color: RED, marginBottom: 8 }}>{c.t.toUpperCase()}</p>
-              <p style={{ fontSize: 11, color: "#888", marginBottom: 12 }}>Conectivos: {c.ex}</p>
+              <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 12 }}>Conectivos: {c.ex}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                {c.frases.map((f, j) => <p key={j} style={{ fontSize: 13, color: "#fff" }}>• {f}</p>)}
+                {c.frases.map((f, j) => <p key={j} style={{ fontSize: 13, color: "#111827" }}>• {f}</p>)}
               </div>
             </div>
           ))}
@@ -4581,12 +4579,12 @@ function SecCoordenadas() {
 
         <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 12 }}>
           <Callout icon="⚠️" title="Uso do POIS" color="#F59E0B">
-            <p style={{ fontSize: 12, color: "#fff" }}><strong>Conclusivo:</strong> Depois do verbo e deslocado. (Ex: Estudei; passei, <strong>pois</strong>.)</p>
-            <p style={{ fontSize: 12, color: "#fff" }}><strong>Explicativo:</strong> No começo da oração. (Ex: Estude, <strong>pois</strong> a prova é amanhã.)</p>
+            <p style={{ fontSize: 12, color: "#111827" }}><strong>Conclusivo:</strong> Depois do verbo e deslocado. (Ex: Estudei; passei, <strong>pois</strong>.)</p>
+            <p style={{ fontSize: 12, color: "#111827" }}><strong>Explicativo:</strong> No começo da oração. (Ex: Estude, <strong>pois</strong> a prova é amanhã.)</p>
           </Callout>
           <Callout icon="⚠️" title="Uso do E" color="#F59E0B">
-            <p style={{ fontSize: 12, color: "#fff" }}><strong>Aditivo:</strong> Sentido de soma. (Ex: Estudava <strong>e</strong> trabalhava.)</p>
-            <p style={{ fontSize: 12, color: "#fff" }}><strong>Adversativo:</strong> Sentido de MAS. (Ex: Estudou muito <strong>e</strong> não passou.)</p>
+            <p style={{ fontSize: 12, color: "#111827" }}><strong>Aditivo:</strong> Sentido de soma. (Ex: Estudava <strong>e</strong> trabalhava.)</p>
+            <p style={{ fontSize: 12, color: "#111827" }}><strong>Adversativo:</strong> Sentido de MAS. (Ex: Estudou muito <strong>e</strong> não passou.)</p>
           </Callout>
         </div>
       </div>
@@ -4603,24 +4601,24 @@ function SecParticulasQueSe() {
         <p style={{ fontSize: 14, fontWeight: 800, color: RED, marginBottom: 16 }}>FUNÇÕES DO "QUE"</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 6 }}>Pronome Relativo</p>
-            <p style={{ fontSize: 11, color: "#555", marginBottom: 8 }}>Substituível por "o qual". Inicia Oração Adjetiva.</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}>O aluno <strong>que</strong> estuda passa.</p>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Pronome Relativo</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Substituível por "o qual". Inicia Oração Adjetiva.</p>
+            <p style={{ fontSize: 12, color: "#374151" }}>O aluno <strong>que</strong> estuda passa.</p>
           </div>
           <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 6 }}>Conjunção Integrante</p>
-            <p style={{ fontSize: 11, color: "#555", marginBottom: 8 }}>Substituível por "ISSO". Inicia Oração Substantiva.</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}>Disse <strong>que</strong> viria.</p>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Conjunção Integrante</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Substituível por "ISSO". Inicia Oração Substantiva.</p>
+            <p style={{ fontSize: 12, color: "#374151" }}>Disse <strong>que</strong> viria.</p>
           </div>
           <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 6 }}>Partícula Expletiva</p>
-            <p style={{ fontSize: 11, color: "#555", marginBottom: 8 }}>Pode ser retirada sem prejuízo gramatical.</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}>Quase <strong>que</strong> caí.</p>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Partícula Expletiva</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Pode ser retirada sem prejuízo gramatical.</p>
+            <p style={{ fontSize: 12, color: "#374151" }}>Quase <strong>que</strong> caí.</p>
           </div>
           <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 6 }}>Consecutiva</p>
-            <p style={{ fontSize: 11, color: "#555", marginBottom: 8 }}>Ideia de consequência (tão... que).</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}>Gritou tanto <strong>que</strong> ficou rouco.</p>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Consecutiva</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Ideia de consequência (tão... que).</p>
+            <p style={{ fontSize: 12, color: "#374151" }}>Gritou tanto <strong>que</strong> ficou rouco.</p>
           </div>
         </div>
       </div>
@@ -4628,19 +4626,19 @@ function SecParticulasQueSe() {
       <div>
         <p style={{ fontSize: 14, fontWeight: 800, color: RED, marginBottom: 16 }}>FUNÇÕES DO "SE"</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ background: "#111", borderLeft: `4px solid ${RED}`, padding: 16, borderRadius: "0 8px 8px 0" }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Partícula Apassivadora (PA)</p>
-            <p style={{ fontSize: 11, color: "#555", marginBottom: 6 }}>Acompanha VTD/VTDI. O objeto vira sujeito.</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}>Alugam-<strong>se</strong> casas. (Casas são alugadas)</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: `4px solid ${RED}`, padding: 16, borderRadius: "0 8px 8px 0" }}>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 4 }}>Partícula Apassivadora (PA)</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 6 }}>Acompanha VTD/VTDI. O objeto vira sujeito.</p>
+            <p style={{ fontSize: 12, color: "#374151" }}>Alugam-<strong>se</strong> casas. (Casas são alugadas)</p>
           </div>
-          <div style={{ background: "#111", borderLeft: "4px solid #444", padding: 16, borderRadius: "0 8px 8px 0" }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Índice de Indeterminação do Sujeito (IIS)</p>
-            <p style={{ fontSize: 11, color: "#555", marginBottom: 6 }}>Acompanha VTI/VI/VL. Verbo sempre no singular.</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}>Precisa-<strong>se</strong> de funcionários.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "4px solid #444", padding: 16, borderRadius: "0 8px 8px 0" }}>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 4 }}>Índice de Indeterminação do Sujeito (IIS)</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 6 }}>Acompanha VTI/VI/VL. Verbo sempre no singular.</p>
+            <p style={{ fontSize: 12, color: "#374151" }}>Precisa-<strong>se</strong> de funcionários.</p>
           </div>
-          <div style={{ background: "#111", borderLeft: "4px solid #222", padding: 16, borderRadius: "0 8px 8px 0" }}>
-            <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Conjunção Condicional</p>
-            <p style={{ fontSize: 12, color: "#ccc" }}><strong>Se</strong> você for, eu também vou.</p>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: "4px solid #222", padding: 16, borderRadius: "0 8px 8px 0" }}>
+            <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 4 }}>Conjunção Condicional</p>
+            <p style={{ fontSize: 12, color: "#374151" }}><strong>Se</strong> você for, eu também vou.</p>
           </div>
         </div>
       </div>
@@ -4653,23 +4651,23 @@ function SecCrase() {
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="17" title="Estudo da Crase" subtitle="A fusão da preposição A com o artigo A." />
 
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "24px", textAlign: "center", marginBottom: 24 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "24px", textAlign: "center", marginBottom: 24 }}>
         <p style={{ fontSize: 32, fontWeight: 900, color: RED, marginBottom: 8 }}>a + a = à</p>
-        <p style={{ fontSize: 12, color: "#666" }}>Preposição (Pedida pelo verbo) + Artigo (Aceito pelo substantivo)</p>
+        <p style={{ fontSize: 12, color: "#4B5563" }}>Preposição (Pedida pelo verbo) + Artigo (Aceito pelo substantivo)</p>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 12, fontWeight: 900, color: RED, marginBottom: 10 }}>CRASES OBRIGATÓRIAS</p>
-          <ul style={{ fontSize: 12, color: "#ccc", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 6 }}>
+          <ul style={{ fontSize: 12, color: "#374151", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 6 }}>
             <li>Locuções femininas (À noite, À medida que).</li>
             <li>Horas determinadas (Às 15h).</li>
             <li>Expressão "À moda de" (mesmo implícita).</li>
           </ul>
         </div>
         <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 12, fontWeight: 900, color: "#444", marginBottom: 10 }}>CRASES FACULTATIVAS</p>
-          <ul style={{ fontSize: 12, color: "#ccc", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 6 }}>
+          <p style={{ fontSize: 12, fontWeight: 900, color: "#4B5563", marginBottom: 10 }}>CRASES FACULTATIVAS</p>
+          <ul style={{ fontSize: 12, color: "#374151", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 6 }}>
             <li>Antes de nomes próprios femininos.</li>
             <li>Depois da preposição ATÉ.</li>
             <li>Antes de pronome possessivo feminino singular.</li>
@@ -4677,27 +4675,27 @@ function SecCrase() {
         </div>
       </div>
 
-      <div style={{ background: "#111", border: `1px solid ${BORDER}`, borderRadius: 10, padding: 20 }}>
-        <p style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 14 }}>MACETE PARA LUGARES</p>
+      <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 20 }}>
+        <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", marginBottom: 14 }}>MACETE PARA LUGARES</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           <div style={{ background: "rgba(192,57,43,0.05)", padding: 14, borderRadius: 8 }}>
             <p style={{ fontSize: 12, color: RED, fontWeight: 700 }}>Se vou A e volto DA...</p>
-            <p style={{ fontSize: 14, color: "#fff", marginTop: 4 }}>CRASE HÁ!</p>
-            <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>Vou à Bahia (Volto da Bahia)</p>
+            <p style={{ fontSize: 14, color: "#111827", marginTop: 4 }}>CRASE HÁ!</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Vou à Bahia (Volto da Bahia)</p>
           </div>
           <div style={{ background: "rgba(255,255,255,0.02)", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 12, color: "#444", fontWeight: 700 }}>Se vou A e volto DE...</p>
-            <p style={{ fontSize: 14, color: "#fff", marginTop: 4 }}>CRASE PRA QUÊ?</p>
-            <p style={{ fontSize: 11, color: "#555", marginTop: 4 }}>Vou a Natal (Volto de Natal)</p>
+            <p style={{ fontSize: 12, color: "#4B5563", fontWeight: 700 }}>Se vou A e volto DE...</p>
+            <p style={{ fontSize: 14, color: "#111827", marginTop: 4 }}>CRASE PRA QUÊ?</p>
+            <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Vou a Natal (Volto de Natal)</p>
           </div>
         </div>
       </div>
 
       <div style={{ marginTop: 24 }}>
         <Callout icon="⚖️" title="Paralelismo Sintático" color="#3B82F6">
-          <p style={{ fontSize: 12, color: "#fff" }}>A aula vai <strong>das</strong> 19h <strong>às</strong> 22h. (✅ ADEQUADO)</p>
-          <p style={{ fontSize: 12, color: "#fff" }}>A aula vai <strong>de</strong> 19h <strong>a</strong> 22h. (✅ ADEQUADO)</p>
-          <p style={{ fontSize: 12, color: "#fff" }}>A aula vai <strong>de</strong> 19h <strong>às</strong> 22h. (❌ INADEQUADO)</p>
+          <p style={{ fontSize: 12, color: "#111827" }}>A aula vai <strong>das</strong> 19h <strong>às</strong> 22h. (✅ ADEQUADO)</p>
+          <p style={{ fontSize: 12, color: "#111827" }}>A aula vai <strong>de</strong> 19h <strong>a</strong> 22h. (✅ ADEQUADO)</p>
+          <p style={{ fontSize: 12, color: "#111827" }}>A aula vai <strong>de</strong> 19h <strong>às</strong> 22h. (❌ INADEQUADO)</p>
         </Callout>
       </div>
     </section>
@@ -4719,19 +4717,19 @@ function SecPontuacao() {
 
       <div style={{ marginBottom: 24 }}>
         <Callout icon="🚫" title="REGRA DE OURO: Ordem S-V-C" color="#C0392B">
-          <p style={{ fontSize: 14, color: "#fff", fontWeight: 700 }}>NÃO se usa vírgula para separar a ordem DIRETA!</p>
-          <p style={{ fontSize: 13, color: "#ccc", marginTop: 8 }}>[Sujeito] + [Verbo] + [Complementos]</p>
-          <p style={{ fontSize: 12, color: "#fff", marginTop: 8 }}>Os professores do cursinho, estão preparados. (❌ PROIBIDO)</p>
+          <p style={{ fontSize: 14, color: "#111827", fontWeight: 700 }}>NÃO se usa vírgula para separar a ordem DIRETA!</p>
+          <p style={{ fontSize: 13, color: "#374151", marginTop: 8 }}>[Sujeito] + [Verbo] + [Complementos]</p>
+          <p style={{ fontSize: 12, color: "#111827", marginTop: 8 }}>Os professores do cursinho, estão preparados. (❌ PROIBIDO)</p>
         </Callout>
       </div>
 
-      <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px", marginBottom: 24 }}>
+      <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 24 }}>
         <p style={{ fontSize: 14, fontWeight: 800, color: RED, marginBottom: 16 }}>CASOS DE USO DA VÍRGULA</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {commaRules.map((r, i) => (
             <div key={i} style={{ background: "rgba(255,255,255,0.02)", padding: 12, borderRadius: 8, border: `1px solid ${BORDER}` }}>
-              <p style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 4 }}>{i + 1}. {r.t}</p>
-              <p style={{ fontSize: 12, color: "#ccc" }}>{r.ex}</p>
+              <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 4 }}>{i + 1}. {r.t}</p>
+              <p style={{ fontSize: 12, color: "#374151" }}>{r.ex}</p>
             </div>
           ))}
         </div>
@@ -4742,16 +4740,16 @@ function SecPontuacao() {
           <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>OUTROS SINAIS</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, color: "#fff" }}>PONTO E VÍRGULA (;)</p>
-              <p style={{ fontSize: 11, color: "#666" }}>Separa itens de uma lista ou orações coordenadas extensas.</p>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>PONTO E VÍRGULA (;)</p>
+              <p style={{ fontSize: 11, color: "#4B5563" }}>Separa itens de uma lista ou orações coordenadas extensas.</p>
             </div>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, color: "#fff" }}>DOIS PONTOS (:)</p>
-              <p style={{ fontSize: 11, color: "#666" }}>Introduz uma fala, explicação ou enumeração.</p>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>DOIS PONTOS (:)</p>
+              <p style={{ fontSize: 11, color: "#4B5563" }}>Introduz uma fala, explicação ou enumeração.</p>
             </div>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, color: "#fff" }}>TRAVESSÃO (—)</p>
-              <p style={{ fontSize: 11, color: "#666" }}>Isola termos explicativos ou enfatiza informações.</p>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>TRAVESSÃO (—)</p>
+              <p style={{ fontSize: 11, color: "#4B5563" }}>Isola termos explicativos ou enfatiza informações.</p>
             </div>
           </div>
         </div>
@@ -4759,12 +4757,12 @@ function SecPontuacao() {
           <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>CASOS ESPECIAIS</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, color: "#fff" }}>ASPAS ("")</p>
-              <p style={{ fontSize: 11, color: "#666" }}>Citações, estrangeirismos, ironia ou gírias.</p>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>ASPAS ("")</p>
+              <p style={{ fontSize: 11, color: "#4B5563" }}>Citações, estrangeirismos, ironia ou gírias.</p>
             </div>
             <div>
-              <p style={{ fontSize: 11, fontWeight: 800, color: "#fff" }}>ELIPSE / ZEUGMA</p>
-              <p style={{ fontSize: 11, color: "#666" }}>Vírgula indica omissão de um termo. Ex: "Eu gosto de café; ele, de chá."</p>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>ELIPSE / ZEUGMA</p>
+              <p style={{ fontSize: 11, color: "#4B5563" }}>Vírgula indica omissão de um termo. Ex: "Eu gosto de café; ele, de chá."</p>
             </div>
           </div>
         </div>
@@ -4801,7 +4799,7 @@ function SecSyntaxQuiz() {
 
           return (
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
-              <p style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 16 }}>{q.id}. {q.pergunta}</p>
+              <p style={{ fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 16 }}>{q.id}. {q.pergunta}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
                 {q.opcoes.map((op, oi) => {
                   const border = rev ? (oi === q.correta ? "#22C97A40" : oi === resp ? "#C0392B40" : BORDER) : (resp === oi ? RED + "40" : BORDER);
@@ -4811,7 +4809,7 @@ function SecSyntaxQuiz() {
                   return (
                     <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "rgba(255,255,255,0.05)", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
+                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
                       </span>
                       {op}
@@ -4826,9 +4824,9 @@ function SecSyntaxQuiz() {
                 >Confirmar resposta</button>
               )}
               {rev && (
-                <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
+                <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
             </div>
@@ -4863,12 +4861,12 @@ function LessonSintaxe({ modulo, area, onHome, onUpdateProgress, onNextLesson })
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      <button onClick={() => setShowSidebar(!showSidebar)} style={{ position: "fixed", bottom: 20, right: 20, zIndex: 300, width: 50, height: 50, borderRadius: "50%", background: "#C0392B", color: "#fff", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)", display: "none", alignItems: "center", justifyContent: "center", fontSize: 20, cursor: "pointer" }} className="mobile-sidebar-toggle">
+      <button onClick={() => setShowSidebar(!showSidebar)} style={{ position: "fixed", bottom: 20, right: 20, zIndex: 300, width: 50, height: 50, borderRadius: "50%", background: "#C0392B", color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)", display: "none", alignItems: "center", justifyContent: "center", fontSize: 20, cursor: "pointer" }} className="mobile-sidebar-toggle">
         {showSidebar ? "×" : "☰"}
       </button>
 
       <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.06)", padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
-        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#444", marginBottom: 10 }}>Neste módulo</p>
+        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {syntaxSectionsNames.map((s, i) => (
             <button key={i} onClick={() => handleSectionClick(i)}
@@ -4879,7 +4877,7 @@ function LessonSintaxe({ modulo, area, onHome, onUpdateProgress, onNextLesson })
           ))}
         </div>
         <div style={{ height: 1, background: "rgba(255,255,255,0.06)", margin: "16px 0" }} />
-        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#1e1e1e", border: "1px solid rgba(255,255,255,0.06)", color: "#666", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: "2px solid #111827", boxShadow: "2px 2px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
       </aside>
@@ -4942,7 +4940,7 @@ function SecOrtografiaQuiz() {
 
           return (
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
-              <p style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 16 }}>{q.id}. {q.pergunta}</p>
+              <p style={{ fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 16 }}>{q.id}. {q.pergunta}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
                 {q.opcoes.map((op, oi) => {
                   const border = rev ? (oi === q.correta ? "#22C97A40" : oi === resp ? "#C0392B40" : BORDER) : (resp === oi ? RED + "40" : BORDER);
@@ -4952,7 +4950,7 @@ function SecOrtografiaQuiz() {
                   return (
                     <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "rgba(255,255,255,0.05)", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
+                      <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
                       </span>
                       {op}
@@ -4967,9 +4965,9 @@ function SecOrtografiaQuiz() {
                 >Confirmar resposta</button>
               )}
               {rev && (
-                <div style={{ background: "#161616", border: `1px solid ${BORDER}`, borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
+                <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
                   <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
-                  <p style={{ fontSize: 12, color: "#bbb", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
             </div>
@@ -5009,7 +5007,7 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
         style={{
           position: "fixed", bottom: 20, right: 20, zIndex: 300,
           width: 50, height: 50, borderRadius: "50%", background: "#C0392B",
-          color: "#fff", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
+          color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
           display: "none", alignItems: "center", justifyContent: "center", fontSize: 20,
           cursor: "pointer"
         }}
@@ -5019,7 +5017,7 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
       </button>
 
       <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.06)", padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
-        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#444", marginBottom: 10 }}>Neste módulo</p>
+        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} onClick={() => handleSectionClick(i)}
@@ -5030,7 +5028,7 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
           ))}
         </div>
         <div style={{ height: 1, background: "rgba(255,255,255,0.06)", margin: "16px 0" }} />
-        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#1e1e1e", border: "1px solid rgba(255,255,255,0.06)", color: "#666", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: "2px solid #111827", boxShadow: "2px 2px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
       </aside>
@@ -5078,7 +5076,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
         style={{
           position: "fixed", bottom: 20, right: 20, zIndex: 300,
           width: 50, height: 50, borderRadius: "50%", background: "#C0392B",
-          color: "#fff", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
+          color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
           display: "none", alignItems: "center", justifyContent: "center", fontSize: 20,
           cursor: "pointer"
         }}
@@ -5124,7 +5122,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
         <button onClick={onHome} style={{
           width: "100%", padding: "10px 12px", borderRadius: 8,
           background: "rgba(255,255,255,0.02)",
-          border: "1px solid rgba(255,255,255,0.06)",
+          border: "1.5px solid #111827",
           color: "#52525b", fontSize: 11, fontWeight: 600,
           cursor: "pointer", fontFamily: "inherit",
           display: "flex", alignItems: "center", gap: 6,
@@ -5167,7 +5165,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
           <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 20px" }}>Domine a leitura e análise crítica para as provas do IFRN.</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {[`${sections.length} seções`, "Conteúdo oficial IFRN"].map(b => (
-              <div key={b} style={{ padding: "4px 12px", borderRadius: 20, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", fontSize: 10, color: "#52525b", fontWeight: 600, letterSpacing: "0.04em" }}>{b}</div>
+              <div key={b} style={{ padding: "4px 12px", borderRadius: 20, background: "#F3F4F6", border: "1.5px solid #111827", fontSize: 10, color: "#52525b", fontWeight: 600, letterSpacing: "0.04em" }}>{b}</div>
             ))}
           </div>
         </div>
@@ -5211,10 +5209,10 @@ function LessonPage({ modulo, area, onHome, onClarityLab, onUpdateProgress, cata
   if (area.slug === "ortografia") return <LessonOrtografia {...sharedProps} />;
 
   return (
-    <div style={{ padding: 100, textAlign: "center", color: "#666" }}>
-      <h2 style={{ color: "#fff", marginBottom: 12 }}>Aula em desenvolvimento...</h2>
+    <div style={{ padding: 100, textAlign: "center", color: "#4B5563" }}>
+      <h2 style={{ color: "#111827", marginBottom: 12 }}>Aula em desenvolvimento...</h2>
       <p>O conteúdo interativo para <strong>{area.title}</strong> está sendo preparado.</p>
-      <button onClick={onHome} style={{ marginTop: 24, padding: "10px 24px", background: "#C0392B", border: "none", color: "#fff", cursor: "pointer", borderRadius: 6, fontWeight: 700 }}>Voltar à Home</button>
+      <button onClick={onHome} style={{ marginTop: 24, padding: "10px 24px", background: "#C0392B", border: "none", color: "#111827", cursor: "pointer", borderRadius: 6, fontWeight: 700 }}>Voltar à Home</button>
     </div>
   );
 }
@@ -6709,9 +6707,9 @@ function EditalMapeado({ onHome, catalog }) {
         <span style={{ fontSize: 24 }}>{emoji}</span>
         <div>
           <div style={{ fontSize: 11, fontWeight: 800, color, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 2 }}>Bloco {num}</div>
-          <h2 style={{ fontSize: 18, fontWeight: 900, color: "#fff", margin: 0, letterSpacing: "-0.02em" }}>{title}</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 900, color: "#111827", margin: 0, letterSpacing: "-0.02em" }}>{title}</h2>
         </div>
-        {pg && <span style={{ marginLeft: "auto", fontSize: 11, color: "#444", background: "#1a1a1a", padding: "3px 10px", borderRadius: 20, border: "1px solid #2a2a2a", flexShrink: 0, fontFamily: "monospace" }}>{pg}</span>}
+        {pg && <span style={{ marginLeft: "auto", fontSize: 11, color: "#4B5563", background: "#FAF8F3", border: "1.5px solid #111827", padding: "3px 10px", borderRadius: 20, flexShrink: 0, fontFamily: "monospace" }}>{pg}</span>}
       </div>
       {children}
     </div>
@@ -6730,7 +6728,7 @@ function EditalMapeado({ onHome, catalog }) {
 
   const Row = ({ label, value, accent }) => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: `1px solid rgba(255,255,255,0.04)` }}>
-      <span style={{ fontSize: 12, color: "#666" }}>{label}</span>
+      <span style={{ fontSize: 12, color: "#4B5563" }}>{label}</span>
       <span style={{ fontSize: 13, fontWeight: 700, color: accent || "#ddd" }}>{value}</span>
     </div>
   );
@@ -6740,7 +6738,7 @@ function EditalMapeado({ onHome, catalog }) {
       <span style={{ fontSize: 16, flexShrink: 0, marginTop: 1 }}>{icon}</span>
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: color || GOLD, marginBottom: 2 }}>{date}</div>
-        <div style={{ fontSize: 13, color: "#bbb" }}>{label}</div>
+        <div style={{ fontSize: 13, color: "#374151" }}>{label}</div>
       </div>
     </div>
   );
@@ -6779,8 +6777,8 @@ function EditalMapeado({ onHome, catalog }) {
       {/* Hero */}
       <div style={{ marginBottom: 48, paddingBottom: 36, borderBottom: `1px solid rgba(255,255,255,0.06)` }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: TAG + "18", border: `1px solid ${TAG}30`, color: TAG, padding: "4px 14px", borderRadius: 20, fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>📘 Edital Mapeado</div>
-        <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 900, color: "#fff", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: 16 }}>IFRN 2026<br /><span style={{ color: TAG }}>Guia Completo e Definitivo</span></h1>
-        <p style={{ fontSize: 14, color: "#555", lineHeight: 1.8, maxWidth: 560 }}>Todas as informações do Edital nº 48/2025 organizadas em linguagem simples, direta e juridicamente correta. As referências de página estão indicadas entre parênteses.</p>
+        <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 900, color: "#111827", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: 16 }}>IFRN 2026<br /><span style={{ color: TAG }}>Guia Completo e Definitivo</span></h1>
+        <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.8, maxWidth: 560 }}>Todas as informações do Edital nº 48/2025 organizadas em linguagem simples, direta e juridicamente correta. As referências de página estão indicadas entre parênteses.</p>
       </div>
 
       {/* Bloco 1 */}
@@ -6791,10 +6789,10 @@ function EditalMapeado({ onHome, catalog }) {
             { icon: "📅", label: "Duração", sub: "4 anos" },
             { icon: "📜", label: "Diploma", sub: "Só ao concluir o curso completo" },
           ].map(c => (
-            <div key={c.label} style={{ background: "#0f0f14", border: `1px solid rgba(255,255,255,0.06)`, borderRadius: 10, padding: "16px", textAlign: "center" }}>
+            <div key={c.label} style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px", textAlign: "center" }}>
               <div style={{ fontSize: 28, marginBottom: 8 }}>{c.icon}</div>
               <div style={{ fontSize: 12, fontWeight: 800, color: BLUE, marginBottom: 4 }}>{c.label}</div>
-              <div style={{ fontSize: 12, color: "#777" }}>{c.sub}</div>
+              <div style={{ fontSize: 12, color: "#4B5563" }}>{c.sub}</div>
             </div>
           ))}
         </div>
@@ -6805,30 +6803,30 @@ function EditalMapeado({ onHome, catalog }) {
 
       {/* Bloco 2 */}
       <Block emoji="👥" num="2" title="Quem Pode Participar?" page="(p.1–2)" color={GREEN}>
-        <Item icon="✅" color="#bbb">Quem está concluindo o <strong style={{ color: "#fff" }}>9º ano em 2025</strong></Item>
-        <Item icon="✅" color="#bbb">Quem já concluiu o <strong style={{ color: "#fff" }}>Ensino Fundamental</strong></Item>
+        <Item icon="✅" color="#bbb">Quem está concluindo o <strong style={{ color: "#111827" }}>9º ano em 2025</strong></Item>
+        <Item icon="✅" color="#bbb">Quem já concluiu o <strong style={{ color: "#111827" }}>Ensino Fundamental</strong></Item>
       </Block>
 
       {/* Bloco 3 */}
       <Block emoji="📊" num="3" title="Como Funcionam as Vagas e Cotas?" page="(p.2–9)" color={PURPLE}>
         <div style={{ background: PURPLE + "12", border: `1px solid ${PURPLE}30`, borderRadius: 8, padding: "14px 16px", marginBottom: 20 }}>
           <div style={{ fontSize: 11, fontWeight: 800, color: PURPLE, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Regra geral (p.8)</div>
-          <span style={{ fontSize: 13, color: "#ccc" }}>50% das vagas são reservadas a candidatos que cursaram <strong style={{ color: "#fff" }}>todo o Ensino Fundamental em escola pública</strong> (do 1º ao 9º ano).</span>
+          <span style={{ fontSize: 13, color: "#374151" }}>50% das vagas são reservadas a candidatos que cursaram <strong style={{ color: "#111827" }}>todo o Ensino Fundamental em escola pública</strong> (do 1º ao 9º ano).</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12, marginBottom: 20 }}>
           {cotasData.map(c => (
-            <div key={c.sigla} style={{ background: "#0f0f14", border: `1px solid ${c.color}25`, borderRadius: 10, padding: "16px" }}>
+            <div key={c.sigla} style={{ background: "#FFFFFF", border: `2px solid ${c.color}`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                 <span style={{ background: c.color + "20", border: `1px solid ${c.color}40`, color: c.color, fontSize: 11, fontWeight: 900, padding: "3px 9px", borderRadius: 6 }}>{c.sigla}</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#ddd" }}>{c.nome}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>{c.nome}</span>
               </div>
-              <p style={{ fontSize: 12, color: "#666", margin: 0, lineHeight: 1.6 }}>{c.desc}</p>
+              <p style={{ fontSize: 12, color: "#4B5563", margin: 0, lineHeight: 1.6 }}>{c.desc}</p>
             </div>
           ))}
         </div>
-        <div style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Regras das listas (p.9)</div>
+        <div style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Regras das listas (p.9)</div>
         <Item icon="✔" color="#bbb">Escola pública integral — do 1º ao 9º ano, sem exceção</Item>
-        <Item icon="✔" color="#bbb">Renda LB — até <strong style={{ color: "#fff" }}>1 salário mínimo por pessoa</strong> na família</Item>
+        <Item icon="✔" color="#bbb">Renda LB — até <strong style={{ color: "#111827" }}>1 salário mínimo por pessoa</strong> na família</Item>
         <Item icon="✔" color="#bbb">Heteroidentificação — banca presencial para candidatos PPI</Item>
         <Item icon="✔" color="#bbb">Laudo médico — obrigatório e atualizado para candidatos PCD</Item>
       </Block>
@@ -6836,28 +6834,28 @@ function EditalMapeado({ onHome, catalog }) {
       {/* Bloco 4 */}
       <Block emoji="📝" num="4" title="Inscrição" page="(p.11–14)" color={GOLD}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginBottom: 20 }}>
-          <div style={{ background: "#0f0f14", border: `1px solid rgba(255,255,255,0.06)`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Site</div>
             <a href="https://inscricoes.funcern.org" target="_blank" rel="noreferrer" style={{ fontSize: 13, color: "#4F7CFF", fontWeight: 700 }}>inscricoes.funcern.org</a>
           </div>
-          <div style={{ background: "#0f0f14", border: `1px solid rgba(255,255,255,0.06)`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Taxa</div>
-            <div style={{ fontSize: 20, fontWeight: 900, color: "#fff" }}>R$ 50</div>
+            <div style={{ fontSize: 20, fontWeight: 900, color: "#111827" }}>R$ 50</div>
           </div>
-          <div style={{ background: "#0f0f14", border: `1px solid rgba(255,255,255,0.06)`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Inscrições</div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#ddd" }}>05/09 a 06/10/2025</div>
-            <div style={{ fontSize: 11, color: "#555" }}>Início: 14h do dia 05/09</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>05/09 a 06/10/2025</div>
+            <div style={{ fontSize: 11, color: "#4B5563" }}>Início: 14h do dia 05/09</div>
           </div>
-          <div style={{ background: "#0f0f14", border: `1px solid rgba(255,255,255,0.06)`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Pagamento</div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#ddd" }}>Até 07/10/2025</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>Até 07/10/2025</div>
           </div>
         </div>
         <div style={{ background: TAG + "10", border: `1px solid ${TAG}25`, borderRadius: 8, padding: "12px 16px", marginBottom: 20 }}>
-          <Item icon="⚠️" color="#ddd">Cada candidato pode realizar apenas <strong style={{ color: "#fff" }}>UMA inscrição</strong>. Inscrições duplicadas serão canceladas.</Item>
+          <Item icon="⚠️" color="#ddd">Cada candidato pode realizar apenas <strong style={{ color: "#111827" }}>UMA inscrição</strong>. Inscrições duplicadas serão canceladas.</Item>
         </div>
-        <div style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Isenção da Taxa</div>
+        <div style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10 }}>Isenção da Taxa</div>
         <Row label="📩 Solicitação" value="05/09 a 18/09/2025" />
         <Row label="📋 Resultado preliminar" value="22/09/2025" />
         <Row label="✍️ Prazo para recurso" value="23/09/2025" />
@@ -6875,8 +6873,8 @@ function EditalMapeado({ onHome, catalog }) {
             <div key={c.label} style={{ background: BLUE + "10", border: `1px solid ${BLUE}25`, borderRadius: 10, padding: "16px", textAlign: "center" }}>
               <div style={{ fontSize: 26, marginBottom: 8 }}>{c.icon}</div>
               <div style={{ fontSize: 12, fontWeight: 800, color: BLUE, marginBottom: 4 }}>{c.label}</div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#fff", marginBottom: 2 }}>{c.qtd}</div>
-              <div style={{ fontSize: 11, color: "#666" }}>{c.note}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "#111827", marginBottom: 2 }}>{c.qtd}</div>
+              <div style={{ fontSize: 11, color: "#4B5563" }}>{c.note}</div>
             </div>
           ))}
         </div>
@@ -6901,7 +6899,7 @@ function EditalMapeado({ onHome, catalog }) {
         <div style={{ background: GOLD + "10", border: `1px solid ${GOLD}25`, borderRadius: 8, padding: "14px 16px" }}>
           <div style={{ fontSize: 11, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 8 }}>✍️ Redação</div>
           <Item color="#bbb">Texto dissertativo-argumentativo ou gênero indicado no edital</Item>
-          <Item color="#bbb">Mínimo de <strong style={{ color: "#fff" }}>8 linhas</strong></Item>
+          <Item color="#bbb">Mínimo de <strong style={{ color: "#111827" }}>8 linhas</strong></Item>
           <Item color="#bbb">Avalia norma culta, organização e argumentação</Item>
         </div>
       </Block>
@@ -6916,7 +6914,7 @@ function EditalMapeado({ onHome, catalog }) {
           ].map(c => (
             <div key={c.label} style={{ background: `${c.color}12`, border: `1px solid ${c.color}25`, borderRadius: 10, padding: "16px", textAlign: "center" }}>
               <div style={{ fontSize: 10, fontWeight: 800, color: c.color, textTransform: "uppercase", marginBottom: 6 }}>{c.label}</div>
-              <div style={{ fontSize: 16, fontWeight: 900, color: "#fff" }}>{c.value}</div>
+              <div style={{ fontSize: 16, fontWeight: 900, color: "#111827" }}>{c.value}</div>
             </div>
           ))}
         </div>
@@ -6941,20 +6939,20 @@ function EditalMapeado({ onHome, catalog }) {
           <span style={{ fontSize: 24 }}>📅</span>
           <div>
             <div style={{ fontSize: 11, fontWeight: 800, color: GOLD, textTransform: "uppercase", letterSpacing: "0.08em" }}>Cronograma</div>
-            <h2 style={{ fontSize: 18, fontWeight: 900, color: "#fff", margin: 0 }}>Calendário Completo</h2>
+            <h2 style={{ fontSize: 18, fontWeight: 900, color: "#111827", margin: 0 }}>Calendário Completo</h2>
           </div>
-          <span style={{ marginLeft: "auto", fontSize: 11, color: "#444", background: "#1a1a1a", padding: "3px 10px", borderRadius: 20, border: "1px solid #2a2a2a", fontFamily: "monospace" }}>(Anexo II)</span>
+          <span style={{ marginLeft: "auto", fontSize: 11, color: "#4B5563", background: "#FAF8F3", border: "1.5px solid #111827", padding: "3px 10px", borderRadius: 20, fontFamily: "monospace" }}>(Anexo II)</span>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", marginBottom: 8 }}>📌 Publicação &amp; Inscrição</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", marginBottom: 8 }}>📌 Publicação &amp; Inscrição</div>
             <CronoItem icon="📌" date="02/09/2025" label="Publicação do edital" />
             <CronoItem icon="✍️" date="05/09 a 06/10/2025" label="Período de inscrições (a partir das 14h no dia 05/09)" />
             <CronoItem icon="💳" date="07/10/2025" label="Último dia para pagamento da taxa" />
             <CronoItem icon="🎟️" date="20/10/2025" label="Divulgação do cartão de confirmação" />
           </div>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", marginBottom: 8 }}>🧠 Prova e Gabarito</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", marginBottom: 8 }}>🧠 Prova e Gabarito</div>
             <CronoItem icon="🧠" date="26/10/2025" label="Aplicação das provas" color={TAG} />
             <CronoItem icon="📋" date="26/10/2025" label="Gabarito preliminar" />
             <CronoItem icon="✍️" date="27/10/2025" label="Prazo para recurso do gabarito" />
@@ -6962,14 +6960,14 @@ function EditalMapeado({ onHome, catalog }) {
             <CronoItem icon="📊" date="06/11/2025" label="Resultado das questões objetivas" />
           </div>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", marginBottom: 8 }}>📑 Redação e Renda</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", marginBottom: 8 }}>📑 Redação e Renda</div>
             <CronoItem icon="📑" date="26/11/2025" label="Lista de candidatos para correção da redação" color={BLUE} />
             <CronoItem icon="📊" date="09/12/2025" label="Resultado preliminar (redação e renda)" />
             <CronoItem icon="✍️" date="10/12/2025" label="Recurso (redação e renda)" />
             <CronoItem icon="🏁" date="18/12/2025" label="Resultado final" color={GREEN} />
           </div>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#444", textTransform: "uppercase", marginBottom: 8 }}>🧑🏾‍⚖️ Heteroident. e PCD</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", marginBottom: 8 }}>🧑🏾‍⚖️ Heteroident. e PCD</div>
             <CronoItem icon="🧑🏾‍⚖️" date="27/11 a 08/12/2025" label="Avaliação presencial de heteroidentificação" color={PURPLE} />
             <CronoItem icon="♿" date="27/11 a 08/12/2025" label="Aferição de laudos PCD" color={PURPLE} />
             <CronoItem icon="🏁" date="18/12/2025" label="Resultado final (heter. e PCD)" color={GREEN} />
@@ -6982,7 +6980,7 @@ function EditalMapeado({ onHome, catalog }) {
         {eliminacoes.map((e, i) => (
           <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: TAG + "08", border: `1px solid ${TAG}18`, borderRadius: 8, marginBottom: 8 }}>
             <span style={{ color: TAG, fontSize: 16, flexShrink: 0 }}>❌</span>
-            <span style={{ fontSize: 13, color: "#bbb" }}>{e}</span>
+            <span style={{ fontSize: 13, color: "#374151" }}>{e}</span>
           </div>
         ))}
       </Block>
@@ -6990,12 +6988,12 @@ function EditalMapeado({ onHome, catalog }) {
       {/* Resumo final */}
       <div style={{ background: "linear-gradient(135deg, #1a0808, #0f0B0F)", border: `1px solid ${TAG}30`, borderRadius: 16, padding: "32px", marginBottom: 24 }}>
         <div style={{ fontSize: 11, fontWeight: 800, color: TAG, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 6 }}>🎯 Resumo Final</div>
-        <h2 style={{ fontSize: 20, fontWeight: 900, color: "#fff", marginBottom: 24, letterSpacing: "-0.02em" }}>Se você quer entrar no IFRN 2026:</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 900, color: "#111827", marginBottom: 24, letterSpacing: "-0.02em" }}>Se você quer entrar no IFRN 2026:</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
           {resumoItems.map((r, i) => (
-            <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "14px 16px" }}>
+            <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", background: "#F3F4F6", border: "1.5px solid #111827", borderRadius: 10, padding: "14px 16px" }}>
               <span style={{ fontSize: 20 }}>{r.icon}</span>
-              <span style={{ fontSize: 13, color: "#ccc", lineHeight: 1.5 }}>{r.label}</span>
+              <span style={{ fontSize: 13, color: "#374151", lineHeight: 1.5 }}>{r.label}</span>
             </div>
           ))}
         </div>

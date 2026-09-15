@@ -1222,3 +1222,140 @@ div[style*="position: fixed"][style*="bottom: 24px"][style*="right: 24px"] {
   border-radius: 14px !important;
   color: #111827 !important;
 }
+
+/* ══════════════════════════════════════════════════
+   LESSON & APOSTILA NEOBRUTALISM HIGH-CONTRAST ENGINE
+   ══════════════════════════════════════════════════ */
+
+/* Force all lesson outer containers and main areas to clean warm paper */
+.lesson-container,
+.lesson-main,
+.lesson-container main,
+.lesson-container > div > main {
+  background: #FAF8F3 !important;
+  color: #111827 !important;
+}
+
+/* 1. All pitch-black legacy cards forced to clean NeoBrutalist white */
+.lesson-container main div[style*="background: #161616"],
+.lesson-container main div[style*="background: rgb(22, 22, 22)"],
+.lesson-container main div[style*="background: #0f0f14"],
+.lesson-container main div[style*="background: #000"],
+.lesson-container main div[style*="background: #111"],
+.lesson-container main div[style*="background: rgb(17, 17, 17)"],
+.lesson-container main div[style*="background: #222"],
+.lesson-container main div[style*="background: rgb(34, 34, 34)"],
+.edital-page div[style*="background: #0f0f14"],
+.edital-page div[style*="background: #161616"],
+.edital-page div[style*="background: #1a1a1a"] {
+  background: #FFFFFF !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 3px 3px 0px #111827 !important;
+  border-radius: 12px !important;
+  color: #111827 !important;
+}
+
+/* 2. Sub-boxes, quotes, and callouts forced to warm cream with ink border */
+.lesson-container main div[style*="background: #1a1a1a"],
+.lesson-container main div[style*="background: rgb(26, 26, 26)"],
+.lesson-container main div[style*="background: #1e1e1e"],
+.lesson-container main div[style*="background: rgb(30, 30, 30)"],
+.lesson-container main div[style*="background: #2C1E16"] {
+  background: #FAF8F3 !important;
+  border: 1.5px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+  color: #111827 !important;
+}
+
+/* 3. Text contrast safeguards inside lesson main & edital page */
+.lesson-container main p,
+.lesson-container main span:not([style*="background: #10B981"]):not([style*="background: rgb(16, 185, 129)"]):not([style*="background: #EF4444"]):not([style*="background: #2563EB"]):not([style*="background: #111827"]):not([style*="background: rgb(17, 24, 39)"]),
+.lesson-container main li,
+.lesson-container main h1,
+.lesson-container main h2,
+.lesson-container main h3,
+.lesson-container main h4,
+.lesson-container main strong,
+.lesson-container main b,
+.edital-page p,
+.edital-page span:not([style*="background"]):not(.badge),
+.edital-page li,
+.edital-page strong {
+  color: #111827 !important;
+}
+
+/* Ensure secondary / subtle text has readable dark charcoal contrast */
+.lesson-container main p[style*="color: #666"],
+.lesson-container main p[style*="color: #777"],
+.lesson-container main p[style*="color: #888"],
+.lesson-container main p[style*="color: #999"],
+.lesson-container main p[style*="color: #aaa"],
+.lesson-container main p[style*="color: #bbb"],
+.lesson-container main p[style*="color: #ccc"],
+.lesson-container main p[style*="color: #ddd"],
+.lesson-container main span[style*="color: #666"],
+.lesson-container main span[style*="color: #777"],
+.lesson-container main span[style*="color: #888"],
+.lesson-container main span[style*="color: #999"],
+.lesson-container main span[style*="color: #aaa"],
+.lesson-container main span[style*="color: #bbb"],
+.lesson-container main span[style*="color: #ccc"],
+.lesson-container main span[style*="color: #ddd"] {
+  color: #374151 !important;
+}
+
+/* Preserve deliberate colored accents */
+.lesson-container main p[style*="color: #22C97A"],
+.lesson-container main p[style*="color: #10B981"],
+.lesson-container main p[style*="color: #059669"],
+.lesson-container main span[style*="color: #22C97A"],
+.lesson-container main span[style*="color: #10B981"],
+.lesson-container main span[style*="color: #059669"] {
+  color: #059669 !important;
+  font-weight: 700 !important;
+}
+
+.lesson-container main p[style*="color: #4F7CFF"],
+.lesson-container main p[style*="color: #2563EB"],
+.lesson-container main span[style*="color: #4F7CFF"],
+.lesson-container main span[style*="color: #2563EB"] {
+  color: #2563EB !important;
+  font-weight: 700 !important;
+}
+
+.lesson-container main p[style*="color: #EF4444"],
+.lesson-container main p[style*="color: #FF6B4A"],
+.lesson-container main span[style*="color: #EF4444"],
+.lesson-container main span[style*="color: #FF6B4A"] {
+  color: #DC2626 !important;
+  font-weight: 700 !important;
+}
+
+.lesson-container main p[style*="color: #F59E0B"],
+.lesson-container main span[style*="color: #F59E0B"] {
+  color: #D97706 !important;
+  font-weight: 700 !important;
+}
+
+/* 4. Lesson Sidebar NeoBrutalism */
+.lesson-container aside {
+  background: #FAF8F3 !important;
+  border-right: 2px solid #111827 !important;
+}
+
+.lesson-container aside button[style*="background: #1e1e1e"],
+.lesson-container aside button:last-child {
+  background: #FFFFFF !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+  color: #111827 !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+}
+
+.lesson-container aside button[style*="background: #1e1e1e"]:hover,
+.lesson-container aside button:last-child:hover {
+  background: #00E599 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #111827 !important;
+}
