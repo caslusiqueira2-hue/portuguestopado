@@ -18,6 +18,7 @@ import coverClasses from "./assets/cover_classes.png";
 import coverFormacao from "./assets/cover_formacao.png";
 import coverSintaxe from "./assets/cover_sintaxe.png";
 import coverOrtografia from "./assets/cover_ortografia.png";
+import ModuleCard from "./components/LessonCoverCard.jsx";
 import "./responsive.css";
 
 /* ══════════════════════════════════════════════════
@@ -37,10 +38,11 @@ function CosmicBackground() {
   const canvasRef = useRef(null);
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     let animId;
-    let w, h;
+    let w, h, lastFrame = 0;
     const particles = [];
     const COUNT = 45;
     const SYMS = ["+", "×", "●", "■", "▲", "✦", "—", "A", "B", "C", "?", "!"];
@@ -57,7 +59,10 @@ function CosmicBackground() {
         });
       }
     }
-    function draw() {
+    function draw(now = 0) {
+      animId = requestAnimationFrame(draw);
+      if (document.hidden || now - lastFrame < 32) return;
+      lastFrame = now;
       ctx.clearRect(0, 0, w, h);
       for (const p of particles) {
         p.x += p.vx; p.y += p.vy;
@@ -74,14 +79,13 @@ function CosmicBackground() {
         }
       }
       ctx.globalAlpha = 1;
-      animId = requestAnimationFrame(draw);
     }
-    init(); draw();
+    init(); animId = requestAnimationFrame(draw);
     window.addEventListener("resize", resize);
     return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
   }, []);
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
+    <div aria-hidden="true" style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
       <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(#111827 1.2px, transparent 1.2px)", backgroundSize: "26px 26px", opacity: 0.28 }} />
       <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, pointerEvents: "none" }} />
     </div>
@@ -681,14 +685,17 @@ function StreakSection({ streak }) {
    SHARED COMPONENTS — COLLAPSIBLE LEFT SIDEBAR
 ══════════════════════════════════════════════════ */
 
-function SidebarNavItem({ label, icon: Icon, active, onClick, variant, collapsed }) {
+function SidebarNavItem({ label, icon: Icon, active, onClick, variant, collapsed, isLocked }) {
   const [hov, setHov] = useState(false);
   const isRed = variant === "red";
   const activeColor = isRed ? RED : ACCENT;
 
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-label={isLocked ? `${label} — Plano Completo` : label}
+      aria-current={active ? "page" : undefined}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       title={collapsed ? label : undefined}
@@ -712,7 +719,8 @@ function SidebarNavItem({ label, icon: Icon, active, onClick, variant, collapsed
       }}
     >
       {Icon && <Icon size={18} strokeWidth={active ? 2.5 : 2} color="#111827" />}
-      {!collapsed && <span>{label}</span>}
+      {!collapsed && <span style={{ flex: 1 }}>{label}</span>}
+      {!collapsed && isLocked && <ShieldCheck size={14} color="#92400E" aria-hidden="true" />}
     </button>
   );
 }
@@ -720,6 +728,43 @@ function SidebarNavItem({ label, icon: Icon, active, onClick, variant, collapsed
 function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, onProfile, onEdital, onTreino, onAdmin, onRanking, onSimulado, onRotina, areaTitle, moduloTitle, searchQuery, onSearch, streak, userAvatar, onLogout, isAdmin, userPlan }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileToggleRef = useRef(null);
+  const mobileDrawerRef = useRef(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const drawer = mobileDrawerRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => drawer?.querySelector("button")?.focus({ preventScroll: true }));
+    const handleKey = (event) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        mobileToggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !drawer) return;
+      const items = Array.from(drawer.querySelectorAll("button:not(:disabled), a[href]"));
+      const first = items[0], last = items[items.length - 1];
+      if (!first) return;
+      if (event.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 900) setMobileOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      window.removeEventListener("resize", handleResize);
+      cancelAnimationFrame(frame);
+      document.body.style.overflow = previousOverflow;
+      if (drawer?.contains(document.activeElement)) mobileToggleRef.current?.focus({ preventScroll: true });
+    };
+  }, [mobileOpen]);
 
   const COLLAPSED_W = 56;
   const EXPANDED_W = 240;
@@ -734,6 +779,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
 
   const otherItems = [
     { label: "Início", icon: Home, key: "home", onClick: () => { onHome(); setMobileOpen(false); } },
+    { label: "Flashcards", icon: Layers, key: "flashcards", onClick: () => { onFlashcards(); setMobileOpen(false); } },
     { label: "Simulado IA", icon: Brain, key: "simulado", onClick: () => { onSimulado(); setMobileOpen(false); }, isLocked: userPlan === 'basico' && !isAdmin },
     { label: "Ranking", icon: Crown, key: "ranking", onClick: () => { onRanking(); setMobileOpen(false); } },
     { label: "Foco Lendário", icon: Timer, key: "pomodoro", onClick: () => { onPomodoro(); setMobileOpen(false); } },
@@ -776,7 +822,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
           </div>
         )}
         {topItems.map(item => (
-          <SidebarNavItem key={item.key} label={item.label} icon={item.icon} active={page === item.key} onClick={item.onClick} variant={item.variant} collapsed={collapsed} />
+          <SidebarNavItem key={item.key} label={item.label} icon={item.icon} active={page === item.key} onClick={item.onClick} variant={item.variant} collapsed={collapsed} isLocked={item.isLocked} />
         ))}
       </div>
 
@@ -791,7 +837,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
           </div>
         )}
         {otherItems.map(item => (
-          <SidebarNavItem key={item.key} label={item.label} icon={item.icon} active={page === item.key} onClick={item.onClick} variant={item.variant} collapsed={collapsed} />
+          <SidebarNavItem key={item.key} label={item.label} icon={item.icon} active={page === item.key} onClick={item.onClick} variant={item.variant} collapsed={collapsed} isLocked={item.isLocked} />
         ))}
       </div>
 
@@ -871,7 +917,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
         backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
         borderBottom: "1px solid rgba(16,185,129,0.1)",
       }}>
-        <button onClick={() => setMobileOpen(!mobileOpen)} style={{
+        <button ref={mobileToggleRef} type="button" aria-label={mobileOpen ? "Fechar menu principal" : "Abrir menu principal"} aria-expanded={mobileOpen} aria-controls="aura-main-menu" onClick={() => setMobileOpen(!mobileOpen)} style={{
           background: "none", border: "none", cursor: "pointer", padding: 4, color: "#fff",
         }}>
           {mobileOpen ? <X size={22} /> : <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -895,6 +941,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
       {/* Desktop sidebar — collapsible */}
       <aside
         className="app-sidebar"
+        aria-label="Menu principal"
         onMouseLeave={() => setSidebarOpen(false)}
         style={{
           width: currentW,
@@ -914,7 +961,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
       </aside>
 
       {/* Mobile sidebar */}
-      <aside className="app-sidebar-mobile" style={{
+      <aside id="aura-main-menu" ref={mobileDrawerRef} aria-label="Menu principal" aria-hidden={!mobileOpen} inert={mobileOpen ? undefined : ""} className="app-sidebar-mobile" style={{
         width: 260, height: "100vh",
         position: "fixed", left: 0, top: 0, zIndex: 300,
         display: "none",
@@ -936,141 +983,10 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
    HOME PAGE
 ══════════════════════════════════════════════════ */
 
-/* Paleta de cores por área — usada como fundo do poster */
-const AREA_GRADIENTS = {
-  interpretacao: ["#1e1010", "#0e0808"],
-  fonologia: ["#111118", "#09090e"],
-  formacao: ["#101814", "#08100d"],
-  classes: ["#141014", "#0c090c"],
-  sintaxe: ["#18140a", "#0e0c06"],
-  ortografia: ["#131316", "#0B0B0F"],
-};
-
-const AREA_ACCENT = {
-  interpretacao: RED,
-  fonologia: RED,
-  formacao: RED,
-  classes: RED,
-  sintaxe: RED,
-  ortografia: RED,
-};
-
-function ModuleCard({ modulo, area, onClick, size }) {
-  const [hov, setHov] = useState(false);
-  const label = modulo.progresso === 0 ? "Explorar" : modulo.progresso === 100 ? "Revisar" : "Continuar";
-  const isLarge = size === "large";
-  const isMedium = size === "medium";
-
-  return (
-    <div
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      onClick={onClick}
-      style={{
-        width: isLarge ? 320 : isMedium ? 260 : 220,
-        aspectRatio: "16/9",
-        flexShrink: 0,
-        overflow: "hidden",
-        cursor: "pointer",
-        position: "relative",
-        borderRadius: 18,
-        border: "2.5px solid #111827",
-        transform: hov ? "translate(-2px, -2px)" : "translate(0, 0)",
-        transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-        boxShadow: hov ? "6px 6px 0px #111827" : "4px 4px 0px #111827",
-        background: area.coverImage
-          ? `url(${area.coverImage}) center/cover no-repeat`
-          : `linear-gradient(145deg, ${CARD_BG} 0%, #FAF8F3 100%)`,
-      }}
-    >
-      {/* Glass overlay */}
-      <div style={{
-        position: "absolute", inset: 0, zIndex: 5,
-        background: "rgba(0,0,0,0.15)",
-        transition: "all 0.2s",
-        pointerEvents: "none",
-      }} />
-
-      {/* Icon accent top */}
-      <div style={{
-        position: "absolute", top: 12, left: 14, zIndex: 6,
-        background: "#FFFFFF", border: "2px solid #111827", borderRadius: 10,
-        boxShadow: "2px 2px 0px #111827", padding: "6px",
-        display: "flex", alignItems: "center", justifyContent: "center",
-      }}>
-        {area.icon ? React.createElement(area.icon, { size: isLarge ? 20 : 16, strokeWidth: 2.5, color: "#111827" }) : null}
-      </div>
-
-      {/* Progress percentage badge */}
-      {modulo.progresso > 0 && (
-        <div style={{
-          position: "absolute", top: 12, right: 14, zIndex: 8,
-          background: "#FEF08A",
-          border: "2px solid #111827",
-          boxShadow: "2px 2px 0px #111827",
-          borderRadius: 8, padding: "2px 8px",
-          fontSize: 11, fontWeight: 900, color: "#111827",
-          letterSpacing: "-0.01em",
-        }}>
-          {modulo.progresso}%
-        </div>
-      )}
-
-      {/* Conteúdo */}
-      <div style={{
-        position: "absolute", bottom: 0, left: 0, right: 0,
-        padding: isLarge ? "18px 18px 14px" : "14px 14px 10px",
-        zIndex: 6,
-        background: "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%)",
-        height: "100%",
-        display: "flex", flexDirection: "column", justifyContent: "flex-end",
-      }}>
-        <p style={{
-          fontSize: isLarge ? 15 : 13, fontWeight: 700, color: "#f0f0f0",
-          lineHeight: 1.3, margin: "0 0 6px",
-          letterSpacing: "-0.01em",
-          display: "-webkit-box", WebkitLineClamp: 2,
-          WebkitBoxOrient: "vertical", overflow: "hidden",
-        }}>
-          {modulo.title}
-        </p>
-
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-          <span style={{
-            fontSize: 10, fontWeight: 700,
-            color: hov ? ACCENT : "#71717a",
-            transition: "color 0.2s",
-            letterSpacing: "0.06em", textTransform: "uppercase",
-          }}>
-            {label}
-          </span>
-          <span style={{ fontSize: 10, color: "#52525b", fontWeight: 500 }}>
-            {modulo.subtopicos?.length || 0} tópicos
-          </span>
-        </div>
-      </div>
-
-      {/* Progress bar at bottom */}
-      <div style={{
-        position: "absolute", bottom: 0, left: 0, right: 0, height: 3, zIndex: 10,
-        background: "rgba(255,255,255,0.04)",
-      }}>
-        <div style={{
-          height: "100%", width: `${modulo.progresso}%`,
-          background: `linear-gradient(90deg, ${ACCENT}, #34d399)`,
-          borderRadius: "0 2px 0 0",
-          transition: "width 0.3s ease",
-          boxShadow: modulo.progresso > 0 ? `0 0 8px rgba(16,185,129,0.4)` : "none",
-        }} />
-      </div>
-    </div>
-  );
-}
-
 function TrackRail({ title, descricao, children, id, icon: Icon }) {
   const ref = useRef(null);
   const [canLeft, setCanLeft] = useState(false);
-  const [canRight, setCanRight] = useState(true);
+  const [canRight, setCanRight] = useState(false);
 
   const update = () => {
     const el = ref.current; if (!el) return;
@@ -1081,14 +997,27 @@ function TrackRail({ title, descricao, children, id, icon: Icon }) {
     const el = ref.current; if (!el) return;
     update();
     el.addEventListener("scroll", update, { passive: true });
-    const ro = new ResizeObserver(update); ro.observe(el);
-    return () => { el.removeEventListener("scroll", update); ro.disconnect(); };
-  }, []);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    ro?.observe(el);
+    Array.from(el.children).forEach(child => ro?.observe(child));
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [children]);
 
-  const scroll = dir => ref.current?.scrollBy({ left: dir === "r" ? 560 : -560, behavior: "smooth" });
+  const scroll = dir => {
+    const el = ref.current;
+    if (!el) return;
+    const distance = Math.max(160, Math.round(el.clientWidth * 0.8));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir === "r" ? distance : -distance, behavior: reduced ? "auto" : "smooth" });
+  };
 
   return (
-    <section id={id} style={{ marginBottom: 56 }}>
+    <section id={id} className="track-rail" style={{ marginBottom: 56 }}>
       {/* Header da seção */}
       <div className="track-rail-header" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -1106,7 +1035,7 @@ function TrackRail({ title, descricao, children, id, icon: Icon }) {
         {/* Setas integradas no header */}
         <div className="track-rail-arrows" style={{ display: "flex", gap: 6, flexShrink: 0 }}>
           {[{ dir: "l", active: canLeft }, { dir: "r", active: canRight }].map(({ dir, active }) => (
-            <button key={dir} onClick={() => scroll(dir)} style={{
+            <button type="button" key={dir} disabled={!active} aria-label={dir === "l" ? `Voltar em ${title}` : `Avançar em ${title}`} onClick={() => scroll(dir)} style={{
               width: 34, height: 34, borderRadius: 10,
               background: active ? "rgba(16,185,129,0.08)" : "rgba(255,255,255,0.03)",
               border: `1px solid ${active ? "rgba(16,185,129,0.2)" : "rgba(255,255,255,0.05)"}`,
@@ -1128,20 +1057,25 @@ function TrackRail({ title, descricao, children, id, icon: Icon }) {
       <div style={{ position: "relative" }}>
         {/* Fade esquerda */}
         <div style={{
-          position: "absolute", left: 0, top: 0, bottom: 8, width: 40, zIndex: 5,
+          position: "absolute", left: 0, top: 0, bottom: 8, width: 20, zIndex: 5,
           background: `linear-gradient(to right, ${BG}, transparent)`,
           pointerEvents: "none",
           opacity: canLeft ? 1 : 0, transition: "opacity 0.2s",
         }} />
         {/* Fade direita */}
         <div style={{
-          position: "absolute", right: 0, top: 0, bottom: 8, width: 60, zIndex: 5,
+          position: "absolute", right: 0, top: 0, bottom: 8, width: 28, zIndex: 5,
           background: `linear-gradient(to left, ${BG}, transparent)`,
           pointerEvents: "none",
           opacity: canRight ? 1 : 0, transition: "opacity 0.2s",
         }} />
 
-        <div ref={ref} style={{
+        <div ref={ref} role="region" aria-label={title} tabIndex={0} className="track-rail-container" onKeyDown={event => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault(); scroll(event.key === "ArrowRight" ? "r" : "l");
+          }
+        }} style={{
           display: "flex", gap: 12, overflowX: "auto",
           paddingBottom: 10, paddingTop: 4,
           scrollbarWidth: "none", msOverflowStyle: "none",
@@ -1154,16 +1088,39 @@ function TrackRail({ title, descricao, children, id, icon: Icon }) {
 }
 
 function ModulePanel({ modulo, area, onClose, onOpenLesson }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
-    const h = e => { if (e.key === "Escape") onClose(); };
+    const lastFocused = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusId = requestAnimationFrame(() => dialogRef.current?.querySelector("button")?.focus({ preventScroll: true }));
+    const h = e => {
+      if (e.key === "Escape") { closeRef.current(); return; }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const nodes = Array.from(dialogRef.current.querySelectorAll("button:not(:disabled), a[href], input:not(:disabled), [tabindex='0']"));
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (!first) return;
+      if (e.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    };
     window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [onClose]);
+    return () => {
+      cancelAnimationFrame(focusId);
+      window.removeEventListener("keydown", h);
+      document.body.style.overflow = previousOverflow;
+      if (lastFocused?.isConnected) lastFocused.focus?.({ preventScroll: true });
+    };
+  }, []);
 
   return (
     <>
       <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 1000, backdropFilter: "blur(12px)" }} />
-      <div className="module-modal-container" style={{
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="aura-module-title" className="module-modal-container" style={{
         position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)",
         width: "90%", maxWidth: 800, 
         background: "linear-gradient(145deg, #0f0f14 0%, #0B0B0F 100%)",
@@ -1172,16 +1129,16 @@ function ModulePanel({ modulo, area, onClose, onOpenLesson }) {
         boxShadow: "0 32px 64px rgba(0,0,0,0.5), 0 0 40px rgba(16,185,129,0.05)",
         animation: "fadeInUp 0.3s ease-out"
       }}>
-        <button onClick={onClose} style={{ position: "absolute", top: 24, right: 24, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "50%", width: 40, height: 40, color: "#fff", cursor: "pointer", fontSize: 24, transition: "all 0.2s" }} onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.1)"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>&times;</button>
+        <button type="button" className="aura-dialog-close" aria-label="Fechar detalhes da aula" onClick={onClose} style={{ position: "absolute", top: 24, right: 24, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "50%", width: 40, height: 40, color: "#fff", cursor: "pointer", fontSize: 24, transition: "all 0.2s" }} onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.1)"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>&times;</button>
 
         <div style={{ flex: 1 }}>
           <div style={{ display: "inline-flex", background: RED + "15", color: RED, padding: "4px 12px", borderRadius: 4, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>{area.title}</div>
-          <h2 style={{ fontSize: 36, fontWeight: 900, color: "#fff", marginBottom: 16, letterSpacing: "-0.02em", textTransform: "uppercase" }}>{modulo.title}</h2>
+          <h2 id="aura-module-title" style={{ fontSize: 36, fontWeight: 900, color: "#fff", marginBottom: 16, letterSpacing: "-0.02em", textTransform: "uppercase" }}>{modulo.title}</h2>
           <p style={{ fontSize: 15, color: "#555", marginBottom: 40, lineHeight: 1.6 }}>{area.descricao}</p>
 
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <button
-              onClick={() => { onClose(); onOpenLesson({ area, modulo }); }}
+              type="button" className="aura-dialog-cta" onClick={() => { onClose(); onOpenLesson({ area, modulo }); }}
               style={{ padding: "14px 32px", background: `linear-gradient(135deg, ${ACCENT}, #059669)`, border: "none", borderRadius: 10, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.2s", boxShadow: "0 4px 16px rgba(16,185,129,0.2)", letterSpacing: "0.02em" }}
               onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(16,185,129,0.35)"; }}
               onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(16,185,129,0.2)"; }}
@@ -1192,7 +1149,7 @@ function ModulePanel({ modulo, area, onClose, onOpenLesson }) {
         <div className="module-modal-side" style={{ width: 240, borderLeft: "1px solid rgba(255,255,255,0.05)", paddingLeft: 40 }}>
           <h4 style={{ fontSize: 10, color: "#444", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>Tópicos</h4>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {modulo.subtopicos.map((st, i) => (
+            {(modulo.subtopicos || []).map((st, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 6, height: 6, borderRadius: "50%", background: RED, opacity: 0.3 }} />
                 <span style={{ fontSize: 13, color: "#888" }}>{st}</span>
@@ -2033,7 +1990,21 @@ function AppFooter({ session }) {
   );
 }
 
-function HomePage({ onOpenLesson, onClarityLab, searchQuery, catalog, streak, session, onRanking, onTreino, onSimulado, userPlan, isAdmin, onUpgrade }) {
+function CatalogSearch({ value, onChange }) {
+  return (
+    <div className="aura-home-search-region">
+      <div className="aura-catalog-search" role="search">
+        <Search size={20} aria-hidden="true" />
+        <input type="search" aria-label="Buscar aulas ou tópicos" placeholder="Buscar aulas ou tópicos..." value={value} onChange={e => onChange(e.target.value)} />
+        {value && <button type="button" aria-label="Limpar busca" onClick={() => onChange("")}><X size={18} aria-hidden="true" /></button>}
+      </div>
+    </div>
+  );
+}
+
+function normalizeCatalogText(value) { return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+
+function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, streak, session, onRanking, onTreino, onSimulado, userPlan, isAdmin, onUpgrade }) {
   const [panel, setPanel] = useState(null);
   const [weakAreas, setWeakAreas] = useState([]);
 
@@ -2061,12 +2032,12 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, catalog, streak, se
 
   // Filtragem inteligente baseada na busca
   const allModulos = getAllModulos(catalog);
-  const searchLower = searchQuery.toLowerCase();
+  const searchLower = normalizeCatalogText(searchQuery);
 
   const filteredModulos = allModulos.filter(x =>
-    x.modulo.title.toLowerCase().includes(searchLower) ||
-    x.area.title.toLowerCase().includes(searchLower) ||
-    x.modulo.subtopicos.some(s => s.toLowerCase().includes(searchLower))
+    normalizeCatalogText(x.modulo.title).includes(searchLower) ||
+    normalizeCatalogText(x.area.title).includes(searchLower) ||
+    (x.modulo.subtopicos || []).some(s => normalizeCatalogText(s).includes(searchLower))
   );
 
   const inProgress = filteredModulos.filter(x => x.modulo.progresso > 0 && x.modulo.progresso < 100);
@@ -2083,8 +2054,10 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, catalog, streak, se
   });
 
   // Se estiver buscando, mostrar layout simplificado de resultados
-  if (searchQuery) {
+  if (searchLower) {
     return (
+      <>
+      <CatalogSearch value={searchQuery} onChange={onSearch} />
       <main className="search-results-page" style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 48px 100px" }}>
         <h2 style={{ fontSize: 24, fontWeight: 900, color: "#fff", marginBottom: 8 }}>Resultados para "{searchQuery}"</h2>
         <p style={{ fontSize: 14, color: "#555", marginBottom: 40 }}>{filteredModulos.length} módulos encontrados</p>
@@ -2103,11 +2076,13 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, catalog, streak, se
         )}
         {panel && <ModulePanel modulo={panel.modulo} area={panel.area} onClose={() => setPanel(null)} onOpenLesson={onOpenLesson} onClarityLab={onClarityLab} />}
       </main>
+      </>
     );
   }
 
   return (
     <>
+      <CatalogSearch value={searchQuery} onChange={onSearch} />
       {userPlan === 'basico' && (
         <div style={{
           background: `linear-gradient(90deg, ${ACCENT}20, transparent)`,
@@ -2169,7 +2144,7 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, catalog, streak, se
                 onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = `0 8px 30px rgba(16,185,129,0.35)`; }}
                 onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(16,185,129,0.2)"; }}
               >▶ Continuar estudando</button>
-              <button onClick={() => document.getElementById("continuar")?.scrollIntoView({ behavior: "smooth" })}
+              <button onClick={() => document.getElementById("trilhas")?.scrollIntoView({ behavior: "smooth" })}
                 style={{ padding: "14px 32px", borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#a1a1aa", fontWeight: 500, fontSize: 14, cursor: "pointer", fontFamily: "inherit", transition: "all 0.2s", backdropFilter: "blur(8px)" }}
                 onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.2)"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.04)"; e.currentTarget.style.color = "#a1a1aa"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; }}
@@ -3032,7 +3007,7 @@ function SecQuiz() {
                     else if (oi === resp && oi !== q.correta) { bg = "#FF6B4A15"; border = "#FF6B4A50"; cor = "#FF6B4A"; }
                   } else if (oi === resp) { bg = RED + "15"; border = RED + "50"; cor = "#ddd"; }
                   return (
-                    <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
+                    <button key={oi} type="button" className="aura-quiz-option" aria-pressed={oi === resp} aria-label={op + (rev ? (oi === q.correta ? " — resposta correta" : oi === resp ? " — resposta incorreta" : "") : "")} disabled={Boolean(rev)} data-answer-state={rev ? (oi === q.correta ? "correct" : oi === resp ? "incorrect" : "idle") : (oi === resp ? "selected" : "idle")} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
@@ -3103,36 +3078,110 @@ function SecResumo({ onHome, onNextLesson }) {
 }
 
 
+
+/* Open each catalog lesson at its own topic without duplicating the area reader. */
+const LESSON_STARTS = {
+  "interp-x-decod": [0, null],
+  "erros-interp": [1, "sec-int-1"],
+  generos: [2, "sec-int-2"],
+  tipologia: [3, "sec-int-3"],
+  citacao: [5, "sec-int-5"],
+  variacao: [6, "sec-int-6"],
+  coesao: [7, "sec-int-7"],
+  fonemas: [0, null],
+  encontros: [1, "sec-fon-1"],
+  silabas: [2, "sec-fon-2"],
+  acentuacao: [4, "sec-fon-4"],
+  derivacao: [0, null],
+  "tipos-deriv": [0, "aura-topic-tipos-deriv"],
+  composicao: [1, "sec-form-1"],
+  abreviacao: [2, "aura-topic-abreviacao"],
+  hibridismo: [2, "aura-topic-hibridismo"],
+  onomatopeia: [2, "aura-topic-onomatopeia"],
+  estrangeirismo: [2, "aura-topic-estrangeirismo"],
+  substantivo: [0, null],
+  artigo: [0, "aura-topic-artigo"],
+  adjetivo: [0, "aura-topic-adjetivo"],
+  pronome: [1, "sec-clas-1"],
+  verbo: [2, "sec-clas-2"],
+  adverbio: [2, "aura-topic-adverbio"],
+  preposicao: [2, "aura-topic-preposicao"],
+  conjuncao: [2, "aura-topic-conjuncao"],
+  interjeicao: [2, "aura-topic-interjeicao"],
+  termos: [3, "sec-syn-3"],
+  sujeito: [6, "sec-syn-6"],
+  "conc-verbal": [8, "sec-syn-8"],
+  "conc-nominal": [9, "sec-syn-9"],
+  "sub-sub": [11, "sec-syn-11"],
+  "sub-adj": [12, "sec-syn-12"],
+  crase: [0, null],
+  pontuacao: [1, "sec-orto-1"],
+};
+
+function useLessonNavigation(modulo) {
+  const [activeSec, setActiveSec] = useState(() => (LESSON_STARTS[modulo.slug] || [0])[0]);
+  const [showSidebar, setShowSidebar] = useState(false);
+  useEffect(() => {
+    const [section, target] = LESSON_STARTS[modulo.slug] || [0, null];
+    setActiveSec(section);
+    setShowSidebar(false);
+    if (!target) { window.scrollTo(0, 0); return; }
+    const raf = requestAnimationFrame(() => {
+      const anchor = document.getElementById(target);
+      if (anchor) anchor.scrollIntoView({ behavior: "auto", block: "start" });
+      else window.scrollTo(0, 0);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [modulo.slug]);
+  return { activeSec, setActiveSec, showSidebar, setShowSidebar };
+}
+
+function LessonMenuToggle({ area, showSidebar, setShowSidebar }) {
+  const toggleRef = useRef(null);
+  useEffect(() => {
+    if (!showSidebar) return;
+    const handleKey = (event) => {
+      if (event.key === "Escape") {
+        setShowSidebar(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [showSidebar, setShowSidebar]);
+  return (
+    <>
+      {showSidebar && <button type="button" className="aura-lesson-backdrop" aria-label="Fechar sumário" onClick={() => setShowSidebar(false)} />}
+      <button
+        ref={toggleRef}
+        type="button"
+        className="mobile-sidebar-toggle"
+        aria-label={showSidebar ? "Fechar sumário" : "Abrir sumário"}
+        aria-expanded={showSidebar}
+        aria-controls={`aura-lesson-sidebar-${area.slug}`}
+        style={{ position: "fixed", display: "none" }}
+        onClick={() => setShowSidebar(v => !v)}
+      >
+        {showSidebar ? <X size={19} aria-hidden="true" /> : <ListChecks size={19} aria-hidden="true" />}
+        {showSidebar ? "Fechar" : "Sumário"}
+      </button>
+    </>
+  );
+}
+
 function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
   const sections = ["Tipos de Fonemas", "Encontros Vocálicos", "Número de Sílabas", "Sílaba Tônica", "Acentuação Gráfica"];
-  const [activeSec, setActiveSec] = useState(0);
-  const [showSidebar, setShowSidebar] = useState(false);
+  const { activeSec, setActiveSec, showSidebar, setShowSidebar } = useLessonNavigation(modulo);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      {/* SIDEBAR TÖGGLE MOBILE */}
-      <button
-        onClick={() => setShowSidebar(!showSidebar)}
-        style={{
-          position: "fixed", bottom: 20, right: 20, zIndex: 300,
-          width: 50, height: 50, borderRadius: "50%", background: RED,
-          color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
-          display: "none", alignItems: "center", justifyContent: "center", fontSize: 20,
-          cursor: "pointer"
-        }}
-        className="mobile-sidebar-toggle"
-      >
-        {showSidebar ? "×" : "☰"}
-      </button>
-
-      {/* SIDEBAR */}
-      <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
+      <LessonMenuToggle area={area} showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+      <aside id={`aura-lesson-sidebar-${area.slug}`} aria-label="Sumário da aula" className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
         <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
-            <button key={i} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-fon-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+            <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-fon-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
               style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
               <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#222", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
               {s}
@@ -3322,7 +3371,7 @@ function SecQuizFormacao() {
                     else if (oi === resp && oi !== q.correta) { bg = "#FF6B4A15"; border = "#FF6B4A50"; cor = "#FF6B4A"; }
                   } else if (oi === resp) { bg = RED + "15"; border = RED + "50"; cor = "#ddd"; }
                   return (
-                    <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
+                    <button key={oi} type="button" className="aura-quiz-option" aria-pressed={oi === resp} aria-label={op + (rev ? (oi === q.correta ? " — resposta correta" : oi === resp ? " — resposta incorreta" : "") : "")} disabled={Boolean(rev)} data-answer-state={rev ? (oi === q.correta ? "correct" : oi === resp ? "incorrect" : "idle") : (oi === resp ? "selected" : "idle")} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
@@ -3354,18 +3403,17 @@ function SecQuizFormacao() {
 
 function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
   const sections = ["Processos de Derivação", "Composição", "Outros Processos", "Pratique Agora"];
-  const [activeSec, setActiveSec] = useState(0);
+  const { activeSec, setActiveSec, showSidebar, setShowSidebar } = useLessonNavigation(modulo);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      {/* SIDEBAR */}
-      <aside style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
+      <LessonMenuToggle area={area} showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+      <aside id={`aura-lesson-sidebar-${area.slug}`} aria-label="Sumário da aula" className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
         <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
-            <button key={i} onClick={() => { setActiveSec(i); document.getElementById(`sec-form-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+            <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-form-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
               style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
               <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#222", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
               {s}
@@ -3393,7 +3441,7 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
             <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 20 }}>
               <p style={{ fontSize: 13, color: "#374151", margin: "0 0 16px" }}>A derivação parte sempre de um <strong>único radical</strong> (diferente da composição).</p>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div id="aura-topic-tipos-deriv" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ borderLeft: "3px solid #4F7CFF", paddingLeft: 14 }}>
                   <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Prefixal</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo de prefixo à palavra primitiva.</p>
@@ -3453,8 +3501,8 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
               { t: "Hibridismo", d: "Elementos de línguas diferentes.", e: "auto (grego) + móvel (latim)" },
               { t: "Onomatopeia", d: "Imitação de sons e vozes da natureza.", e: "miau, zum-zum, chocalhar" },
               { t: "Estrangeirismo", d: "Incorporação de palavras de outra língua.", e: "shopping, sutiã, abaju" }
-              ].map(x => (
-                <div key={x.t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#FAF8F3", border: "1.5px solid #111827", padding: "14px", borderRadius: 8 }}>
+              ].map((x, i) => (
+                <div key={x.t} id={`aura-topic-${["abreviacao","hibridismo","onomatopeia","estrangeirismo"][i]}`} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#FAF8F3", border: "1.5px solid #111827", padding: "14px", borderRadius: 8 }}>
                   <div>
                     <p style={{ fontSize: 13, fontWeight: 800, color: "#374151", margin: "0 0 2px" }}>{x.t}</p>
                     <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>{x.d}</p>
@@ -3515,7 +3563,7 @@ function SecQuizClasses() {
                     else if (oi === resp && oi !== q.correta) { bg = "#FF6B4A15"; border = "#FF6B4A50"; cor = "#FF6B4A"; }
                   } else if (oi === resp) { bg = RED + "15"; border = RED + "50"; cor = "#ddd"; }
                   return (
-                    <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
+                    <button key={oi} type="button" className="aura-quiz-option" aria-pressed={oi === resp} aria-label={op + (rev ? (oi === q.correta ? " — resposta correta" : oi === resp ? " — resposta incorreta" : "") : "")} disabled={Boolean(rev)} data-answer-state={rev ? (oi === q.correta ? "correct" : oi === resp ? "incorrect" : "idle") : (oi === resp ? "selected" : "idle")} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
@@ -3547,18 +3595,17 @@ function SecQuizClasses() {
 
 function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
   const sections = ["Nomes e Determinantes", "Pronomes", "Verbos e Conectivos", "Pratique Agora"];
-  const [activeSec, setActiveSec] = useState(0);
+  const { activeSec, setActiveSec, showSidebar, setShowSidebar } = useLessonNavigation(modulo);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      {/* SIDEBAR */}
-      <aside style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
+      <LessonMenuToggle area={area} showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+      <aside id={`aura-lesson-sidebar-${area.slug}`} aria-label="Sumário da aula" className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: `1px solid ${BORDER}`, padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
         <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
-            <button key={i} onClick={() => { setActiveSec(i); document.getElementById(`sec-clas-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+            <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-clas-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
               style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
               <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#222", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
               {s}
@@ -3599,7 +3646,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                   <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS BONS <b style={{ color: "#4F7CFF" }}>ESTUDANTES</b></p>
                 </div>
 
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <div id="aura-topic-adjetivo" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px", textAlign: "center" }}>ADJETIVO</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE – QUALIFICADOR</p>
                   <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O GAROTO <b style={{ color: "#22C97A" }}>INTELIGENTE</b></p>
@@ -3619,7 +3666,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
 
               {/* Artigo e Numeral */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <div id="aura-topic-artigo" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 10px", textAlign: "center" }}>ARTIGO</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE ESPECIFICADOR</p>
                   <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#F59E0B" }}>O</b> ESTUDANTE</p>
@@ -3981,7 +4028,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* ADVÉRBIOS */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div id="aura-topic-adverbio" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 10px" }}>ADVÉRBIOS E LOCUÇÕES ADVERBIAIS</p>
                 <div style={{ borderLeft: "3px solid #4F7CFF", paddingLeft: 12, marginBottom: 16 }}>
                   <p style={{ fontSize: 12, color: "#374151", margin: "0 0 6px", lineHeight: 1.5 }}>Modificam verbo, adjetivo ou outro advérbio. São palavras <strong style={{ color: "#111827" }}>INVARIÁVEIS</strong>.</p>
@@ -4003,7 +4050,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* PREPOSIÇÕES */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div id="aura-topic-preposicao" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px" }}>PREPOSIÇÕES</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 12px", lineHeight: 1.5 }}>São conectivos solicitados por um nome (substantivo, adjetivo, advérbio) ou verbo.</p>
 
@@ -4026,7 +4073,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* CONJUNÇÕES */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div id="aura-topic-conjuncao" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 10px" }}>CONJUNÇÕES</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", lineHeight: 1.5 }}>Conectivos que ligam orações ou termos de mesmo valor sintático.</p>
 
@@ -4060,7 +4107,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* INTERJEIÇÃO */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderLeft: "4px solid #EC4899", borderRadius: 10, padding: 16 }}>
+              <div id="aura-topic-interjeicao" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderLeft: "4px solid #EC4899", borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#EC4899", margin: "0 0 6px" }}>INTERJEIÇÃO</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 8px", lineHeight: 1.5 }}>Expressa sentimentos e emoções agudas. Raramente abordada, mas importante.</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: 0, fontStyle: "italic", fontWeight: 700 }}>Meu Deus! Droga! Parabéns!</p>
@@ -4807,7 +4854,7 @@ function SecSyntaxQuiz() {
                   const cor = rev ? (oi === q.correta ? "#22C97A" : oi === resp ? RED : "#aaa") : (resp === oi ? RED : "#aaa");
 
                   return (
-                    <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
+                    <button key={oi} type="button" className="aura-quiz-option" aria-pressed={oi === resp} aria-label={op + (rev ? (oi === q.correta ? " — resposta correta" : oi === resp ? " — resposta incorreta" : "") : "")} disabled={Boolean(rev)} data-answer-state={rev ? (oi === q.correta ? "correct" : oi === resp ? "incorrect" : "idle") : (oi === resp ? "selected" : "idle")} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
@@ -4838,11 +4885,9 @@ function SecSyntaxQuiz() {
 }
 
 function LessonSintaxe({ modulo, area, onHome, onUpdateProgress, onNextLesson }) {
-  const [activeSec, setActiveSec] = useState(0);
-  const [showSidebar, setShowSidebar] = useState(false);
+  const { activeSec, setActiveSec, showSidebar, setShowSidebar } = useLessonNavigation(modulo);
   const [completedSections, setCompletedSections] = useState(new Set([0]));
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const handleSectionClick = (i) => {
     setActiveSec(i);
@@ -4861,15 +4906,12 @@ function LessonSintaxe({ modulo, area, onHome, onUpdateProgress, onNextLesson })
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      <button onClick={() => setShowSidebar(!showSidebar)} style={{ position: "fixed", bottom: 20, right: 20, zIndex: 300, width: 50, height: 50, borderRadius: "50%", background: "#C0392B", color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)", display: "none", alignItems: "center", justifyContent: "center", fontSize: 20, cursor: "pointer" }} className="mobile-sidebar-toggle">
-        {showSidebar ? "×" : "☰"}
-      </button>
-
-      <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.06)", padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
+      <LessonMenuToggle area={area} showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+      <aside id={`aura-lesson-sidebar-${area.slug}`} aria-label="Sumário da aula" className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.06)", padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
         <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {syntaxSectionsNames.map((s, i) => (
-            <button key={i} onClick={() => handleSectionClick(i)}
+            <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => handleSectionClick(i)}
               style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? "#C0392B15" : "transparent", border: `1px solid ${activeSec === i ? "#C0392B30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
               <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? "#C0392B30" : "#222", border: `1px solid ${activeSec === i ? "#C0392B50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? "#C0392B" : "#444" }}>{i + 1}</span>
               {s}
@@ -4948,7 +4990,7 @@ function SecOrtografiaQuiz() {
                   const cor = rev ? (oi === q.correta ? "#22C97A" : oi === resp ? RED : "#aaa") : (resp === oi ? RED : "#aaa");
 
                   return (
-                    <button key={oi} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
+                    <button key={oi} type="button" className="aura-quiz-option" aria-pressed={oi === resp} aria-label={op + (rev ? (oi === q.correta ? " — resposta correta" : oi === resp ? " — resposta incorreta" : "") : "")} disabled={Boolean(rev)} data-answer-state={rev ? (oi === q.correta ? "correct" : oi === resp ? "incorrect" : "idle") : (oi === resp ? "selected" : "idle")} onClick={() => !rev && setRespostas(r => ({ ...r, [q.id]: oi }))}
                       style={{ width: "100%", padding: "10px 12px", background: bg, border: `1px solid ${border}`, borderRadius: 7, color: cor, fontSize: 12, textAlign: "left", cursor: rev ? "default" : "pointer", fontFamily: "inherit", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ width: 20, height: 20, borderRadius: "50%", flexShrink: 0, background: "#F3F4F6", border: `1px solid ${border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 700, color: cor }}>
                         {rev && oi === q.correta ? "✓" : rev && oi === resp && oi !== q.correta ? "✗" : String.fromCharCode(65 + oi)}
@@ -4984,10 +5026,8 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
     "Estudo da Pontuação",
     "Quiz de Fixação"
   ];
-  const [activeSec, setActiveSec] = useState(0);
-  const [showSidebar, setShowSidebar] = useState(false);
+  const { activeSec, setActiveSec, showSidebar, setShowSidebar } = useLessonNavigation(modulo);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const handleSectionClick = (i) => {
     setActiveSec(i);
@@ -5002,25 +5042,12 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      <button
-        onClick={() => setShowSidebar(!showSidebar)}
-        style={{
-          position: "fixed", bottom: 20, right: 20, zIndex: 300,
-          width: 50, height: 50, borderRadius: "50%", background: "#C0392B",
-          color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
-          display: "none", alignItems: "center", justifyContent: "center", fontSize: 20,
-          cursor: "pointer"
-        }}
-        className="mobile-sidebar-toggle"
-      >
-        {showSidebar ? "×" : "☰"}
-      </button>
-
-      <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.06)", padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
+      <LessonMenuToggle area={area} showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+      <aside id={`aura-lesson-sidebar-${area.slug}`} aria-label="Sumário da aula" className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{ width: 210, flexShrink: 0, borderRight: "1px solid rgba(255,255,255,0.06)", padding: "20px 14px", position: "sticky", top: 52, height: "calc(100vh - 52px)", overflowY: "auto" }}>
         <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", color: "#4B5563", marginBottom: 10 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
-            <button key={i} onClick={() => handleSectionClick(i)}
+            <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => handleSectionClick(i)}
               style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? "#C0392B15" : "transparent", border: `1px solid ${activeSec === i ? "#C0392B30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
               <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? "#C0392B30" : "#222", border: `1px solid ${activeSec === i ? "#C0392B50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? "#C0392B" : "#444" }}>{i + 1}</span>
               {s}
@@ -5063,30 +5090,13 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
     "Quiz de Fixação",
     "Resumo e Mapa Mental"
   ];
-  const [activeSec, setActiveSec] = useState(0);
-  const [showSidebar, setShowSidebar] = useState(false);
+  const { activeSec, setActiveSec, showSidebar, setShowSidebar } = useLessonNavigation(modulo);
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="lesson-container" style={{ display: "flex", flex: 1, minHeight: 0 }}>
-      {/* SIDEBAR TÖGGLE MOBILE */}
-      <button
-        onClick={() => setShowSidebar(!showSidebar)}
-        style={{
-          position: "fixed", bottom: 20, right: 20, zIndex: 300,
-          width: 50, height: 50, borderRadius: "50%", background: "#C0392B",
-          color: "#111827", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
-          display: "none", alignItems: "center", justifyContent: "center", fontSize: 20,
-          cursor: "pointer"
-        }}
-        className="mobile-sidebar-toggle"
-      >
-        {showSidebar ? "×" : "☰"}
-      </button>
-
-      {/* SIDEBAR */}
-      <aside className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{
+      <LessonMenuToggle area={area} showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
+      <aside id={`aura-lesson-sidebar-${area.slug}`} aria-label="Sumário da aula" className={`lesson-sidebar ${showSidebar ? "open" : ""}`} style={{
         width: 220, flexShrink: 0,
         borderRight: `1px solid rgba(16,185,129,0.08)`,
         padding: "24px 16px",
@@ -5096,7 +5106,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
         <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", color: ACCENT, marginBottom: 14 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
           {sections.map((s, i) => (
-            <button key={i} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-int-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+            <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-int-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
               style={{
                 width: "100%", padding: "8px 10px", borderRadius: 8,
                 background: activeSec === i ? `${ACCENT}12` : "transparent",
@@ -7318,8 +7328,8 @@ export default function App() {
     setUser({ name: "Estudante", avatar: userProfile });
   };
 
-  const onHome = () => { setPage("home"); window.scrollTo(0, 0); };
-  const openLesson = (ctx) => { setLessonCtx(ctx); setPage("aula"); window.scrollTo(0, 0); };
+  const onHome = () => { setSearchQuery(""); setPage("home"); window.scrollTo(0, 0); };
+  const openLesson = (ctx) => { setSearchQuery(""); setLessonCtx(ctx); setPage("aula"); window.scrollTo(0, 0); };
   const onProfile = () => { setPage("profile"); window.scrollTo(0, 0); };
   const onCorretorTopado = () => { setPage("corretor"); window.scrollTo(0, 0); };
   const onEdital = () => { setPage("edital"); window.scrollTo(0, 0); };
@@ -7397,8 +7407,8 @@ export default function App() {
         <GlobalNav
           page={page}
           onHome={onHome}
-          onPomodoro={() => setPage("pomodoro")}
-          onFlashcards={() => setPage("flashcards")}
+          onPomodoro={() => { setPage("pomodoro"); window.scrollTo(0, 0); }}
+          onFlashcards={() => { setPage("flashcards"); window.scrollTo(0, 0); }}
           onCorretorTopado={onCorretorTopado}
           onEdital={onEdital}
           onTreino={onTreino}
@@ -7443,10 +7453,10 @@ export default function App() {
                   { label: "Rotina IA", icon: Calendar, key: "rotina", isLocked: userPlan === 'basico' && !isAdmin },
                 ].map(item => {
                   const active = page === item.key || (item.key === "aula" && page === "home");
-                  const onClick = item.onClick || (() => setPage(item.key));
+                  const onClick = item.onClick || (() => { setPage(item.key); window.scrollTo(0, 0); });
                   
                   return (
-                    <button key={item.key} onClick={onClick} style={{
+                    <button type="button" key={item.key} aria-current={active ? "page" : undefined} aria-label={item.isLocked ? `${item.label} — Plano Completo` : item.label} onClick={onClick} style={{
                       display: "flex", alignItems: "center", gap: 7,
                       padding: "6px 14px", height: 38,
                       borderRadius: 10,
@@ -7471,9 +7481,10 @@ export default function App() {
                 })}
                 </div>
               </div>
-              {page === "home" && <HomePage onOpenLesson={openLesson} searchQuery={searchQuery} catalog={catalog} streak={streak} session={session} onRanking={onRanking} onTreino={onTreino} onSimulado={onSimulado} userPlan={userPlan} isAdmin={isAdmin} onUpgrade={() => setPage("plans")} />}
+              {page === "home" && <HomePage onOpenLesson={openLesson} searchQuery={searchQuery} onSearch={setSearchQuery} catalog={catalog} streak={streak} session={session} onRanking={onRanking} onTreino={onTreino} onSimulado={onSimulado} userPlan={userPlan} isAdmin={isAdmin} onUpgrade={() => setPage("plans")} />}
               {page === "aula" && lessonCtx && (
                 <LessonPage
+                  key={lessonCtx.modulo.slug}
                   modulo={catalog.areas.flatMap(a => a.modulos).find(m => m.slug === lessonCtx.modulo.slug)}
                   area={lessonCtx.area}
                   onHome={onHome}
@@ -7484,15 +7495,15 @@ export default function App() {
               )}
               {page === "pomodoro" && <PomodoroTool session={session} focoState={focoGlobalState} />}
               {page === "flashcards" && <FlashcardsTool catalog={catalog} />}
-              {page === "corretor" && (userPlan === 'completo' || isAdmin ? <CorretorTopadoPage /> : <LockedFeatureView featureName="IA Corretora" onUpgrade={() => { setPage("home"); setTimeout(() => document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' }), 100); }} />)}
+              {page === "corretor" && (userPlan === 'completo' || isAdmin ? <CorretorTopadoPage /> : <LockedFeatureView featureName="IA Corretora" onUpgrade={() => { setPage("plans"); window.scrollTo(0, 0); }} />)}
               {page === "profile" && <ProfilePage user={user} onUpdateUser={setUser} onHome={onHome} onUpgrade={() => setPage("plans")} session={session} userPlan={userPlan} />}
               {page === "edital" && <EditalMapeado onHome={onHome} catalog={catalog} />}
               {page === "plans" && <SalesPage session={session} userPlan={userPlan} isActive={isActive} onAccessDashboard={() => setPage("home")} />}
-              {page === "treino" && (userPlan === 'completo' || isAdmin ? <TreinoDiario catalog={catalog} onHome={onHome} streak={streak} onUpdateStreak={() => setStreak(updateStreak())} session={session} /> : <LockedFeatureView featureName="Banco de Questões" onUpgrade={() => { setPage("home"); setTimeout(() => document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' }), 100); }} />)}
+              {page === "treino" && (userPlan === 'completo' || isAdmin ? <TreinoDiario catalog={catalog} onHome={onHome} streak={streak} onUpdateStreak={() => setStreak(updateStreak())} session={session} /> : <LockedFeatureView featureName="Banco de Questões" onUpgrade={() => { setPage("plans"); window.scrollTo(0, 0); }} />)}
               {page === "admin" && isAdmin && <AdminPanel session={session} onHome={onHome} />}
               {page === "ranking" && <RankingPage session={session} onHome={onHome} />}
-              {page === "simulado" && (userPlan === 'completo' || isAdmin ? <SimuladoIAPage session={session} onOpenLesson={openLesson} catalog={catalog} /> : <LockedFeatureView featureName="Simulados" onUpgrade={() => { setPage("home"); setTimeout(() => document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' }), 100); }} />)}
-              {page === "rotina" && (userPlan === 'completo' || isAdmin ? <RotinaDiaria session={session} /> : <LockedFeatureView featureName="Rotina IA" onUpgrade={() => { setPage("home"); setTimeout(() => document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' }), 100); }} />)}
+              {page === "simulado" && (userPlan === 'completo' || isAdmin ? <SimuladoIAPage session={session} onOpenLesson={openLesson} catalog={catalog} /> : <LockedFeatureView featureName="Simulados" onUpgrade={() => { setPage("plans"); window.scrollTo(0, 0); }} />)}
+              {page === "rotina" && (userPlan === 'completo' || isAdmin ? <RotinaDiaria session={session} /> : <LockedFeatureView featureName="Rotina IA" onUpgrade={() => { setPage("plans"); window.scrollTo(0, 0); }} />)}
             </>
           )}
         </div>
