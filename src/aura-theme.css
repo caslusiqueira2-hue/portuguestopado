@@ -1,0 +1,199 @@
+/* AURA visual system — shared surfaces, editorial colors and accessibility.
+   Styles are opt-in through semantic classes, not inferred from inline colors. */
+:root {
+  --aura-ink: #111827;
+  --aura-muted: #4B5563;
+  --aura-canvas: #FAF8F3;
+  --aura-paper: #FFFFFF;
+  --aura-mint: #00E599;
+  --aura-mint-soft: #D1FAE5;
+  --aura-yellow: #FEF08A;
+  --aura-violet: #E9D5FF;
+  --aura-sky: #BAE6FD;
+  --aura-coral: #FECACA;
+  --aura-border: 2.5px solid var(--aura-ink);
+  --aura-shadow: 4px 4px 0 var(--aura-ink);
+}
+
+.aura-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--aura-paper) !important;
+  color: var(--aura-ink);
+  border: var(--aura-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--aura-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.aura-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  min-height: 44px;
+  border: 2px solid var(--aura-ink) !important;
+  border-radius: 10px;
+  background: var(--aura-paper) !important;
+  color: var(--aura-ink) !important;
+  box-shadow: 3px 3px 0 var(--aura-ink) !important;
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  touch-action: manipulation;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.aura-action--mint { background: var(--aura-mint) !important; }
+.aura-action--compact { min-height: 40px; padding: 8px 12px; font-size: 12px; }
+.aura-action:focus-visible { outline: 3px solid #047857; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .aura-action:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--aura-ink) !important; }
+}
+.aura-action:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--aura-ink) !important; }
+.aura-action:disabled { color: #4B5563 !important; background: #E5E7EB !important; box-shadow: none !important; cursor: not-allowed; }
+
+.aura-icon-tile {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--aura-ink);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 var(--aura-ink);
+  background: var(--aura-mint-soft);
+  color: var(--aura-ink);
+  font-size: 23px;
+}
+.aura-icon-tile--yellow { background: var(--aura-yellow); }
+.aura-area-mark {
+  width: 54px; height: 54px; padding: 6px;
+  display: grid; place-items: center; flex-shrink: 0;
+  border: 2px solid var(--aura-ink); border-radius: 13px;
+  box-shadow: 2px 2px 0 var(--aura-ink); color: var(--aura-ink);
+}
+.aura-area-mark > span {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 1.5px solid var(--aura-ink); border-radius: 8px;
+}
+
+/* Ranking cards and full leaderboard – the same row, colors and typography. */
+.aura-ranking-card { padding: clamp(14px, 3vw, 24px); width: 100%; }
+.aura-ranking-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.aura-ranking-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.aura-ranking-heading h3, .aura-ranking-card > h3 { font-size: 17px; font-weight: 900; letter-spacing: -.035em; color: var(--aura-ink); margin: 0; }
+.aura-ranking-card > h3 { margin-bottom: 16px; }
+.aura-ranking-heading p { color: var(--aura-muted); font-size: 12px; margin: 3px 0 0; }
+.aura-rank-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.aura-rank-row {
+  display: grid; grid-template-columns: 33px 38px minmax(0, 1fr) auto;
+  align-items: center; gap: 10px; min-width: 0; padding: 10px 12px;
+  background: var(--aura-canvas); border: 1.5px solid #CBD5E1; border-radius: 12px; color: var(--aura-ink);
+}
+.aura-rank-row--me { background: var(--aura-mint-soft); border: 2px solid var(--aura-ink); box-shadow: 2px 2px 0 var(--aura-ink); }
+.aura-rank-position { display: grid; place-items: center; height: 33px; border: 1.5px solid var(--aura-ink); border-radius: 8px; background: #FFFFFF; font-size: 12px; font-weight: 900; }
+.aura-rank-row[data-position="1"] .aura-rank-position { background: #FEF08A; }
+.aura-rank-row[data-position="2"] .aura-rank-position { background: #E5E7EB; }
+.aura-rank-row[data-position="3"] .aura-rank-position { background: #FED7AA; }
+.aura-rank-avatar { display: block; width: 38px; height: 38px; border: 1.5px solid var(--aura-ink); border-radius: 10px; object-fit: cover; background: #FFFFFF; }
+.aura-rank-info { min-width: 0; }
+.aura-rank-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 6px; overflow-wrap: anywhere; font-size: 13px; font-weight: 900; letter-spacing: -.015em; line-height: 1.4; color: var(--aura-ink); }
+.aura-rank-you { display: inline-block; flex-shrink: 0; font-size: 9px; font-weight: 900; color: #065F46; border: 1px solid #047857; background: #FFFFFF; border-radius: 5px; padding: 1px 5px; }
+.aura-rank-level { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin-top: 2px; color: var(--aura-muted); font-size: 11px; font-weight: 650; line-height: 1.35; }
+.aura-rank-level-dot { border: 1px solid var(--aura-ink); width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+.aura-rank-lessons { color: var(--aura-muted); }
+.aura-rank-points { text-align: right; display: grid; justify-items: end; gap: 1px; white-space: nowrap; }
+.aura-rank-points strong { color: #047857; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 900; line-height: 1.2; }
+.aura-rank-points span { font-size: 10px; font-weight: 800; color: var(--aura-muted); letter-spacing: .04em; }
+.aura-ranking-empty { color: var(--aura-muted); text-align: center; line-height: 1.6; font-size: 13px; padding: 24px 6px; }
+.aura-ranking-page { width: 100%; max-width: 820px; margin: 0 auto; padding: clamp(20px, 4vw, 44px) clamp(14px, 4vw, 24px) 90px; display: grid; gap: 22px; }
+.aura-ranking-page > .aura-action:first-child { justify-self: start; }
+.aura-ranking-page-header { display: flex; align-items: center; gap: 16px; padding: 8px 2px 12px; }
+.aura-ranking-page-header .aura-icon-tile { width: 56px; height: 56px; }
+.aura-ranking-page-header h1 { font-size: clamp(24px, 5vw, 36px); font-weight: 900; letter-spacing: -.04em; color: var(--aura-ink); line-height: 1.15; }
+.aura-ranking-page-header p { color: var(--aura-muted); font-size: 14px; line-height: 1.5; margin: 4px 0 0; }
+.aura-ranking-summary, .aura-ranking-guide { padding: clamp(16px, 3vw, 24px); }
+.aura-ranking-summary-head { display: flex; align-items: center; gap: 14px; min-width: 0; margin-bottom: 20px; }
+.aura-ranking-summary-name { flex: 1; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.aura-ranking-summary-name > span { color: var(--aura-muted); font-size: 12px; font-weight: 800; }
+.aura-ranking-summary-name strong { color: var(--aura-ink); font-size: clamp(20px, 4vw, 30px); font-weight: 900; letter-spacing: -.03em; }
+.aura-ranking-position { display: grid; justify-items: center; padding: 8px 12px; border: 1.5px solid var(--aura-ink); border-radius: 10px; background: var(--aura-yellow); }
+.aura-ranking-position strong { font-size: 24px; font-weight: 900; }
+.aura-ranking-position span { font-size: 10px; font-weight: 800; }
+.aura-ranking-progress { display: grid; gap: 7px; margin-bottom: 20px; }
+.aura-ranking-progress > div:first-child { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; color: var(--aura-muted); font-size: 11px; font-weight: 700; }
+.aura-meter { height: 10px; border: 1.5px solid var(--aura-ink); border-radius: 999px; background: #E5E7EB; overflow: hidden; }
+.aura-meter > div { height: 100%; background: var(--aura-mint); transition: width .3s ease; }
+.aura-ranking-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.aura-ranking-stat { border: 1.5px solid var(--aura-ink); border-radius: 10px; display: grid; justify-items: center; gap: 5px; padding: 12px 5px; }
+.aura-ranking-stat strong { font-weight: 900; font-size: clamp(17px, 4vw, 24px); }
+.aura-ranking-stat span { font-size: 11px; font-weight: 700; }
+.aura-tone--mint { background: var(--aura-mint-soft); }
+.aura-tone--yellow { background: var(--aura-yellow); }
+.aura-tone--violet { background: var(--aura-violet); }
+.aura-ranking-guide h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 900; margin-bottom: 15px; }
+.aura-ranking-guide-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.aura-ranking-guide-grid > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--aura-canvas); border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; }
+.aura-ranking-guide-grid span { color: var(--aura-muted); font-size: 12px; }
+.aura-ranking-guide-grid strong { color: #047857; white-space: nowrap; font-size: 12px; font-weight: 900; }
+
+/* Internal tools: keep visual language consistent without changing data or layout logic. */
+.aura-home-features > div { background: var(--aura-paper) !important; border: var(--aura-border) !important; border-radius: 16px !important; box-shadow: var(--aura-shadow) !important; }
+.aura-home-features { row-gap: 18px !important; }
+.aura-stats-bar { padding: clamp(16px, 3vw, 24px) !important; }
+.aura-focus-setup { padding: clamp(18px, 4vw, 30px); }
+.aura-flashcard { margin-bottom: 18px; }
+.aura-writing-tool { background-color: var(--aura-canvas); background-image: radial-gradient(#D1D5DB 1px, transparent 1px); background-size: 25px 25px; }
+.aura-writing-tool .corretor-hero { animation: none; }
+.aura-writing-tool .corretor-result-markdown { color: #374151; overflow-x: auto; }
+.aura-writing-tool .corretor-result-markdown td, .aura-writing-tool .corretor-result-markdown th { border: 1px solid #CBD5E1; }
+.aura-writing-tool .corretor-result-markdown th { background: var(--aura-mint-soft); color: var(--aura-ink); }
+.aura-writing-tool .corretor-result-markdown blockquote { background: var(--aura-canvas); color: var(--aura-ink); border-left: 4px solid #047857; }
+.aura-writing-tool .corretor-result-markdown strong { color: var(--aura-ink); }
+.aura-lesson-callout { background: var(--aura-canvas); }
+.aura-admin { width: 100%; color: var(--aura-ink); }
+.aura-admin-card { overflow-wrap: anywhere; }
+.aura-admin button { min-height: 36px; }
+.aura-admin-card > div { min-width: 0; }
+.aura-admin :is(input, select, textarea) { max-width: 100%; }
+.aura-admin .aura-panel { margin-bottom: 3px; }
+[data-aura-view="simulado"] > main { width: 100%; }
+[data-aura-view="flashcards"] .flashcard-immersive { overflow-y: auto; }
+[data-aura-view="flashcards"] .aura-flashcard { padding: clamp(22px, 6vw, 44px) !important; }
+[data-aura-view="pomodoro"] .focus-setup-container { padding-inline: clamp(14px, 4vw, 24px) !important; }
+[data-aura-view="edital"] .edital-page { width: 100%; max-width: 900px; }
+.main-content-area .aura-catalog-search input { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.main-content-area .aura-catalog-search input:focus { background: transparent !important; box-shadow: none !important; }
+.main-content-area :is(input,textarea)::placeholder { color: #64748B; opacity: 1; }
+
+@media (max-width: 768px) {
+  .aura-ranking-page { gap: 18px; }
+  .aura-ranking-guide-grid { grid-template-columns: minmax(0,1fr); }
+  .aura-stats-bar { grid-template-columns: 1fr !important; gap: 13px !important; }
+  .aura-stats-bar > div { padding: 6px 0 !important; border-left: none !important; }
+  .aura-stats-bar > div + div { border-top: 1px solid #D1D5DB; padding-top: 12px !important; }
+  .aura-action--compact { min-height: 44px; }
+  .aura-admin { padding-inline: 14px !important; }
+  .aura-admin button { min-height: 44px; }
+  .aura-admin-panel, .aura-admin-card { padding: 14px !important; }
+  .aura-flashcard { min-height: 220px !important; }
+}
+@media (max-width: 420px) {
+  .aura-rank-row { grid-template-columns: 26px 30px minmax(0,1fr) auto; gap: 7px; padding: 9px 8px; }
+  .aura-rank-position { height: 28px; font-size: 10px; }
+  .aura-rank-avatar { width: 30px; height: 30px; }
+  .aura-rank-name { font-size: 12px; }
+  .aura-rank-level { font-size: 10px; }
+  .aura-rank-points strong { font-size: 14px; }
+  .aura-rank-you { font-size: 8px; }
+  .aura-ranking-header { gap: 9px; }
+  .aura-ranking-heading { gap: 9px; }
+  .aura-ranking-heading .aura-icon-tile { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-action, .aura-meter > div { transition: none !important; transform: none !important; }
+}

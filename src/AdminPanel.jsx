@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { supabase } from "./integrations/supabase/client.ts";
-import { Users, Key, UserCheck, UserX, Copy, Plus, Trash2, Search, BarChart3, ArrowLeft, RefreshCw, CheckCircle, XCircle, Clock, MessageSquare, Mail, Eye, EyeOff, Edit3, Save, X, Calendar, Zap } from "lucide-react";
+import { Users, Key, UserCheck, UserX, Copy, Plus, Trash2, Search, BarChart3, ArrowLeft, RefreshCw, CheckCircle, XCircle, Clock, MessageSquare, Mail, Eye, EyeOff, Edit3, Save, X, Calendar, Zap, CreditCard } from "lucide-react";
 
-const BG = "#09090b";
-const CARD_BG = "#18181b";
-const ACCENT = "#10B981";
+const BG = "#FAF8F3";
+const CARD_BG = "#FFFFFF";
+const ACCENT = "#047857";
 const RED = "#C0392B";
-const BORDER = "rgba(255,255,255,0.06)";
+const BORDER = "#111827";
 
 function generateCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -152,11 +152,11 @@ export default function AdminPanel({ session, onHome }) {
   const isExpired = (expiresAt) => expiresAt && new Date(expiresAt) < new Date();
 
   const inputStyle = {
-    background: "#111",
-    border: "1px solid rgba(255,255,255,0.1)",
+    background: "#FFFFFF",
+    border: "1px solid #CBD5E1",
     borderRadius: 8,
     padding: "10px 14px",
-    color: "#fff",
+    color: "#111827",
     fontSize: 13,
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     outline: "none",
@@ -168,9 +168,9 @@ export default function AdminPanel({ session, onHome }) {
       style={{
         display: "flex", alignItems: "center", gap: 8,
         padding: "10px 20px", borderRadius: 10,
-        background: tab === key ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.03)",
-        border: `1px solid ${tab === key ? "rgba(16,185,129,0.3)" : BORDER}`,
-        color: tab === key ? ACCENT : "#888",
+        background: tab === key ? "#00E599" : "#FFFFFF",
+        border: "2px solid #111827", boxShadow: tab === key ? "3px 3px 0 #111827" : "none",
+        color: "#111827",
         fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
         transition: "all 0.2s",
       }}
@@ -181,16 +181,16 @@ export default function AdminPanel({ session, onHome }) {
   );
 
   return (
-    <div style={{ maxWidth: 1000, margin: "0 auto", padding: "32px 24px 100px", fontFamily: "'Plus Jakarta Sans', sans-serif", animation: "slideIn 0.3s ease" }}>
+    <div className="aura-admin" style={{ maxWidth: 1000, margin: "0 auto", padding: "32px 24px 100px", fontFamily: "'Plus Jakarta Sans', sans-serif", animation: "slideIn 0.3s ease" }}>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
         <div>
           <button onClick={onHome} style={{ background: "none", border: "none", color: "#555", fontSize: 13, cursor: "pointer", fontFamily: "inherit", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
             <ArrowLeft size={14} /> Voltar
           </button>
-          <h1 style={{ fontSize: 28, fontWeight: 900, color: "#fff", margin: 0 }}>Painel do Administrador</h1>
+          <h1 style={{ fontSize: 28, fontWeight: 900, color: "#111827", margin: 0 }}>Painel do Administrador</h1>
         </div>
-        <button onClick={() => { loadStudents(); loadCodes(); loadMessages(); }} style={{ background: "rgba(255,255,255,0.05)", border: `1px solid ${BORDER}`, borderRadius: 8, padding: "8px 16px", color: "#888", fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={() => { loadStudents(); loadCodes(); loadMessages(); }} style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8, padding: "8px 16px", color: "#4B5563", fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           <RefreshCw size={14} /> Atualizar
         </button>
       </div>
@@ -199,16 +199,16 @@ export default function AdminPanel({ session, onHome }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16, marginBottom: 32 }}>
         {[
           { label: "Total de Alunos", value: students.length, icon: <Users size={18} color={ACCENT} />, color: ACCENT },
-          { label: "Alunos Ativos", value: activeCount, icon: <UserCheck size={18} color="#22c55e" />, color: "#22c55e" },
-          { label: "Alunos Inativos", value: students.length - activeCount, icon: <UserX size={18} color="#ef4444" />, color: "#ef4444" },
-          { label: "Códigos Disponíveis", value: unusedCodes, icon: <Key size={18} color="#f59e0b" />, color: "#f59e0b" },
+          { label: "Alunos Ativos", value: activeCount, icon: <UserCheck size={18} color="#22c55e" />, color: "#047857" },
+          { label: "Alunos Inativos", value: students.length - activeCount, icon: <UserX size={18} color="#ef4444" />, color: "#B91C1C" },
+          { label: "Códigos Disponíveis", value: unusedCodes, icon: <Key size={18} color="#f59e0b" />, color: "#92400E" },
         ].map(s => (
-          <div key={s.label} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "20px", display: "flex", alignItems: "center", gap: 16 }}>
+          <div key={s.label} className="aura-panel aura-admin-card" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: "20px", display: "flex", alignItems: "center", gap: 16 }}>
             <div style={{ width: 40, height: 40, borderRadius: 10, background: `${s.color}15`, border: `1px solid ${s.color}25`, display: "flex", alignItems: "center", justifyContent: "center" }}>
               {s.icon}
             </div>
             <div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: "#fff" }}>{s.value}</div>
+              <div style={{ fontSize: 24, fontWeight: 900, color: "#111827" }}>{s.value}</div>
               <div style={{ fontSize: 11, fontWeight: 600, color: "#555", textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.label}</div>
             </div>
           </div>
@@ -228,7 +228,7 @@ export default function AdminPanel({ session, onHome }) {
         <div>
 
           <div style={{ marginBottom: 20 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#111", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 8, padding: "0 14px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, background: "#FFFFFF", border: "1px solid #CBD5E1", borderRadius: 8, padding: "0 14px" }}>
               <Search size={14} color="#555" />
               <input
                 value={search} onChange={e => setSearch(e.target.value)}
@@ -254,7 +254,7 @@ export default function AdminPanel({ session, onHome }) {
                 const isEditingThis = editingXp === student.user_id;
 
                 return (
-                  <div key={student.user_id} style={{
+                  <div key={student.user_id} className="aura-panel aura-admin-card" style={{
                     background: CARD_BG,
                     border: `1px solid ${expired ? "rgba(239,68,68,0.3)" : student.is_active ? "rgba(16,185,129,0.15)" : "rgba(239,68,68,0.15)"}`,
                     borderRadius: 12,
@@ -264,7 +264,7 @@ export default function AdminPanel({ session, onHome }) {
                       {/* Avatar */}
                       <div style={{
                         width: 40, height: 40, borderRadius: 8,
-                        background: student.is_active ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.05)",
+                        background: student.is_active ? "rgba(16,185,129,0.15)" : "#F3F4F6",
                         display: "flex", alignItems: "center", justifyContent: "center",
                         border: `1px solid ${student.is_active ? "rgba(16,185,129,0.3)" : BORDER}`,
                         flexShrink: 0,
@@ -278,7 +278,7 @@ export default function AdminPanel({ session, onHome }) {
 
                       {/* Info */}
                       <div style={{ flex: 1, minWidth: 150 }}>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>{student.display_name || "Sem nome"}</div>
+                        <div style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{student.display_name || "Sem nome"}</div>
                         <div style={{ fontSize: 11, color: "#555", marginTop: 2 }}>
                           {student.user_id}
                         </div>
@@ -292,7 +292,7 @@ export default function AdminPanel({ session, onHome }) {
                         </div>
                         <div style={{ width: 1, height: 28, background: BORDER }} />
                         <div style={{ textAlign: "center" }}>
-                          <div style={{ fontSize: 16, fontWeight: 800, color: "#f59e0b" }}>{avgProgress}%</div>
+                          <div style={{ fontSize: 16, fontWeight: 800, color: "#92400E" }}>{avgProgress}%</div>
                           <div style={{ fontSize: 10, color: "#555", textTransform: "uppercase" }}>Progresso</div>
                         </div>
                       </div>
@@ -313,20 +313,20 @@ export default function AdminPanel({ session, onHome }) {
                             <button onClick={() => saveXp(student.user_id)} style={{ background: "rgba(16,185,129,0.15)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: 6, cursor: "pointer", color: ACCENT, display: "flex" }}>
                               <Save size={12} />
                             </button>
-                            <button onClick={() => { setEditingXp(null); setXpValue(""); }} style={{ background: "rgba(255,255,255,0.05)", border: `1px solid ${BORDER}`, borderRadius: 6, padding: 6, cursor: "pointer", color: "#888", display: "flex" }}>
+                            <button onClick={() => { setEditingXp(null); setXpValue(""); }} style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 6, padding: 6, cursor: "pointer", color: "#4B5563", display: "flex" }}>
                               <X size={12} />
                             </button>
                           </>
                         ) : (
                           <>
                             <div style={{ textAlign: "center" }}>
-                              <div style={{ fontSize: 16, fontWeight: 800, color: "#a78bfa" }}>{xp?.total_xp || 0}</div>
+                              <div style={{ fontSize: 16, fontWeight: 800, color: "#6D28D9" }}>{xp?.total_xp || 0}</div>
                               <div style={{ fontSize: 10, color: "#555", textTransform: "uppercase" }}>XP</div>
                             </div>
                             <button
                               onClick={() => { setEditingXp(student.user_id); setXpValue(String(xp?.total_xp || 0)); }}
                               title="Editar XP"
-                              style={{ background: "rgba(167,139,250,0.1)", border: "1px solid rgba(167,139,250,0.2)", borderRadius: 6, padding: 6, cursor: "pointer", color: "#a78bfa", display: "flex" }}
+                              style={{ background: "rgba(167,139,250,0.1)", border: "1px solid rgba(167,139,250,0.2)", borderRadius: 6, padding: 6, cursor: "pointer", color: "#6D28D9", display: "flex" }}
                             >
                               <Edit3 size={12} />
                             </button>
@@ -338,7 +338,7 @@ export default function AdminPanel({ session, onHome }) {
                       <div style={{
                         padding: "4px 12px", borderRadius: 20, fontSize: 11, fontWeight: 700,
                         background: expired ? "rgba(239,68,68,0.1)" : student.is_active ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)",
-                        color: expired ? "#ef4444" : student.is_active ? ACCENT : "#ef4444",
+                        color: expired ? "#B91C1C" : student.is_active ? ACCENT : "#B91C1C",
                         border: `1px solid ${expired ? "rgba(239,68,68,0.2)" : student.is_active ? "rgba(16,185,129,0.2)" : "rgba(239,68,68,0.2)"}`,
                         flexShrink: 0,
                       }}>
@@ -353,7 +353,7 @@ export default function AdminPanel({ session, onHome }) {
                             padding: "8px 14px", borderRadius: 8, fontSize: 12, fontWeight: 700,
                             background: student.is_active ? "rgba(239,68,68,0.1)" : "rgba(16,185,129,0.1)",
                             border: `1px solid ${student.is_active ? "rgba(239,68,68,0.2)" : "rgba(16,185,129,0.2)"}`,
-                            color: student.is_active ? "#ef4444" : ACCENT,
+                            color: student.is_active ? "#B91C1C" : ACCENT,
                             cursor: "pointer", fontFamily: "inherit",
                             display: "flex", alignItems: "center", gap: 6,
                             transition: "all 0.2s", flexShrink: 0,
@@ -369,7 +369,7 @@ export default function AdminPanel({ session, onHome }) {
                               padding: "8px 10px", borderRadius: 8,
                               background: "rgba(239,68,68,0.05)",
                               border: "1px solid rgba(239,68,68,0.15)",
-                              color: "#ef4444", cursor: "pointer",
+                              color: "#B91C1C", cursor: "pointer",
                               display: "flex", alignItems: "center",
                               fontFamily: "inherit",
                             }}
@@ -391,21 +391,21 @@ export default function AdminPanel({ session, onHome }) {
       {tab === "codes" && (
         <div>
           {/* Info banner */}
-          <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, padding: "12px 16px", marginBottom: 16, fontSize: 12, color: "#f59e0b", display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, padding: "12px 16px", marginBottom: 16, fontSize: 12, color: "#92400E", display: "flex", alignItems: "center", gap: 8 }}>
             <Calendar size={14} />
             Cada código ativado concede ao aluno <strong>1 ano de acesso</strong> à plataforma.
           </div>
 
           {/* Generate Section — Regular */}
-          <div style={{
-            background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12,
+          <div className="aura-panel" style={{
+            background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12,
             padding: 24, marginBottom: 16,
           }}>
-            <div style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 4 }}>Gerar Códigos Regulares</div>
-            <div style={{ fontSize: 11, color: "#555", marginBottom: 16 }}>Acesso padrão de <strong style={{ color: "#888" }}>1 ano</strong></div>
+            <div style={{ fontSize: 14, fontWeight: 800, color: "#111827", marginBottom: 4 }}>Gerar Códigos Regulares</div>
+            <div style={{ fontSize: 11, color: "#555", marginBottom: 16 }}>Acesso padrão de <strong style={{ color: "#4B5563" }}>1 ano</strong></div>
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 13, color: "#888" }}>Quantidade:</span>
+                <span style={{ fontSize: 13, color: "#4B5563" }}>Quantidade:</span>
                 <select
                   value={codeCount}
                   onChange={e => setCodeCount(Number(e.target.value))}
@@ -419,12 +419,12 @@ export default function AdminPanel({ session, onHome }) {
                 disabled={generating}
                 style={{
                   padding: "10px 24px", borderRadius: 10,
-                  background: `linear-gradient(135deg, ${ACCENT}, #059669)`,
-                  border: "none", color: "#fff", fontWeight: 700, fontSize: 13,
+                  background: "#00E599",
+                  border: "2px solid #111827", color: "#111827", fontWeight: 700, fontSize: 13,
                   cursor: generating ? "wait" : "pointer", fontFamily: "inherit",
                   opacity: generating ? 0.7 : 1,
                   display: "flex", alignItems: "center", gap: 8,
-                  boxShadow: "0 4px 16px rgba(16,185,129,0.2)",
+                  boxShadow: "3px 3px 0 #111827",
                 }}
               >
                 <Plus size={14} />
@@ -434,17 +434,17 @@ export default function AdminPanel({ session, onHome }) {
           </div>
 
           {/* Generate Section — Trial/Test */}
-          <div style={{
+          <div className="aura-panel" style={{
             background: CARD_BG, border: `1px solid rgba(245,158,11,0.2)`, borderRadius: 12,
             padding: 24, marginBottom: 24,
           }}>
-            <div style={{ fontSize: 14, fontWeight: 800, color: "#f59e0b", marginBottom: 4, display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ fontSize: 14, fontWeight: 800, color: "#92400E", marginBottom: 4, display: "flex", alignItems: "center", gap: 8 }}>
               <Clock size={16} /> Gerar Códigos de Teste
             </div>
             <div style={{ fontSize: 11, color: "#555", marginBottom: 16 }}>Acesso temporário com duração personalizada</div>
             <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 13, color: "#888" }}>Quantidade:</span>
+                <span style={{ fontSize: 13, color: "#4B5563" }}>Quantidade:</span>
                 <select
                   value={codeCount}
                   onChange={e => setCodeCount(Number(e.target.value))}
@@ -454,7 +454,7 @@ export default function AdminPanel({ session, onHome }) {
                 </select>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ fontSize: 13, color: "#888" }}>Duração:</span>
+                <span style={{ fontSize: 13, color: "#4B5563" }}>Duração:</span>
                 <select
                   value={trialDays}
                   onChange={e => setTrialDays(e.target.value)}
@@ -476,12 +476,12 @@ export default function AdminPanel({ session, onHome }) {
                 disabled={generating || !trialDays}
                 style={{
                   padding: "10px 24px", borderRadius: 10,
-                  background: trialDays ? `linear-gradient(135deg, #f59e0b, #d97706)` : "rgba(255,255,255,0.05)",
+                  background: trialDays ? "#FEF08A" : "#F3F4F6",
                   border: "none", color: trialDays ? "#fff" : "#555", fontWeight: 700, fontSize: 13,
                   cursor: generating || !trialDays ? "not-allowed" : "pointer", fontFamily: "inherit",
                   opacity: generating ? 0.7 : 1,
                   display: "flex", alignItems: "center", gap: 8,
-                  boxShadow: trialDays ? "0 4px 16px rgba(245,158,11,0.2)" : "none",
+                  boxShadow: trialDays ? "3px 3px 0 #111827" : "none",
                 }}
               >
                 <Plus size={14} />
@@ -495,14 +495,14 @@ export default function AdminPanel({ session, onHome }) {
             {codes.length === 0 ? (
               <div style={{ textAlign: "center", padding: 60, color: "#555" }}>Nenhum código gerado ainda</div>
             ) : codes.map(code => (
-              <div key={code.id} style={{
-                background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10,
+              <div key={code.id} className="aura-panel aura-admin-card" style={{
+                background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10,
                 padding: "14px 20px",
                 display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap",
               }}>
                 <div style={{
                   fontFamily: "monospace", fontSize: 16, fontWeight: 700,
-                  color: code.is_used ? "#555" : "#fff",
+                  color: code.is_used ? "#555" : "#111827",
                   letterSpacing: "0.05em",
                   textDecoration: code.is_used ? "line-through" : "none",
                   flex: 1, minWidth: 120,
@@ -514,7 +514,7 @@ export default function AdminPanel({ session, onHome }) {
                 {code.trial_days && (
                   <div style={{
                     padding: "4px 10px", borderRadius: 20, fontSize: 10, fontWeight: 700,
-                    background: "rgba(245,158,11,0.1)", color: "#f59e0b",
+                    background: "rgba(245,158,11,0.1)", color: "#92400E",
                     border: "1px solid rgba(245,158,11,0.2)",
                     display: "flex", alignItems: "center", gap: 4,
                   }}>
@@ -544,7 +544,7 @@ export default function AdminPanel({ session, onHome }) {
                       onClick={() => copyCode(code.code)}
                       style={{
                         padding: "6px 12px", borderRadius: 6, fontSize: 11, fontWeight: 600,
-                        background: copiedCode === code.code ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.05)",
+                        background: copiedCode === code.code ? "rgba(16,185,129,0.15)" : "#F3F4F6",
                         border: `1px solid ${copiedCode === code.code ? "rgba(16,185,129,0.3)" : BORDER}`,
                         color: copiedCode === code.code ? ACCENT : "#888",
                         cursor: "pointer", fontFamily: "inherit",
@@ -560,7 +560,7 @@ export default function AdminPanel({ session, onHome }) {
                         padding: "6px 12px", borderRadius: 6,
                         background: "rgba(239,68,68,0.05)",
                         border: "1px solid rgba(239,68,68,0.15)",
-                        color: "#ef4444", cursor: "pointer", fontSize: 11,
+                        color: "#B91C1C", cursor: "pointer", fontSize: 11,
                         display: "flex", alignItems: "center", gap: 4,
                         fontFamily: "inherit",
                       }}
@@ -583,7 +583,7 @@ export default function AdminPanel({ session, onHome }) {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {messages.map(m => (
-                <div key={m.id} style={{
+                <div key={m.id} className="aura-panel aura-admin-card" style={{
                   background: CARD_BG,
                   border: `1px solid ${m.is_read ? BORDER : "rgba(16,185,129,0.2)"}`,
                   borderRadius: 12, padding: "16px 20px",
@@ -591,7 +591,7 @@ export default function AdminPanel({ session, onHome }) {
                 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>{m.user_name || "Estudante"}</div>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{m.user_name || "Estudante"}</div>
                       <div style={{ fontSize: 11, color: "#555" }}>{m.user_email}</div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -603,8 +603,8 @@ export default function AdminPanel({ session, onHome }) {
                         }}
                         title={m.is_read ? "Marcar como não lida" : "Marcar como lida"}
                         style={{
-                          background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`,
-                          borderRadius: 6, padding: "4px 8px", cursor: "pointer", color: "#888",
+                          background: "#F3F4F6", border: `1.5px solid ${BORDER}`,
+                          borderRadius: 6, padding: "4px 8px", cursor: "pointer", color: "#4B5563",
                           display: "flex", alignItems: "center", gap: 4, fontSize: 11, fontFamily: "inherit",
                         }}
                       >
@@ -617,7 +617,7 @@ export default function AdminPanel({ session, onHome }) {
                         }}
                         style={{
                           background: "rgba(239,68,68,0.05)", border: "1px solid rgba(239,68,68,0.15)",
-                          borderRadius: 6, padding: "4px 8px", cursor: "pointer", color: "#ef4444",
+                          borderRadius: 6, padding: "4px 8px", cursor: "pointer", color: "#B91C1C",
                           display: "flex", alignItems: "center", fontFamily: "inherit",
                         }}
                       >
@@ -625,7 +625,7 @@ export default function AdminPanel({ session, onHome }) {
                       </button>
                     </div>
                   </div>
-                  <p style={{ fontSize: 13, color: "#ccc", lineHeight: 1.6, margin: 0, whiteSpace: "pre-wrap" }}>{m.message}</p>
+                  <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, margin: 0, whiteSpace: "pre-wrap" }}>{m.message}</p>
                 </div>
               ))}
             </div>
@@ -638,25 +638,25 @@ export default function AdminPanel({ session, onHome }) {
             <div style={{ textAlign: "center", padding: 60, color: "#555" }}>Nenhum pagamento registrado</div>
           ) : (
             payments.map(p => (
-              <div key={p.id} style={{
+              <div key={p.id} className="aura-panel aura-admin-card" style={{
                 background: CARD_BG, border: `1px solid ${p.status === 'approved' ? 'rgba(16,185,129,0.2)' : BORDER}`,
                 borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap",
               }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: p.status === 'approved' ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.05)', display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${p.status === 'approved' ? 'rgba(16,185,129,0.2)' : BORDER}` }}>
+                <div style={{ width: 40, height: 40, borderRadius: 10, background: p.status === 'approved' ? 'rgba(16,185,129,0.1)' : '#F3F4F6', display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${p.status === 'approved' ? 'rgba(16,185,129,0.2)' : BORDER}` }}>
                   <CreditCard size={18} color={p.status === 'approved' ? ACCENT : "#555"} />
                 </div>
                 <div style={{ flex: 1, minWidth: 200 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>{p.customer_name || "Convidado"}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{p.customer_name || "Convidado"}</div>
                   <div style={{ fontSize: 11, color: "#555", marginTop: 2 }}>{p.customer_email} • {p.plan_type === 'completo' ? 'Plano Completo' : 'Plano Básico'}</div>
                   <div style={{ fontSize: 10, color: "#444", marginTop: 4 }}>ID: {p.external_id}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>R$ {p.amount?.toFixed(2)}</div>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: "#111827" }}>R$ {p.amount?.toFixed(2)}</div>
                 </div>
                 <div style={{
                   padding: "4px 12px", borderRadius: 20, fontSize: 11, fontWeight: 700,
                   background: p.status === 'approved' ? "rgba(16,185,129,0.1)" : "rgba(245,158,11,0.1)",
-                  color: p.status === 'approved' ? ACCENT : "#f59e0b",
+                  color: p.status === 'approved' ? ACCENT : "#92400E",
                   border: `1px solid ${p.status === 'approved' ? "rgba(16,185,129,0.2)" : "rgba(245,158,11,0.2)"}`,
                 }}>
                   {p.status === 'approved' ? "Aprovado" : p.status === 'pending' ? "Pendente" : p.status}

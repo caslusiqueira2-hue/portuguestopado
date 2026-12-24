@@ -137,3 +137,10 @@ export default function LessonCoverCard({ modulo, area, onClick, size }) {
     </button>
   );
 }
+
+/* Area headers reuse the same color and symbol as their individual lessons. */
+export function LessonAreaMark({ slug }) {
+  const theme = AREA_STYLES[slug] || FALLBACK_AREA;
+  const Icon = theme.icon;
+  return <span className="aura-area-mark" aria-hidden="true" style={{ background: theme.paper }}><span style={{ background: theme.accent }}><Icon size={24} strokeWidth={2.5} /></span></span>;
+}

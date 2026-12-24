@@ -12,20 +12,15 @@ import logoBrand from "./assets/logo_main.png";
 import logoTopado from "./assets/logo_main.png";
 import logoTopadoNew from "./assets/logo_main.png";
 import iconTopado from "./assets/icon_topado.png";
-import coverInterpretacao from "./assets/cover_interpretacao.png";
-import coverFonologia from "./assets/cover_fonologia.png";
-import coverClasses from "./assets/cover_classes.png";
-import coverFormacao from "./assets/cover_formacao.png";
-import coverSintaxe from "./assets/cover_sintaxe.png";
-import coverOrtografia from "./assets/cover_ortografia.png";
 import ModuleCard from "./components/LessonCoverCard.jsx";
 import "./responsive.css";
+import "./aura-theme.css";
 
 /* ══════════════════════════════════════════════════
    CONSTANTS
 ══════════════════════════════════════════════════ */
 const ACCENT = "#00E599"; // Neon Mint
-const ACCENT_DARK = "#059669"; // Emerald
+const ACCENT_DARK = "#047857"; // Emerald
 const RED = "#EF4444";
 const BG = "#FAF8F3"; // Warm cream canvas
 const CARD_BG = "#FFFFFF"; // Clean white card
@@ -131,7 +126,7 @@ function AreaIcon({ area, size = 14, color }) {
 const INITIAL_CATALOG = {
   areas: [
     {
-      slug: "interpretacao", emoji: "interpretacao", icon: FileText, coverImage: coverInterpretacao,
+      slug: "interpretacao", emoji: "interpretacao", icon: FileText,
       title: "Interpretação e Análise de Textos",
       descricao: "Leitura, compreensão e análise de textos de diferentes gêneros.",
       modulos: [
@@ -145,7 +140,7 @@ const INITIAL_CATALOG = {
       ],
     },
     {
-      slug: "fonologia", emoji: "fonologia", icon: Volume2, coverImage: coverFonologia,
+      slug: "fonologia", emoji: "fonologia", icon: Volume2,
       title: "Fonologia e Acentuação",
       descricao: "Sons, sílabas e acentuação gráfica.",
       modulos: [
@@ -156,7 +151,7 @@ const INITIAL_CATALOG = {
       ],
     },
     {
-      slug: "formacao", emoji: "formacao", icon: Puzzle, coverImage: coverFormacao,
+      slug: "formacao", emoji: "formacao", icon: Puzzle,
       title: "Formação de Palavras",
       descricao: "Como as palavras são formadas e estruturadas.",
       modulos: [
@@ -170,7 +165,7 @@ const INITIAL_CATALOG = {
       ],
     },
     {
-      slug: "classes", emoji: "classes", icon: BookMarked, coverImage: coverClasses,
+      slug: "classes", emoji: "classes", icon: BookMarked,
       title: "Classes de Palavras",
       descricao: "As 10 classes gramaticais e suas funções.",
       modulos: [
@@ -186,7 +181,7 @@ const INITIAL_CATALOG = {
       ],
     },
     {
-      slug: "sintaxe", emoji: "sintaxe", icon: Network, coverImage: coverSintaxe,
+      slug: "sintaxe", emoji: "sintaxe", icon: Network,
       title: "Sintaxe — Termos da Oração",
       descricao: "Estrutura das orações e relações entre termos.",
       modulos: [
@@ -199,7 +194,7 @@ const INITIAL_CATALOG = {
       ],
     },
     {
-      slug: "ortografia", emoji: "ortografia", icon: PenLine, coverImage: coverOrtografia,
+      slug: "ortografia", emoji: "ortografia", icon: PenLine,
       title: "Crase e Pontuação",
       descricao: "Uso correto da crase e dos sinais de pontuação.",
       modulos: [
@@ -266,21 +261,21 @@ function checkStreakAlive() {
 const STREAK_MEDALS = [
   { days: 7, icon: Award, label: "1 Semana", color: "#CD7F32" },
   { days: 15, icon: Medal, label: "Quinzena", color: "#C0C0C0" },
-  { days: 30, icon: Trophy, label: "1 Mês", color: "#FFD700" },
+  { days: 30, icon: Trophy, label: "1 Mês", color: "#854D0E" },
 ];
 
 /* ── XP & Level System ── */
 const XP_LEVELS = [
-  { level: 1, name: "Iniciante", minXp: 0, color: "#71717a", icon: "📘" },
-  { level: 2, name: "Aprendiz", minXp: 100, color: "#22C97A", icon: "📗" },
-  { level: 3, name: "Estudante", minXp: 250, color: "#4F7CFF", icon: "📙" },
-  { level: 4, name: "Dedicado", minXp: 500, color: "#a78bfa", icon: "⭐" },
-  { level: 5, name: "Avançado", minXp: 1000, color: "#F59E0B", icon: "🔥" },
-  { level: 6, name: "Expert", minXp: 2000, color: "#EC4899", icon: "💎" },
-  { level: 7, name: "Mestre", minXp: 3500, color: "#FF6B4A", icon: "🏆" },
-  { level: 8, name: "Grão-Mestre", minXp: 5500, color: "#FFD700", icon: "👑" },
+  { level: 1, name: "Iniciante", minXp: 0, color: "#4B5563", icon: "📘" },
+  { level: 2, name: "Aprendiz", minXp: 100, color: "#047857", icon: "📗" },
+  { level: 3, name: "Estudante", minXp: 250, color: "#1D4ED8", icon: "📙" },
+  { level: 4, name: "Dedicado", minXp: 500, color: "#6D28D9", icon: "⭐" },
+  { level: 5, name: "Avançado", minXp: 1000, color: "#92400E", icon: "🔥" },
+  { level: 6, name: "Expert", minXp: 2000, color: "#9D174D", icon: "💎" },
+  { level: 7, name: "Mestre", minXp: 3500, color: "#B91C1C", icon: "🏆" },
+  { level: 8, name: "Grão-Mestre", minXp: 5500, color: "#854D0E", icon: "👑" },
   { level: 9, name: "Lenda", minXp: 8000, color: "#FF4500", icon: "🌟" },
-  { level: 10, name: "AURA Máxima", minXp: 12000, color: "#10B981", icon: "⭐" },
+  { level: 10, name: "AURA Máxima", minXp: 12000, color: "#047857", icon: "⭐" },
 ];
 
 function getLevelInfo(level) {
@@ -303,6 +298,31 @@ async function awardXp(userId, amount, source = "other") {
 }
 
 /* ── Ranking Card (Top 5 for Home) ── */
+/* ── Ranking: mesma linguagem editorial em cartão e página completa ── */
+function LeaderboardRow({ student, index, currentUserId, detailed = false }) {
+  const level = getLevelInfo(student.level);
+  const isMe = currentUserId === student.user_id;
+  const position = index + 1;
+  return (
+    <li className={"aura-rank-row" + (isMe ? " aura-rank-row--me" : "")} data-position={position}>
+      <span className="aura-rank-position" aria-label={position + "º lugar"}>{position}º</span>
+      <img className="aura-rank-avatar" src={student.avatar_url || userProfile} alt="" loading="lazy" />
+      <div className="aura-rank-info">
+        <div className="aura-rank-name">{student.display_name || "Estudante"}{isMe && <span className="aura-rank-you">Você</span>}</div>
+        <div className="aura-rank-level">
+          <span className="aura-rank-level-dot" style={{ background: level.color }} aria-hidden="true" />
+          {detailed && "Nv. " + student.level + " · "}{level.name}
+          {detailed && <span className="aura-rank-lessons"> · {student.lessons_completed || 0} aulas</span>}
+        </div>
+      </div>
+      <div className="aura-rank-points">
+        <strong>{(student.total_xp || 0).toLocaleString("pt-BR")}</strong>
+        <span>XP</span>
+      </div>
+    </li>
+  );
+}
+
 function RankingCard({ onOpenRanking, session }) {
   const [leaders, setLeaders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -314,103 +334,30 @@ function RankingCard({ onOpenRanking, session }) {
     });
   }, []);
 
-  const podiumColors = ["#FFD700", "#C0C0C0", "#CD7F32"];
-
   return (
-    <div style={{
-      background: `linear-gradient(135deg, rgba(16,185,129,0.06) 0%, rgba(24,24,27,0.8) 100%)`,
-      backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-      border: "1px solid rgba(16,185,129,0.15)",
-      borderRadius: 20, padding: "24px 24px 16px",
-      boxShadow: "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.03)",
-    }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{
-            width: 36, height: 36, borderRadius: 10,
-            background: "rgba(255,215,0,0.12)", border: "1px solid rgba(255,215,0,0.25)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-          }}>
-            <Crown size={18} strokeWidth={1.5} color="#FFD700" />
-          </div>
+    <section className="aura-panel aura-ranking-card" aria-labelledby="aura-ranking-heading">
+      <header className="aura-ranking-header">
+        <div className="aura-ranking-heading">
+          <span className="aura-icon-tile aura-icon-tile--yellow"><Crown size={24} strokeWidth={2.5} aria-hidden="true" /></span>
           <div>
-            <h3 style={{ fontSize: 15, fontWeight: 800, color: "#fff", margin: 0, letterSpacing: "-0.02em" }}>Ranking</h3>
-            <p style={{ fontSize: 11, color: "#71717a", margin: 0 }}>Top 5 da plataforma</p>
+            <h3 id="aura-ranking-heading">Ranking</h3>
+            <p>Top 5 da plataforma</p>
           </div>
         </div>
-        <button onClick={onOpenRanking} style={{
-          padding: "6px 14px", borderRadius: 8,
-          background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)",
-          color: ACCENT, fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
-          transition: "all 0.2s",
-        }}
-          onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.2)"; }}
-          onMouseLeave={e => { e.currentTarget.style.background = "rgba(16,185,129,0.1)"; }}
-        >
-          Ver tudo →
+        <button type="button" className="aura-action aura-action--compact aura-action--mint" onClick={onOpenRanking}>
+          Ver tudo <ArrowRight size={15} aria-hidden="true" strokeWidth={2.5} />
         </button>
-      </div>
-
+      </header>
       {loading ? (
-        <div style={{ textAlign: "center", padding: "20px 0", color: "#555", fontSize: 13 }}>Carregando...</div>
+        <p className="aura-ranking-empty" role="status">Carregando ranking...</p>
       ) : leaders.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "20px 0", color: "#555", fontSize: 13 }}>
-          Nenhum estudante no ranking ainda. Comece a estudar para aparecer aqui!
-        </div>
+        <p className="aura-ranking-empty">Nenhum estudante no ranking ainda. Comece a estudar para aparecer aqui!</p>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          {leaders.map((u, i) => {
-            const lvl = getLevelInfo(u.level);
-            const isMe = session?.user?.id === u.user_id;
-            return (
-              <div key={u.user_id} style={{
-                display: "flex", alignItems: "center", gap: 12, padding: "10px 12px",
-                borderRadius: 12,
-                background: isMe ? "rgba(16,185,129,0.08)" : "rgba(255,255,255,0.02)",
-                border: isMe ? "1px solid rgba(16,185,129,0.2)" : "1px solid transparent",
-                transition: "all 0.2s",
-              }}>
-                {/* Position */}
-                <div style={{
-                  width: 28, height: 28, borderRadius: 8, flexShrink: 0,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: i < 3 ? 14 : 12, fontWeight: 900,
-                  color: i < 3 ? podiumColors[i] : "#555",
-                  background: i < 3 ? `${podiumColors[i]}15` : "rgba(255,255,255,0.03)",
-                  border: i < 3 ? `1px solid ${podiumColors[i]}30` : "1px solid rgba(255,255,255,0.05)",
-                }}>
-                  {i < 3 ? ["🥇","🥈","🥉"][i] : i + 1}
-                </div>
-
-                {/* Avatar */}
-                <div style={{
-                  width: 32, height: 32, borderRadius: 8, overflow: "hidden", flexShrink: 0,
-                  border: `2px solid ${lvl.color}40`,
-                }}>
-                  <img src={u.avatar_url || userProfile} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="" />
-                </div>
-
-                {/* Name & Level */}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: isMe ? ACCENT : "#fff", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    {u.display_name}{isMe && " (você)"}
-                  </div>
-                  <div style={{ fontSize: 10, color: lvl.color, fontWeight: 700 }}>
-                    {lvl.icon} {lvl.name}
-                  </div>
-                </div>
-
-                {/* XP */}
-                <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 900, color: ACCENT }}>{u.total_xp.toLocaleString()}</div>
-                  <div style={{ fontSize: 9, color: "#555", fontWeight: 600, textTransform: "uppercase" }}>XP</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ol className="aura-rank-list">
+          {leaders.map((student, index) => <LeaderboardRow key={student.user_id} student={student} index={index} currentUserId={session?.user?.id} />)}
+        </ol>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -432,175 +379,53 @@ function RankingPage({ session, onHome }) {
     }
   }, [session]);
 
-  const podiumColors = ["#FFD700", "#C0C0C0", "#CD7F32"];
   const myRank = leaders.findIndex(l => l.user_id === session?.user?.id) + 1;
   const lvl = myXp ? getLevelInfo(myXp.level) : XP_LEVELS[0];
   const nextXp = myXp ? getNextLevelXp(myXp.level) : 100;
   const currentLevelXp = lvl.minXp;
-  const progress = myXp && nextXp ? Math.min(100, ((myXp.total_xp - currentLevelXp) / (nextXp - currentLevelXp)) * 100) : 0;
+  const progress = myXp && nextXp ? Math.min(100, Math.max(0, ((myXp.total_xp - currentLevelXp) / (nextXp - currentLevelXp)) * 100)) : 0;
 
   return (
-    <main style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px 100px" }}>
-      {/* Header */}
-      <div style={{ textAlign: "center", marginBottom: 40 }}>
-        <div style={{ fontSize: 40, marginBottom: 12 }}>🏆</div>
-        <h1 style={{ fontSize: 28, fontWeight: 900, color: "#fff", marginBottom: 8, letterSpacing: "-0.03em" }}>Ranking AURA</h1>
-        <p style={{ fontSize: 14, color: "#71717a" }}>Os alunos mais engajados da plataforma</p>
-      </div>
-
-      {/* My Stats Card */}
+    <main className="aura-ranking-page">
+      <button type="button" className="aura-action aura-action--compact" onClick={onHome}><ChevronLeft size={16} aria-hidden="true" /> Voltar ao início</button>
+      <header className="aura-ranking-page-header">
+        <span className="aura-icon-tile aura-icon-tile--yellow"><Trophy size={28} strokeWidth={2.5} aria-hidden="true" /></span>
+        <div><h1>Ranking AURA</h1><p>Os alunos mais engajados da plataforma</p></div>
+      </header>
       {myXp && (
-        <div style={{
-          background: `linear-gradient(135deg, ${lvl.color}10 0%, rgba(24,24,27,0.8) 100%)`,
-          border: `1px solid ${lvl.color}25`,
-          borderRadius: 20, padding: "24px", marginBottom: 32,
-          boxShadow: `0 8px 32px ${lvl.color}08`,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-            <div style={{ fontSize: 36 }}>{lvl.icon}</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 11, fontWeight: 800, color: lvl.color, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>
-                Nível {myXp.level} · {lvl.name}
-              </div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: "#fff" }}>{myXp.total_xp.toLocaleString()} XP</div>
-            </div>
-            {myRank > 0 && (
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 28, fontWeight: 900, color: myRank <= 3 ? podiumColors[myRank - 1] : ACCENT }}>#{myRank}</div>
-                <div style={{ fontSize: 10, color: "#71717a", fontWeight: 600 }}>POSIÇÃO</div>
-              </div>
-            )}
+        <section className="aura-panel aura-ranking-summary">
+          <div className="aura-ranking-summary-head">
+            <span className="aura-icon-tile" style={{ background: "#D1FAE5" }} aria-hidden="true">{lvl.icon}</span>
+            <div className="aura-ranking-summary-name"><span>Nível {myXp.level} · {lvl.name}</span><strong>{(myXp.total_xp || 0).toLocaleString("pt-BR")} XP</strong></div>
+            {myRank > 0 && <div className="aura-ranking-position"><strong>#{myRank}</strong><span>Posição</span></div>}
           </div>
-
-          {/* Progress bar to next level */}
           {nextXp && (
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, color: "#555", fontWeight: 600, marginBottom: 6 }}>
-                <span>Nível {myXp.level}</span>
-                <span>{myXp.total_xp}/{nextXp} XP</span>
-                <span>Nível {myXp.level + 1}</span>
-              </div>
-              <div style={{ height: 6, borderRadius: 3, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
-                <div style={{
-                  width: `${progress}%`, height: "100%", borderRadius: 3,
-                  background: `linear-gradient(90deg, ${lvl.color}, ${ACCENT})`,
-                  transition: "width 0.6s ease",
-                }} />
-              </div>
+            <div className="aura-ranking-progress">
+              <div><span>Nível {myXp.level}</span><span>{myXp.total_xp}/{nextXp} XP</span><span>Nível {myXp.level + 1}</span></div>
+              <div className="aura-meter" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><div style={{ width: progress + "%" }} /></div>
             </div>
           )}
-
-          {/* Stats */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginTop: 16 }}>
+          <div className="aura-ranking-stats">
             {[
-              { label: "Aulas", value: myXp.lessons_completed, icon: BookOpen, color: ACCENT },
-              { label: "Treinos", value: myXp.training_sessions, icon: Target, color: "#F59E0B" },
-              { label: "Sessões", value: myXp.study_sessions, icon: Timer, color: "#a78bfa" },
-            ].map(s => (
-              <div key={s.label} style={{
-                textAlign: "center", padding: "12px 8px", borderRadius: 12,
-                background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)",
-              }}>
-                <s.icon size={16} strokeWidth={1.5} color={s.color} style={{ marginBottom: 4 }} />
-                <div style={{ fontSize: 18, fontWeight: 900, color: "#fff" }}>{s.value}</div>
-                <div style={{ fontSize: 10, color: "#555", fontWeight: 600 }}>{s.label}</div>
-              </div>
-            ))}
+              { label: "Aulas", value: myXp.lessons_completed, icon: BookOpen, tone: "mint" },
+              { label: "Treinos", value: myXp.training_sessions, icon: Target, tone: "yellow" },
+              { label: "Sessões", value: myXp.study_sessions, icon: Timer, tone: "violet" },
+            ].map(s => <div key={s.label} className={"aura-ranking-stat aura-tone--" + s.tone}><s.icon size={19} strokeWidth={2.5} aria-hidden="true" /><strong>{s.value || 0}</strong><span>{s.label}</span></div>)}
           </div>
-        </div>
+        </section>
       )}
-
-      {/* XP Guide */}
-      <div style={{
-        background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 16, padding: "20px", marginBottom: 32,
-      }}>
-        <h3 style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>
-          <Zap size={16} color={ACCENT} /> Como ganhar XP
-        </h3>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 8 }}>
-          {[
-            { action: "Completar uma aula", xp: "+100 XP", color: ACCENT },
-            { action: "Avançar seção da aula", xp: "+15 XP", color: "#4F7CFF" },
-            { action: "Sessão de treino", xp: "+50 XP", color: "#F59E0B" },
-            { action: "Sessão de estudo (Pomodoro)", xp: "+30 XP", color: "#a78bfa" },
-          ].map(g => (
-            <div key={g.action} style={{
-              display: "flex", alignItems: "center", justifyContent: "space-between",
-              padding: "10px 14px", borderRadius: 10,
-              background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)",
-            }}>
-              <span style={{ fontSize: 12, color: "#999" }}>{g.action}</span>
-              <span style={{ fontSize: 12, fontWeight: 800, color: g.color }}>{g.xp}</span>
-            </div>
-          ))}
+      <section className="aura-panel aura-ranking-guide">
+        <h3><Zap size={18} aria-hidden="true" /> Como ganhar XP</h3>
+        <div className="aura-ranking-guide-grid">
+          {[["Completar uma aula", "+100 XP"], ["Avançar seção da aula", "+15 XP"], ["Sessão de treino", "+50 XP"], ["Sessão de estudo (Pomodoro)", "+30 XP"]].map(([action, xp]) => <div key={action}><span>{action}</span><strong>{xp}</strong></div>)}
         </div>
-      </div>
-
-      {/* Full Leaderboard */}
-      <h3 style={{ fontSize: 16, fontWeight: 800, color: "#fff", marginBottom: 16 }}>Classificação Geral</h3>
-      {loading ? (
-        <div style={{ textAlign: "center", padding: "40px 0", color: "#555", fontSize: 13 }}>Carregando ranking...</div>
-      ) : leaders.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "40px 0" }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>🏆</div>
-          <p style={{ color: "#555", fontSize: 14 }}>Nenhum estudante no ranking ainda.</p>
-          <p style={{ color: "#444", fontSize: 12 }}>Complete aulas e treinos para ser o primeiro!</p>
-        </div>
-      ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          {leaders.map((u, i) => {
-            const uLvl = getLevelInfo(u.level);
-            const isMe = session?.user?.id === u.user_id;
-            return (
-              <div key={u.user_id} style={{
-                display: "flex", alignItems: "center", gap: 14, padding: "14px 16px",
-                borderRadius: 14,
-                background: isMe ? "rgba(16,185,129,0.08)" : i < 3 ? `${podiumColors[i]}08` : "rgba(255,255,255,0.02)",
-                border: isMe ? "1px solid rgba(16,185,129,0.25)" : i < 3 ? `1px solid ${podiumColors[i]}20` : "1px solid rgba(255,255,255,0.05)",
-                transition: "all 0.2s",
-              }}>
-                {/* Position */}
-                <div style={{
-                  width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: i < 3 ? 18 : 14, fontWeight: 900,
-                  color: i < 3 ? podiumColors[i] : "#555",
-                  background: i < 3 ? `${podiumColors[i]}12` : "rgba(255,255,255,0.03)",
-                  border: i < 3 ? `1px solid ${podiumColors[i]}25` : "1px solid rgba(255,255,255,0.05)",
-                }}>
-                  {i < 3 ? ["🥇","🥈","🥉"][i] : i + 1}
-                </div>
-
-                {/* Avatar */}
-                <div style={{
-                  width: 40, height: 40, borderRadius: 10, overflow: "hidden", flexShrink: 0,
-                  border: `2px solid ${uLvl.color}40`,
-                }}>
-                  <img src={u.avatar_url || userProfile} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="" />
-                </div>
-
-                {/* Info */}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: isMe ? ACCENT : "#fff", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    {u.display_name}{isMe && " (você)"}
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 2 }}>
-                    <span style={{ fontSize: 11, color: uLvl.color, fontWeight: 700 }}>{uLvl.icon} Nv.{u.level} {uLvl.name}</span>
-                    <span style={{ fontSize: 10, color: "#444" }}>·</span>
-                    <span style={{ fontSize: 10, color: "#555" }}>{u.lessons_completed} aulas</span>
-                  </div>
-                </div>
-
-                {/* XP */}
-                <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  <div style={{ fontSize: 16, fontWeight: 900, color: ACCENT }}>{u.total_xp.toLocaleString()}</div>
-                  <div style={{ fontSize: 9, color: "#555", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>XP</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+      </section>
+      <section className="aura-panel aura-ranking-card">
+        <h3>Classificação geral</h3>
+        {loading ? <p className="aura-ranking-empty" role="status">Carregando ranking...</p> : leaders.length === 0 ? <p className="aura-ranking-empty">Nenhum estudante no ranking ainda. Complete aulas e treinos para ser o primeiro!</p> : (
+          <ol className="aura-rank-list">{leaders.map((student, index) => <LeaderboardRow key={student.user_id} student={student} index={index} currentUserId={session?.user?.id} detailed />)}</ol>
+        )}
+      </section>
     </main>
   );
 }
@@ -626,13 +451,13 @@ function StreakBadge({ count }) {
         display: "flex", alignItems: "center", gap: 5,
         padding: "4px 10px", borderRadius: 20,
         background: hov ? "rgba(255,140,0,0.2)" : "rgba(255,140,0,0.1)",
-        border: "1px solid rgba(255,140,0,0.3)",
+        border: "1.5px solid #111827",
         cursor: "default",
         transition: "all 0.2s",
       }}
     >
       <Flame size={14} strokeWidth={2} color="#FF8C00" />
-      <span style={{ fontSize: 13, fontWeight: 800, color: "#FF8C00" }}>{count}</span>
+      <span style={{ fontSize: 13, fontWeight: 800, color: "#92400E" }}>{count}</span>
     </div>
   );
 }
@@ -641,17 +466,17 @@ function StreakSection({ streak }) {
   const medals = STREAK_MEDALS;
   return (
     <div style={{
-      background: "linear-gradient(135deg, rgba(255,140,0,0.08) 0%, rgba(255,60,0,0.04) 100%)",
-      border: "1px solid rgba(255,140,0,0.15)",
+      background: "#FFF7ED", boxShadow: "4px 4px 0 #111827",
+      border: "1.5px solid #111827",
       borderRadius: 12, padding: "20px 24px", marginBottom: 32,
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
         <IconBadge icon={Flame} size={20} color="#FF8C00" bg="rgba(255,140,0,0.15)" />
         <div>
-          <div style={{ fontSize: 22, fontWeight: 900, color: "#FF8C00" }}>
+          <div style={{ fontSize: 22, fontWeight: 900, color: "#92400E" }}>
             {streak.count} {streak.count === 1 ? "dia" : "dias"}
           </div>
-          <div style={{ fontSize: 13, color: "#999", fontWeight: 500 }}>
+          <div style={{ fontSize: 13, color: "#4B5563", fontWeight: 500 }}>
             {getStreakMessage(streak.count)}
           </div>
         </div>
@@ -665,12 +490,12 @@ function StreakSection({ streak }) {
             <div key={m.days} style={{
               display: "flex", alignItems: "center", gap: 6,
               padding: "6px 14px", borderRadius: 20,
-              background: earned ? `${m.color}18` : "rgba(255,255,255,0.03)",
+              background: earned ? `${m.color}18` : "#F3F4F6",
               border: `1px solid ${earned ? m.color + "40" : "rgba(255,255,255,0.06)"}`,
-              opacity: earned ? 1 : 0.4,
+              opacity: 1,
               transition: "all 0.3s",
             }}>
-              {m.icon ? React.createElement(m.icon, { size: 14, strokeWidth: 1.5, color: earned ? m.color : "#555" }) : null}
+              {m.icon ? React.createElement(m.icon, { size: 14, strokeWidth: 1.5, color: earned ? "#111827" : "#4B5563" }) : null}
               <span style={{ fontSize: 12, fontWeight: 700, color: earned ? m.color : "#555" }}>{m.label}</span>
               {earned && <CheckCircle size={10} strokeWidth={2} color={m.color} />}
             </div>
@@ -808,7 +633,7 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
           borderRadius: 10, overflow: "hidden", flexShrink: 0,
           border: sidebarOpen ? "2px solid rgba(16,185,129,0.4)" : "2px solid rgba(255,255,255,0.1)",
           transition: "all 0.2s",
-          boxShadow: sidebarOpen ? "0 0 12px rgba(16,185,129,0.15)" : "none",
+          boxShadow: sidebarOpen ? "4px 4px 0 #111827" : "none",
         }}>
           <img src={userAvatar || userProfile} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="User" />
         </div>
@@ -850,12 +675,12 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
             justifyContent: collapsed ? "center" : "flex-start",
             borderRadius: 8,
             background: "rgba(255,140,0,0.06)",
-            border: "1px solid rgba(255,140,0,0.12)",
+            border: "1.5px solid #111827",
           }}>
             <Flame size={16} strokeWidth={2} color="#FF8C00" />
             {!collapsed && <>
-              <span style={{ fontSize: 13, fontWeight: 800, color: "#FF8C00" }}>{streak.count}</span>
-              <span style={{ fontSize: 11, color: "#FF8C0080" }}>dias</span>
+              <span style={{ fontSize: 13, fontWeight: 800, color: "#92400E" }}>{streak.count}</span>
+              <span style={{ fontSize: 11, color: "#92400E" }}>dias</span>
             </>}
           </div>
         </div>
@@ -876,14 +701,14 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
             padding: collapsed ? "8px 0" : "8px 12px",
             justifyContent: collapsed ? "center" : "flex-start",
             borderRadius: 8,
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "#F3F4F6",
+            border: "1.5px solid #CBD5E1",
             cursor: "pointer", fontFamily: "inherit",
             marginBottom: 6,
           }}
         >
           <User size={16} strokeWidth={1.5} color="#888" />
-          {!collapsed && <span style={{ fontSize: 12, fontWeight: 600, color: "#999" }}>Meu Perfil</span>}
+          {!collapsed && <span style={{ fontSize: 12, fontWeight: 600, color: "#4B5563" }}>Meu Perfil</span>}
         </button>
 
         <button
@@ -893,8 +718,8 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
             width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             padding: "8px 0", borderRadius: 8,
             background: "rgba(239,68,68,0.06)",
-            border: "1px solid rgba(239,68,68,0.12)",
-            color: "#ef4444", fontSize: 12, fontWeight: 600,
+            border: "1.5px solid #111827",
+            color: "#B91C1C", fontSize: 12, fontWeight: 600,
             cursor: "pointer", fontFamily: "inherit",
           }}
         >
@@ -913,12 +738,12 @@ function GlobalNav({ page, onHome, onPomodoro, onFlashcards, onCorretorTopado, o
         position: "sticky", top: 0, zIndex: 200,
         height: 56, alignItems: "center", justifyContent: "space-between",
         padding: "0 16px",
-        background: "rgba(9,9,11,0.85)",
-        backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
+        background: "#FFFFFF",
+        backdropFilter: "none", WebkitBackdropFilter: "none",
         borderBottom: "1px solid rgba(16,185,129,0.1)",
       }}>
         <button ref={mobileToggleRef} type="button" aria-label={mobileOpen ? "Fechar menu principal" : "Abrir menu principal"} aria-expanded={mobileOpen} aria-controls="aura-main-menu" onClick={() => setMobileOpen(!mobileOpen)} style={{
-          background: "none", border: "none", cursor: "pointer", padding: 4, color: "#fff",
+          background: "none", border: "none", cursor: "pointer", padding: 4, color: "#111827",
         }}>
           {mobileOpen ? <X size={22} /> : <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <div style={{ width: 20, height: 2, background: "#888", borderRadius: 2 }} />
@@ -1023,12 +848,12 @@ function TrackRail({ title, descricao, children, id, icon: Icon }) {
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           {/* Icon or decorative line */}
           {Icon ? (
-            <IconBadge icon={Icon} size={18} color={ACCENT} />
+            <IconBadge icon={Icon} size={18} color={ACCENT_DARK} />
           ) : (
             <div style={{ width: 3, height: 28, borderRadius: 2, background: `linear-gradient(180deg, ${ACCENT}, transparent)` }} />
           )}
           <div>
-            <h2 style={{ fontSize: 18, fontWeight: 800, color: "#fff", margin: "0 0 2px", letterSpacing: "-0.03em" }}>{title}</h2>
+            <h2 style={{ fontSize: 18, fontWeight: 800, color: "#111827", margin: "0 0 2px", letterSpacing: "-0.03em" }}>{title}</h2>
             {descricao && <p style={{ fontSize: 12, color: "#52525b", margin: 0, letterSpacing: "0.01em" }}>{descricao}</p>}
           </div>
         </div>
@@ -1037,14 +862,14 @@ function TrackRail({ title, descricao, children, id, icon: Icon }) {
           {[{ dir: "l", active: canLeft }, { dir: "r", active: canRight }].map(({ dir, active }) => (
             <button type="button" key={dir} disabled={!active} aria-label={dir === "l" ? `Voltar em ${title}` : `Avançar em ${title}`} onClick={() => scroll(dir)} style={{
               width: 34, height: 34, borderRadius: 10,
-              background: active ? "rgba(16,185,129,0.08)" : "rgba(255,255,255,0.03)",
+              background: active ? "rgba(16,185,129,0.08)" : "#F3F4F6",
               border: `1px solid ${active ? "rgba(16,185,129,0.2)" : "rgba(255,255,255,0.05)"}`,
-              color: active ? ACCENT : "rgba(255,255,255,0.2)",
+              color: active ? ACCENT_DARK : "#4B5563",
               fontSize: 16, cursor: active ? "pointer" : "default",
               display: "flex", alignItems: "center", justifyContent: "center",
               fontFamily: "inherit", transition: "all 0.2s",
             }}
-              onMouseEnter={e => { if (active) { e.currentTarget.style.background = "rgba(16,185,129,0.15)"; e.currentTarget.style.boxShadow = "0 0 12px rgba(16,185,129,0.15)"; } }}
+              onMouseEnter={e => { if (active) { e.currentTarget.style.background = "rgba(16,185,129,0.15)"; e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; } }}
               onMouseLeave={e => { if (active) { e.currentTarget.style.background = "rgba(16,185,129,0.08)"; e.currentTarget.style.boxShadow = "none"; } }}
             >
               {dir === "l" ? "‹" : "›"}
@@ -1123,25 +948,25 @@ function ModulePanel({ modulo, area, onClose, onOpenLesson }) {
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="aura-module-title" className="module-modal-container" style={{
         position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)",
         width: "90%", maxWidth: 800, 
-        background: "linear-gradient(145deg, #0f0f14 0%, #0B0B0F 100%)",
-        border: "1px solid rgba(16,185,129,0.12)",
+        background: "#FFFFFF",
+        border: "1.5px solid #111827",
         borderRadius: 28, padding: "48px 60px", zIndex: 1001, display: "flex", gap: 60,
-        boxShadow: "0 32px 64px rgba(0,0,0,0.5), 0 0 40px rgba(16,185,129,0.05)",
+        boxShadow: "4px 4px 0 #111827",
         animation: "fadeInUp 0.3s ease-out"
       }}>
-        <button type="button" className="aura-dialog-close" aria-label="Fechar detalhes da aula" onClick={onClose} style={{ position: "absolute", top: 24, right: 24, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "50%", width: 40, height: 40, color: "#fff", cursor: "pointer", fontSize: 24, transition: "all 0.2s" }} onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.1)"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; }} onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>&times;</button>
+        <button type="button" className="aura-dialog-close" aria-label="Fechar detalhes da aula" onClick={onClose} style={{ position: "absolute", top: 24, right: 24, background: "#F3F4F6", border: "1.5px solid #CBD5E1", borderRadius: "50%", width: 40, height: 40, color: "#111827", cursor: "pointer", fontSize: 24, transition: "all 0.2s" }} onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.1)"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; }} onMouseLeave={e => { e.currentTarget.style.background = "#F3F4F6"; e.currentTarget.style.borderColor = "#111827"; }}>&times;</button>
 
         <div style={{ flex: 1 }}>
-          <div style={{ display: "inline-flex", background: RED + "15", color: RED, padding: "4px 12px", borderRadius: 4, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>{area.title}</div>
-          <h2 id="aura-module-title" style={{ fontSize: 36, fontWeight: 900, color: "#fff", marginBottom: 16, letterSpacing: "-0.02em", textTransform: "uppercase" }}>{modulo.title}</h2>
+          <div style={{ display: "inline-flex", background: RED + "15", color: "#B91C1C", padding: "4px 12px", borderRadius: 4, fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>{area.title}</div>
+          <h2 id="aura-module-title" style={{ fontSize: 36, fontWeight: 900, color: "#111827", marginBottom: 16, letterSpacing: "-0.02em", textTransform: "uppercase" }}>{modulo.title}</h2>
           <p style={{ fontSize: 15, color: "#555", marginBottom: 40, lineHeight: 1.6 }}>{area.descricao}</p>
 
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <button
               type="button" className="aura-dialog-cta" onClick={() => { onClose(); onOpenLesson({ area, modulo }); }}
-              style={{ padding: "14px 32px", background: `linear-gradient(135deg, ${ACCENT}, #059669)`, border: "none", borderRadius: 10, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.2s", boxShadow: "0 4px 16px rgba(16,185,129,0.2)", letterSpacing: "0.02em" }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(16,185,129,0.35)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(16,185,129,0.2)"; }}
+              style={{ padding: "14px 32px", background: "#00E599", border: "2px solid #111827", borderRadius: 10, color: "#111827", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.2s", boxShadow: "4px 4px 0 #111827", letterSpacing: "0.02em" }}
+              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; }}
             >EXPLORAR CONTEÚDO</button>
           </div>
         </div>
@@ -1152,7 +977,7 @@ function ModulePanel({ modulo, area, onClose, onOpenLesson }) {
             {(modulo.subtopicos || []).map((st, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 6, height: 6, borderRadius: "50%", background: RED, opacity: 0.3 }} />
-                <span style={{ fontSize: 13, color: "#888" }}>{st}</span>
+                <span style={{ fontSize: 13, color: "#4B5563" }}>{st}</span>
               </div>
             ))}
           </div>
@@ -1204,9 +1029,9 @@ function ProfilePage({ user, onUpdateUser, onHome, onUpgrade, session, userPlan 
     <div style={{ maxWidth: 640, margin: "40px auto", padding: "0 24px", animation: "slideIn 0.3s ease" }}>
       <button onClick={onHome} style={{ background: "none", border: "none", color: "#666", fontSize: 13, cursor: "pointer", marginBottom: 20 }}>← Voltar para Início</button>
 
-      <h1 style={{ fontSize: 32, fontWeight: 900, color: "#fff", marginBottom: 40 }}>Editar Perfil</h1>
+      <h1 style={{ fontSize: 32, fontWeight: 900, color: "#111827", marginBottom: 40 }}>Editar Perfil</h1>
 
-      <div className="profile-grid" style={{ display: "grid", gridTemplateColumns: "120px 1fr", gap: 32, alignItems: "start", background: CARD_BG, padding: 32, borderRadius: 12, border: `1px solid ${BORDER}` }}>
+      <div className="profile-grid aura-panel" style={{ display: "grid", gridTemplateColumns: "120px 1fr", gap: 32, alignItems: "start", background: CARD_BG, padding: 32, borderRadius: 12, border: `1.5px solid ${BORDER}` }}>
         <div className="profile-avatar-wrapper" style={{ position: "relative" }}>
           <div style={{ width: 120, height: 120, borderRadius: 8, background: RED, overflow: "hidden", border: "4px solid rgba(255,255,255,0.1)" }}>
             <img src={avatarPreview} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="Avatar" />
@@ -1220,7 +1045,7 @@ function ProfilePage({ user, onUpdateUser, onHome, onUpgrade, session, userPlan 
           />
           <button
             onClick={() => fileInputRef.current?.click()}
-            style={{ position: "absolute", bottom: -10, right: -10, width: 36, height: 36, borderRadius: "50%", background: "#fff", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(0,0,0,0.3)", transition: "transform 0.2s" }}
+            style={{ position: "absolute", bottom: -10, right: -10, width: 36, height: 36, borderRadius: "50%", background: "#fff", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "4px 4px 0 #111827", transition: "transform 0.2s" }}
             onMouseEnter={e => e.currentTarget.style.transform = "scale(1.1)"}
             onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
           >✏️</button>
@@ -1231,11 +1056,11 @@ function ProfilePage({ user, onUpdateUser, onHome, onUpgrade, session, userPlan 
             <label style={{ display: "block", fontSize: 11, fontWeight: 800, color: "#555", textTransform: "uppercase", marginBottom: 8 }}>Plano Atual</label>
             <div style={{ 
               padding: "12px 16px", 
-              background: userPlan === 'completo' ? "rgba(16,185,129,0.1)" : "rgba(255,255,255,0.03)", 
+              background: userPlan === 'completo' ? "rgba(16,185,129,0.1)" : "#F3F4F6", 
               borderRadius: 6, 
-              border: userPlan === 'completo' ? `1px solid ${ACCENT}40` : "1px solid rgba(255,255,255,0.05)", 
+              border: userPlan === 'completo' ? `1px solid ${ACCENT}40` : "1.5px solid #CBD5E1", 
               fontSize: 14, 
-              color: userPlan === 'completo' ? ACCENT : "#aaa",
+              color: userPlan === 'completo' ? ACCENT_DARK : "#4B5563",
               fontWeight: 700,
               display: "flex",
               alignItems: "center",
@@ -1245,7 +1070,7 @@ function ProfilePage({ user, onUpdateUser, onHome, onUpgrade, session, userPlan 
               {userPlan === 'basico' && (
                 <button 
                   onClick={onUpgrade}
-                  style={{ background: ACCENT, color: "#000", border: "none", borderRadius: 4, padding: "4px 12px", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
+                  style={{ background: ACCENT, color: "#111827", border: "2px solid #111827", borderRadius: 4, padding: "4px 12px", fontSize: 11, fontWeight: 800, cursor: "pointer" }}
                 >
                   UPGRADE
                 </button>
@@ -1293,8 +1118,8 @@ function ProfilePage({ user, onUpdateUser, onHome, onUpgrade, session, userPlan 
             { label: "Módulos Iniciados", val: "3" },
             { label: "Dias Ativos", val: "0" }
           ].map(stat => (
-            <div key={stat.label} style={{ background: "rgba(255,255,255,0.02)", padding: 20, borderRadius: 6, border: `1px solid ${BORDER}` }}>
-              <div style={{ fontSize: 22, fontWeight: 900, color: "#fff", marginBottom: 4 }}>{stat.val}</div>
+            <div key={stat.label} style={{ background: "#F3F4F6", padding: 20, borderRadius: 6, border: `1.5px solid ${BORDER}` }}>
+              <div style={{ fontSize: 22, fontWeight: 900, color: "#111827", marginBottom: 4 }}>{stat.val}</div>
               <div style={{ fontSize: 11, color: "#555", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.06em" }}>{stat.label}</div>
             </div>
           ))}
@@ -1329,8 +1154,8 @@ function ContactSection({ session }) {
         <button onClick={() => setOpen(true)} style={{
           display: "flex", alignItems: "center", gap: 8, margin: "0 auto",
           padding: "10px 24px", borderRadius: 10,
-          background: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.15)",
-          color: "#10B981", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+          background: "rgba(16,185,129,0.06)", border: "1.5px solid #111827",
+          color: "#047857", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
           transition: "all 0.2s",
         }}
           onMouseEnter={e => e.currentTarget.style.background = "rgba(16,185,129,0.12)"}
@@ -1341,18 +1166,18 @@ function ContactSection({ session }) {
         </button>
       ) : (
         <div style={{
-          background: "rgba(24,24,27,0.6)", backdropFilter: "blur(16px)",
-          border: "1px solid rgba(16,185,129,0.12)", borderRadius: 14,
+          background: "#FFFFFF", backdropFilter: "none",
+          border: "1.5px solid #111827", borderRadius: 14,
           padding: "24px", maxWidth: 500, margin: "0 auto",
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-            <h3 style={{ fontSize: 15, fontWeight: 800, color: "#fff", margin: 0 }}>Envie uma mensagem</h3>
+            <h3 style={{ fontSize: 15, fontWeight: 800, color: "#111827", margin: 0 }}>Envie uma mensagem</h3>
             <button onClick={() => setOpen(false)} style={{ background: "none", border: "none", color: "#555", cursor: "pointer", padding: 4 }}>
               <X size={16} />
             </button>
           </div>
           {sent ? (
-            <div style={{ textAlign: "center", padding: "20px 0", color: "#34d399", fontSize: 14, fontWeight: 600 }}>
+            <div style={{ textAlign: "center", padding: "20px 0", color: "#047857", fontSize: 14, fontWeight: 600 }}>
               ✓ Mensagem enviada com sucesso!
             </div>
           ) : (
@@ -1362,22 +1187,22 @@ function ContactSection({ session }) {
                 placeholder="Escreva sua dúvida, sugestão ou feedback..."
                 rows={4}
                 style={{
-                  width: "100%", background: "rgba(9,9,11,0.7)", border: "1px solid rgba(255,255,255,0.08)",
-                  borderRadius: 10, padding: "12px 14px", color: "#fff", fontSize: 13,
+                  width: "100%", background: "#FFFFFF", border: "1.5px solid #CBD5E1",
+                  borderRadius: 10, padding: "12px 14px", color: "#111827", fontSize: 13,
                   fontFamily: "'Plus Jakarta Sans', sans-serif", outline: "none", resize: "vertical",
                   transition: "border-color 0.2s",
                 }}
                 onFocus={e => e.target.style.borderColor = "rgba(16,185,129,0.3)"}
-                onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.08)"}
+                onBlur={e => e.target.style.borderColor = "#111827"}
               />
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12 }}>
                 <span style={{ fontSize: 11, color: "#555" }}>{msg.length}/1000</span>
                 <button onClick={handleSend} disabled={sending || !msg.trim()} style={{
                   padding: "9px 20px", borderRadius: 8,
-                  background: msg.trim() ? "#10B981" : "#333", border: "none",
-                  color: "#fff", fontSize: 13, fontWeight: 700, cursor: msg.trim() ? "pointer" : "not-allowed",
+                  background: msg.trim() ? "#10B981" : "#E5E7EB", border: "none",
+                  color: "#111827", fontSize: 13, fontWeight: 700, cursor: msg.trim() ? "pointer" : "not-allowed",
                   fontFamily: "inherit", opacity: sending ? 0.7 : 1,
-                  boxShadow: msg.trim() ? "0 4px 16px rgba(16,185,129,0.25)" : "none",
+                  boxShadow: msg.trim() ? "4px 4px 0 #111827" : "none",
                 }}>
                   {sending ? "Enviando..." : "Enviar"}
                 </button>
@@ -1394,12 +1219,12 @@ function ContactSection({ session }) {
    SIMULADO IA — AI-generated IFRN-style questions
 ══════════════════════════════════════════════════ */
 const SIMULADO_TOPICS = [
-  { id: "interpretacao", label: "Interpretação de Texto", icon: BookOpen, color: "#4F7CFF", desc: "Inferência, tipologias, ideia principal" },
-  { id: "fonologia", label: "Fonologia", icon: Volume2, color: "#22C97A", desc: "Fonemas, sílabas, acentuação" },
-  { id: "classes", label: "Classes de Palavras", icon: Shapes, color: "#F59E0B", desc: "Substantivos, verbos, pronomes..." },
-  { id: "formacao", label: "Formação de Palavras", icon: Puzzle, color: "#a78bfa", desc: "Derivação, composição, afixos" },
-  { id: "sintaxe", label: "Sintaxe", icon: Network, color: "#EC4899", desc: "Sujeito, predicado, orações" },
-  { id: "ortografia", label: "Ortografia e Pontuação", icon: PenLine, color: "#FF6B4A", desc: "Crase, vírgula, por que/porque" },
+  { id: "interpretacao", label: "Interpretação de Texto", icon: BookOpen, color: "#1D4ED8", desc: "Inferência, tipologias, ideia principal" },
+  { id: "fonologia", label: "Fonologia", icon: Volume2, color: "#047857", desc: "Fonemas, sílabas, acentuação" },
+  { id: "classes", label: "Classes de Palavras", icon: Shapes, color: "#92400E", desc: "Substantivos, verbos, pronomes..." },
+  { id: "formacao", label: "Formação de Palavras", icon: Puzzle, color: "#6D28D9", desc: "Derivação, composição, afixos" },
+  { id: "sintaxe", label: "Sintaxe", icon: Network, color: "#9D174D", desc: "Sujeito, predicado, orações" },
+  { id: "ortografia", label: "Ortografia e Pontuação", icon: PenLine, color: "#B91C1C", desc: "Crase, vírgula, por que/porque" },
 ];
 
 function SimuladoIAPage({ session, onOpenLesson, catalog }) {
@@ -1509,29 +1334,29 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         <div style={{ textAlign: "center", marginBottom: 40 }}>
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px",
-            borderRadius: 20, background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)",
-            fontSize: 11, fontWeight: 700, color: ACCENT, marginBottom: 16,
+            borderRadius: 20, background: "rgba(16,185,129,0.1)", border: "1.5px solid #111827",
+            fontSize: 11, fontWeight: 700, color: ACCENT_DARK, marginBottom: 16,
           }}>
             <Sparkles size={14} /> Powered by IA
           </div>
-          <h1 style={{ fontSize: 28, fontWeight: 900, color: "#fff", marginBottom: 8, letterSpacing: "-0.03em" }}>Simulado IA</h1>
-          <p style={{ fontSize: 14, color: "#71717a", maxWidth: 400, margin: "0 auto" }}>
+          <h1 style={{ fontSize: 28, fontWeight: 900, color: "#111827", marginBottom: 8, letterSpacing: "-0.03em" }}>Simulado IA</h1>
+          <p style={{ fontSize: 14, color: "#4B5563", maxWidth: 400, margin: "0 auto" }}>
             Questões geradas por Inteligência Artificial no estilo das provas do IFRN
           </p>
         </div>
 
         {error && (
           <div style={{
-            background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)",
+            background: "rgba(239,68,68,0.1)", border: "1.5px solid #111827",
             borderRadius: 12, padding: "14px 18px", marginBottom: 24,
-            display: "flex", alignItems: "center", gap: 10, color: "#ef4444", fontSize: 13,
+            display: "flex", alignItems: "center", gap: 10, color: "#B91C1C", fontSize: 13,
           }}>
             <AlertTriangle size={16} /> {error}
           </div>
         )}
 
         {/* Topic Selection */}
-        <h3 style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 14 }}>Escolha os temas <span style={{ fontSize: 11, fontWeight: 500, color: "#71717a" }}>(selecione um ou mais)</span></h3>
+        <h3 style={{ fontSize: 14, fontWeight: 800, color: "#111827", marginBottom: 14 }}>Escolha os temas <span style={{ fontSize: 11, fontWeight: 500, color: "#4B5563" }}>(selecione um ou mais)</span></h3>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10, marginBottom: 32 }}>
           {SIMULADO_TOPICS.map(topic => {
             const active = selectedTopics.some(t => t.id === topic.id);
@@ -1540,7 +1365,7 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
                 display: "flex", alignItems: "center", gap: 12, padding: "16px",
                 borderRadius: 14, cursor: "pointer", fontFamily: "inherit", textAlign: "left",
                 background: active ? `${topic.color}15` : CARD_BG,
-                border: active ? `2px solid ${topic.color}50` : `1px solid ${BORDER}`,
+                border: active ? `2px solid ${topic.color}50` : `1.5px solid ${BORDER}`,
                 transition: "all 0.2s",
               }}>
                 <div style={{
@@ -1551,8 +1376,8 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
                   <topic.icon size={18} strokeWidth={1.5} color={topic.color} />
                 </div>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: active ? topic.color : "#fff" }}>{topic.label}</div>
-                  <div style={{ fontSize: 11, color: "#71717a", marginTop: 2 }}>{topic.desc}</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: active ? topic.color : "#111827" }}>{topic.label}</div>
+                  <div style={{ fontSize: 11, color: "#4B5563", marginTop: 2 }}>{topic.desc}</div>
                 </div>
               </button>
             );
@@ -1560,14 +1385,14 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         </div>
 
         {/* Quantity Selection */}
-        <h3 style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 14 }}>Quantidade de questões</h3>
+        <h3 style={{ fontSize: 14, fontWeight: 800, color: "#111827", marginBottom: 14 }}>Quantidade de questões</h3>
         <div style={{ display: "flex", gap: 10, marginBottom: 40 }}>
           {[5, 10, 15].map(n => (
             <button key={n} onClick={() => setQuantity(n)} style={{
               flex: 1, padding: "16px", borderRadius: 12, cursor: "pointer", fontFamily: "inherit",
               background: quantity === n ? `${ACCENT}15` : CARD_BG,
-              border: quantity === n ? `2px solid ${ACCENT}50` : `1px solid ${BORDER}`,
-              color: quantity === n ? ACCENT : "#999",
+              border: quantity === n ? `2px solid ${ACCENT}50` : `1.5px solid ${BORDER}`,
+              color: quantity === n ? ACCENT_DARK : "#4B5563",
               fontSize: 20, fontWeight: 900, transition: "all 0.2s",
             }}>
               {n}
@@ -1582,12 +1407,12 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
           disabled={selectedTopics.length === 0}
           style={{
             width: "100%", padding: "18px 32px", borderRadius: 14,
-            background: selectedTopics.length > 0 ? `linear-gradient(135deg, ${ACCENT}, #059669)` : "rgba(255,255,255,0.05)",
+            background: selectedTopics.length > 0 ? `#00E599` : "#F3F4F6",
             border: "none",
-            color: selectedTopics.length > 0 ? "#fff" : "#555",
+            color: selectedTopics.length > 0 ? "#111827" : "#555",
             fontWeight: 800, fontSize: 15, cursor: selectedTopics.length > 0 ? "pointer" : "not-allowed",
             fontFamily: "inherit", transition: "all 0.3s",
-            boxShadow: selectedTopics.length > 0 ? "0 4px 20px rgba(16,185,129,0.3)" : "none",
+            boxShadow: selectedTopics.length > 0 ? "4px 4px 0 #111827" : "none",
             display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
           }}
         >
@@ -1608,11 +1433,11 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
           display: "flex", alignItems: "center", justifyContent: "center",
           animation: "pulse 1.5s ease-in-out infinite",
         }}>
-          <Brain size={36} color={ACCENT} />
+          <Brain size={36} color={ACCENT_DARK} />
         </div>
         <style>{`@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.05); } }`}</style>
-        <h2 style={{ fontSize: 20, fontWeight: 900, color: "#fff", marginBottom: 8 }}>Gerando seu simulado...</h2>
-        <p style={{ fontSize: 13, color: "#71717a", marginBottom: 8 }}>A IA está criando {quantity} questões sobre {topicLabels}</p>
+        <h2 style={{ fontSize: 20, fontWeight: 900, color: "#111827", marginBottom: 8 }}>Gerando seu simulado...</h2>
+        <p style={{ fontSize: 13, color: "#4B5563", marginBottom: 8 }}>A IA está criando {quantity} questões sobre {topicLabels}</p>
         <p style={{ fontSize: 11, color: "#444" }}>Isso pode levar alguns segundos</p>
       </main>
     );
@@ -1630,10 +1455,10 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
           <span style={{ fontSize: 12, fontWeight: 700, color: "#555" }}>
             {current + 1}/{questions.length}
           </span>
-          <div style={{ flex: 1, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+          <div style={{ flex: 1, height: 4, borderRadius: 2, background: "#E5E7EB", overflow: "hidden" }}>
             <div style={{
               width: `${((current + 1) / questions.length) * 100}%`, height: "100%",
-              background: `linear-gradient(90deg, ${ACCENT}, #059669)`, borderRadius: 2,
+              background: "#00E599", borderRadius: 2,
               transition: "width 0.4s ease",
             }} />
           </div>
@@ -1649,24 +1474,24 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         </div>
 
         {/* Question Card */}
-        <div style={{
-          background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 20, padding: "28px 24px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.2)",
+        <div className="aura-panel" style={{
+          background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 20, padding: "28px 24px",
+          boxShadow: "4px 4px 0 #111827",
         }}>
           {/* Base text */}
           {q.texto_base && (
-            <div style={{
-              background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`,
+            <div className="aura-panel" style={{
+              background: "#F3F4F6", border: `1.5px solid ${BORDER}`,
               borderLeft: `3px solid ${selectedTopics[0]?.color || ACCENT}`,
               borderRadius: "0 12px 12px 0", padding: "16px 18px", marginBottom: 20,
-              fontSize: 13, color: "#bbb", lineHeight: 1.8, fontStyle: "italic",
+              fontSize: 13, color: "#4B5563", lineHeight: 1.8, fontStyle: "italic",
             }}>
               {q.texto_base}
             </div>
           )}
 
           {/* Question */}
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: "#fff", lineHeight: 1.7, marginBottom: 20 }}>
+          <h3 style={{ fontSize: 15, fontWeight: 700, color: "#111827", lineHeight: 1.7, marginBottom: 20 }}>
             {q.enunciado}
           </h3>
 
@@ -1676,19 +1501,19 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
               const isSelected = selectedAnswer === idx;
               const isCorrect = idx === q.correta;
               const showResult = selectedAnswer !== null;
-              let bg = "rgba(255,255,255,0.03)";
+              let bg = "#FFFFFF";
               let borderColor = BORDER;
-              let textColor = "#ccc";
+              let textColor = "#111827";
 
               if (showResult) {
                 if (isCorrect) {
-                  bg = "rgba(16,185,129,0.1)";
-                  borderColor = "rgba(16,185,129,0.4)";
-                  textColor = ACCENT;
+                  bg = "#D1FAE5";
+                  borderColor = "#047857";
+                  textColor = "#065F46";
                 } else if (isSelected && !isCorrect) {
-                  bg = "rgba(239,68,68,0.1)";
-                  borderColor = "rgba(239,68,68,0.4)";
-                  textColor = "#ef4444";
+                  bg = "#FECACA";
+                  borderColor = "#B91C1C";
+                  textColor = "#991B1B";
                 }
               }
 
@@ -1704,7 +1529,7 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
                     width: 28, height: 28, borderRadius: 8, flexShrink: 0,
                     display: "flex", alignItems: "center", justifyContent: "center",
                     fontSize: 12, fontWeight: 800,
-                    background: showResult && isCorrect ? `${ACCENT}20` : showResult && isSelected ? "rgba(239,68,68,0.15)" : "rgba(255,255,255,0.05)",
+                    background: showResult && isCorrect ? `${ACCENT}20` : showResult && isSelected ? "rgba(239,68,68,0.15)" : "#F3F4F6",
                     color: textColor,
                     border: `1px solid ${borderColor}`,
                   }}>
@@ -1727,10 +1552,10 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
               borderLeft: `3px solid ${ACCENT}`,
             }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <Lightbulb size={16} color={ACCENT} />
-                <span style={{ fontSize: 11, fontWeight: 800, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.08em" }}>Explicação</span>
+                <Lightbulb size={16} color={ACCENT_DARK} />
+                <span style={{ fontSize: 11, fontWeight: 800, color: ACCENT_DARK, textTransform: "uppercase", letterSpacing: "0.08em" }}>Explicação</span>
               </div>
-              <p style={{ fontSize: 13, color: "#a1a1aa", lineHeight: 1.7, margin: 0 }}>{q.explicacao}</p>
+              <p style={{ fontSize: 13, color: "#4B5563", lineHeight: 1.7, margin: 0 }}>{q.explicacao}</p>
             </div>
           )}
 
@@ -1738,8 +1563,8 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
           {selectedAnswer !== null && (
             <button onClick={nextQuestion} style={{
               marginTop: 20, width: "100%", padding: "14px", borderRadius: 12,
-              background: `linear-gradient(135deg, ${ACCENT}, #059669)`,
-              border: "none", color: "#fff", fontWeight: 700, fontSize: 14,
+              background: "#00E599",
+              border: "none", color: "#111827", fontWeight: 700, fontSize: 14,
               cursor: "pointer", fontFamily: "inherit",
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             }}>
@@ -1758,7 +1583,7 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
   // RESULT phase
   if (phase === "result") {
     const pct = Math.round((score / questions.length) * 100);
-    const resultColor = pct >= 70 ? ACCENT : pct >= 50 ? "#F59E0B" : "#ef4444";
+    const resultColor = pct >= 70 ? "#047857" : pct >= 50 ? "#92400E" : "#B91C1C";
 
     // Per-topic performance analysis
     const topicStats = {};
@@ -1823,10 +1648,10 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
           {pct >= 70 ? <Trophy size={44} color={resultColor} /> : pct >= 50 ? <Star size={44} color={resultColor} /> : <Target size={44} color={resultColor} />}
         </div>
 
-        <h2 style={{ fontSize: 24, fontWeight: 900, color: "#fff", marginBottom: 8 }}>
+        <h2 style={{ fontSize: 24, fontWeight: 900, color: "#111827", marginBottom: 8 }}>
           {pct >= 70 ? "Excelente!" : pct >= 50 ? "Bom trabalho!" : "Continue praticando!"}
         </h2>
-        <p style={{ fontSize: 14, color: "#71717a", marginBottom: 32 }}>
+        <p style={{ fontSize: 14, color: "#4B5563", marginBottom: 32 }}>
           Simulado de {topicLabels}
         </p>
 
@@ -1835,7 +1660,7 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
           width: 140, height: 140, borderRadius: "50%", margin: "0 auto 32px",
           background: `conic-gradient(${resultColor} ${pct * 3.6}deg, rgba(255,255,255,0.06) 0deg)`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          boxShadow: `0 0 40px ${resultColor}20`,
+          boxShadow: `4px 4px 0 #111827`,
         }}>
           <div style={{
             width: 116, height: 116, borderRadius: "50%", background: BG,
@@ -1849,13 +1674,13 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         {/* Stats */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 32 }}>
           {[
-            { label: "Acertos", value: score, color: ACCENT },
-            { label: "Erros", value: questions.length - score, color: "#ef4444" },
-            { label: "XP ganho", value: `+${score * 10 + 20}`, color: "#F59E0B" },
+            { label: "Acertos", value: score, color: ACCENT_DARK },
+            { label: "Erros", value: questions.length - score, color: "#B91C1C" },
+            { label: "XP ganho", value: `+${score * 10 + 20}`, color: "#92400E" },
           ].map(s => (
             <div key={s.label} style={{
               padding: "14px", borderRadius: 14,
-              background: CARD_BG, border: `1px solid ${BORDER}`,
+              background: CARD_BG, border: `1.5px solid ${BORDER}`,
             }}>
               <div style={{ fontSize: 22, fontWeight: 900, color: s.color }}>{s.value}</div>
               <div style={{ fontSize: 10, color: "#555", fontWeight: 600, marginTop: 4 }}>{s.label}</div>
@@ -1866,16 +1691,16 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         {/* Feedback pedagógico */}
         <div style={{
           textAlign: "left", padding: "20px 22px", borderRadius: 16,
-          background: CARD_BG, border: `1px solid ${BORDER}`,
+          background: CARD_BG, border: `1.5px solid ${BORDER}`,
           marginBottom: 32,
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-            <Lightbulb size={18} color={ACCENT} />
-            <span style={{ fontSize: 13, fontWeight: 800, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.06em" }}>Feedback do Professor IA</span>
+            <Lightbulb size={18} color={ACCENT_DARK} />
+            <span style={{ fontSize: 13, fontWeight: 800, color: ACCENT_DARK, textTransform: "uppercase", letterSpacing: "0.06em" }}>Feedback do Professor IA</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {feedbackLines.map((line, i) => (
-              <p key={i} style={{ fontSize: 13, color: "#bbb", lineHeight: 1.7, margin: 0 }}>{line}</p>
+              <p key={i} style={{ fontSize: 13, color: "#4B5563", lineHeight: 1.7, margin: 0 }}>{line}</p>
             ))}
           </div>
         </div>
@@ -1884,24 +1709,24 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         {Object.keys(topicStats).length > 1 && (
           <div style={{
             textAlign: "left", padding: "20px 22px", borderRadius: 16,
-            background: CARD_BG, border: `1px solid ${BORDER}`,
+            background: CARD_BG, border: `1.5px solid ${BORDER}`,
             marginBottom: 32,
           }}>
-            <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", marginBottom: 14, display: "block" }}>Desempenho por tema</span>
+            <span style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 14, display: "block" }}>Desempenho por tema</span>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {Object.entries(topicStats).map(([slug, s]) => {
                 const tp = topicDescMap[slug];
                 const tpPct = Math.round((s.correct / s.total) * 100);
-                const barColor = tpPct >= 80 ? ACCENT : tpPct >= 50 ? "#F59E0B" : "#ef4444";
+                const barColor = tpPct >= 80 ? "#047857" : tpPct >= 50 ? "#92400E" : "#B91C1C";
                 return (
                   <div key={slug}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: tp?.color || "#999" }}>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: tp?.color || "#4B5563" }}>
                         {tp?.label || slug}
                       </span>
                       <span style={{ fontSize: 11, fontWeight: 700, color: barColor }}>{tpPct}%</span>
                     </div>
-                    <div style={{ height: 6, borderRadius: 3, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                    <div style={{ height: 6, borderRadius: 3, background: "#E5E7EB", overflow: "hidden" }}>
                       <div style={{
                         width: `${tpPct}%`, height: "100%", borderRadius: 3,
                         background: barColor, transition: "width 0.6s ease",
@@ -1918,14 +1743,14 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         {weakTopics.length > 0 && onOpenLesson && catalog && (
           <div style={{
             textAlign: "left", padding: "20px 22px", borderRadius: 16,
-            background: CARD_BG, border: `1px solid ${BORDER}`,
+            background: CARD_BG, border: `1.5px solid ${BORDER}`,
             marginBottom: 32,
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-              <BookOpen size={18} color={ACCENT} />
-              <span style={{ fontSize: 13, fontWeight: 800, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.06em" }}>Aulas Recomendadas</span>
+              <BookOpen size={18} color={ACCENT_DARK} />
+              <span style={{ fontSize: 13, fontWeight: 800, color: ACCENT_DARK, textTransform: "uppercase", letterSpacing: "0.06em" }}>Aulas Recomendadas</span>
             </div>
-            <p style={{ fontSize: 12, color: "#71717a", marginBottom: 14 }}>Revise essas aulas para melhorar nos temas mais fracos:</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 14 }}>Revise essas aulas para melhorar nos temas mais fracos:</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {weakTopics.map(([slug]) => {
                 const area = catalog.areas.find(a => a.slug === slug);
@@ -1933,16 +1758,16 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
                 return area.modulos.slice(0, 2).map(mod => (
                   <button key={mod.slug} onClick={() => onOpenLesson({ area, modulo: mod })} style={{
                     display: "flex", alignItems: "center", gap: 12, padding: "12px 14px",
-                    borderRadius: 10, background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`,
+                    borderRadius: 10, background: "#F3F4F6", border: `1.5px solid ${BORDER}`,
                     cursor: "pointer", fontFamily: "inherit", textAlign: "left", width: "100%",
                     transition: "all 0.2s",
                   }}
                     onMouseEnter={e => { e.currentTarget.style.background = "rgba(16,185,129,0.06)"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.2)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.borderColor = BORDER; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "#F3F4F6"; e.currentTarget.style.borderColor = BORDER; }}
                   >
-                    {area.icon && <area.icon size={16} color={ACCENT} strokeWidth={1.5} />}
+                    {area.icon && <area.icon size={16} color={ACCENT_DARK} strokeWidth={1.5} />}
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>{mod.title}</div>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: "#111827" }}>{mod.title}</div>
                       <div style={{ fontSize: 11, color: "#555" }}>{area.title}</div>
                     </div>
                     <ChevronRight size={14} color="#555" />
@@ -1957,15 +1782,15 @@ function SimuladoIAPage({ session, onOpenLesson, catalog }) {
         <div style={{ display: "flex", gap: 10 }}>
           <button onClick={() => { setPhase("setup"); setSelectedAnswer(null); setShowExplanation(false); }} style={{
             flex: 1, padding: "14px", borderRadius: 12,
-            background: "rgba(255,255,255,0.04)", border: `1px solid ${BORDER}`,
-            color: "#999", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit",
+            background: "#F3F4F6", border: `1.5px solid ${BORDER}`,
+            color: "#4B5563", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit",
           }}>
             Novo simulado
           </button>
           <button onClick={generateQuestions} style={{
             flex: 1, padding: "14px", borderRadius: 12,
-            background: `linear-gradient(135deg, ${ACCENT}, #059669)`,
-            border: "none", color: "#fff", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit",
+            background: "#00E599",
+            border: "none", color: "#111827", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit",
             display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
           }}>
             <RotateCcw size={14} /> Repetir tema
@@ -1983,7 +1808,7 @@ function AppFooter({ session }) {
     <footer style={{ maxWidth: 1100, margin: "0 auto", padding: "0 48px 60px" }}>
       <ContactSection session={session} />
       <div style={{ height: 1, margin: "32px 0", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)" }} />
-      <p style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.2)", margin: 0, letterSpacing: "0.02em" }}>
+      <p style={{ textAlign: "center", fontSize: 12, color: "#4B5563", margin: 0, letterSpacing: "0.02em" }}>
         Todos os direitos reservados — Prof. Christian Siqueira © {new Date().getFullYear()}
       </p>
     </footer>
@@ -2059,7 +1884,7 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
       <>
       <CatalogSearch value={searchQuery} onChange={onSearch} />
       <main className="search-results-page" style={{ maxWidth: 1100, margin: "0 auto", padding: "40px 48px 100px" }}>
-        <h2 style={{ fontSize: 24, fontWeight: 900, color: "#fff", marginBottom: 8 }}>Resultados para "{searchQuery}"</h2>
+        <h2 style={{ fontSize: 24, fontWeight: 900, color: "#111827", marginBottom: 8 }}>Resultados para "{searchQuery}"</h2>
         <p style={{ fontSize: 14, color: "#555", marginBottom: 40 }}>{filteredModulos.length} módulos encontrados</p>
 
         {filteredModulos.length > 0 ? (
@@ -2071,7 +1896,7 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
         ) : (
           <div style={{ textAlign: "center", padding: "80px 0" }}>
             <span style={{ fontSize: 13, fontWeight: 600, color: "#444", display: "block", marginBottom: 20, textTransform: "uppercase", letterSpacing: "0.08em" }}>Nenhum resultado</span>
-            <p style={{ color: "#888" }}>Nenhum módulo encontrado com esse nome.</p>
+            <p style={{ color: "#4B5563" }}>Nenhum módulo encontrado com esse nome.</p>
           </div>
         )}
         {panel && <ModulePanel modulo={panel.modulo} area={panel.area} onClose={() => setPanel(null)} onOpenLesson={onOpenLesson} onClarityLab={onClarityLab} />}
@@ -2094,17 +1919,17 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
           animation: "fadeIn 0.5s ease"
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <Crown size={16} color={ACCENT} />
-            <span style={{ fontSize: 13, color: ACCENT, fontWeight: 700 }}>
+            <Crown size={16} color={ACCENT_DARK} />
+            <span style={{ fontSize: 13, color: ACCENT_DARK, fontWeight: 700 }}>
               Você está no Plano Básico. Desbloqueie a IA Corretora e Simulados agora!
             </span>
           </div>
           <button 
             onClick={onUpgrade}
             style={{ 
-              background: ACCENT, color: "#000", border: "none", borderRadius: 6, 
+              background: ACCENT, color: "#111827", border: "2px solid #111827", borderRadius: 6, 
               padding: "6px 16px", fontSize: 12, fontWeight: 800, cursor: "pointer",
-              boxShadow: `0 4px 12px ${ACCENT}30`
+              boxShadow: `4px 4px 0 #111827`
             }}
           >
             FAZER UPGRADE
@@ -2114,15 +1939,11 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
       {/* HERO */}
       <header className="hero-section" style={{
         position: "relative", overflow: "hidden", padding: "72px 32px 56px",
-        background: `
-          radial-gradient(ellipse 60% 50% at 80% 0%, rgba(16,185,129,0.12) 0%, transparent 60%),
-          radial-gradient(ellipse 55% 70% at -5% -10%, rgba(16,185,129,0.06) 0%, transparent 55%),
-          ${BG}
-        `,
+        background: BG,
       }}>
         <div className="hero-content-wrapper" style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
           <div style={{ maxWidth: 800, margin: "0 auto" }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, border: "1px solid rgba(255,255,255,0.07)", borderRadius: 4, padding: "4px 12px", fontSize: 11, color: "#71717a", marginBottom: 28, background: "rgba(255,255,255,0.02)", letterSpacing: "0.05em", textTransform: "uppercase", fontWeight: 600 }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, border: "1.5px solid #CBD5E1", borderRadius: 4, padding: "4px 12px", fontSize: 11, color: "#4B5563", marginBottom: 28, background: "#F3F4F6", letterSpacing: "0.05em", textTransform: "uppercase", fontWeight: 600 }}>
               Preparatório IFRN &middot; 9º ano &middot; Professor Christian Siqueira
             </div>
             <img
@@ -2135,19 +1956,19 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
                 margin: "0 auto 24px auto",
               }}
             />
-            <p style={{ fontSize: 16, color: "#a1a1aa", lineHeight: 1.7, maxWidth: 480, marginBottom: 36, fontWeight: 500, margin: "0 auto 36px" }}>
+            <p style={{ fontSize: 16, color: "#4B5563", lineHeight: 1.7, maxWidth: 480, marginBottom: 36, fontWeight: 500, margin: "0 auto 36px" }}>
               Seu futuro começa aqui. Preparação completa para o IFRN.
             </p>
             <div className="hero-buttons" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-              <button onClick={() => { const t = (inProgress.length ? inProgress : recommended)[0]; if (t) setPanel(t); }}
-                style={{ padding: "14px 32px", borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, #059669)`, border: "none", color: "#fff", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit", transition: "all 0.25s", letterSpacing: "-0.01em", boxShadow: "0 4px 16px rgba(16,185,129,0.2)" }}
-                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = `0 8px 30px rgba(16,185,129,0.35)`; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(16,185,129,0.2)"; }}
+              <button type="button" className="aura-action aura-action--mint" onClick={() => { const t = (inProgress.length ? inProgress : recommended)[0]; if (t) setPanel(t); }}
+                style={{ padding: "14px 32px", borderRadius: 10, background: "#00E599", border: "2px solid #111827", color: "#111827", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit", transition: "all 0.25s", letterSpacing: "-0.01em", boxShadow: "4px 4px 0 #111827" }}
+                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; }}
               >▶ Continuar estudando</button>
-              <button onClick={() => document.getElementById("trilhas")?.scrollIntoView({ behavior: "smooth" })}
-                style={{ padding: "14px 32px", borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#a1a1aa", fontWeight: 500, fontSize: 14, cursor: "pointer", fontFamily: "inherit", transition: "all 0.2s", backdropFilter: "blur(8px)" }}
-                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.2)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.04)"; e.currentTarget.style.color = "#a1a1aa"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; }}
+              <button type="button" className="aura-action" onClick={() => document.getElementById("trilhas")?.scrollIntoView({ behavior: "smooth" })}
+                style={{ padding: "14px 32px", borderRadius: 10, background: "#F3F4F6", border: "1.5px solid #CBD5E1", color: "#4B5563", fontWeight: 500, fontSize: 14, cursor: "pointer", fontFamily: "inherit", transition: "all 0.2s", backdropFilter: "none" }}
+                onMouseEnter={e => { e.currentTarget.style.background = "#F3F4F6"; e.currentTarget.style.color = "#111827"; e.currentTarget.style.borderColor = "rgba(16,185,129,0.2)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "#F3F4F6"; e.currentTarget.style.color = "#111827"; e.currentTarget.style.borderColor = "#111827"; }}
               >Ver catálogo</button>
             </div>
           </div>
@@ -2158,57 +1979,57 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
       <div style={{
         maxWidth: 1100, margin: "-28px auto 0", padding: "0 clamp(16px, 4vw, 48px)", position: "relative", zIndex: 10,
       }}>
-        <div style={{
+        <div className="aura-panel aura-stats-bar" style={{
           display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16,
-          background: "rgba(24,24,27,0.5)",
-          backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-          border: "1px solid rgba(16,185,129,0.1)",
+          background: "#FFFFFF",
+          backdropFilter: "none", WebkitBackdropFilter: "none",
+          border: "1.5px solid #111827",
           borderRadius: 20, padding: "22px 28px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.03)",
+          boxShadow: "4px 4px 0 #111827",
         }}>
           {/* Daily Streak */}
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{
               width: 44, height: 44, borderRadius: 12,
-              background: "rgba(255,140,0,0.12)", border: "1px solid rgba(255,140,0,0.2)",
+              background: "rgba(255,140,0,0.12)", border: "1.5px solid #111827",
               display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22,
             }}><Flame size={22} strokeWidth={1.5} color="#FF8C00" /></div>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 900, color: "#FF8C00", letterSpacing: "-0.02em" }}>{streak.count}</div>
-              <div style={{ fontSize: 11, color: "#71717a", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>Streak Diário</div>
+              <div style={{ fontSize: 20, fontWeight: 900, color: "#92400E", letterSpacing: "-0.02em" }}>{streak.count}</div>
+              <div style={{ fontSize: 11, color: "#4B5563", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>Streak Diário</div>
             </div>
           </div>
 
           {/* Lessons Completed */}
-          <div style={{ display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid rgba(255,255,255,0.06)", paddingLeft: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid #D1D5DB", paddingLeft: 24 }}>
             <div style={{
               width: 44, height: 44, borderRadius: 12,
               background: `${ACCENT}15`, border: `1px solid ${ACCENT}30`,
               display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22,
-            }}><Trophy size={22} strokeWidth={1.5} color={ACCENT} /></div>
+            }}><Trophy size={22} strokeWidth={1.5} color={ACCENT_DARK} /></div>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 900, color: ACCENT, letterSpacing: "-0.02em" }}>
+              <div style={{ fontSize: 20, fontWeight: 900, color: ACCENT_DARK, letterSpacing: "-0.02em" }}>
                 {catalog.areas.reduce((sum, a) => sum + a.modulos.filter(m => m.progresso === 100).length, 0)}
               </div>
-              <div style={{ fontSize: 11, color: "#71717a", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>Aulas Concluídas</div>
+              <div style={{ fontSize: 11, color: "#4B5563", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>Aulas Concluídas</div>
             </div>
           </div>
 
           {/* Next Milestone */}
-          <div style={{ display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid rgba(255,255,255,0.06)", paddingLeft: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid #D1D5DB", paddingLeft: 24 }}>
             <div style={{
               width: 44, height: 44, borderRadius: 12,
               background: "rgba(139,92,246,0.12)", border: "1px solid rgba(139,92,246,0.2)",
               display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22,
             }}><Target size={22} strokeWidth={1.5} color="#a78bfa" /></div>
             <div>
-              <div style={{ fontSize: 20, fontWeight: 900, color: "#a78bfa", letterSpacing: "-0.02em" }}>
+              <div style={{ fontSize: 20, fontWeight: 900, color: "#6D28D9", letterSpacing: "-0.02em" }}>
                 {(() => {
                   const next = STREAK_MEDALS.find(m => streak.count < m.days);
                   return next ? `${next.days - streak.count}d` : <Star size={16} color="#FFD700" />;
                 })()}
               </div>
-              <div style={{ fontSize: 11, color: "#71717a", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>Próxima Medalha</div>
+              <div style={{ fontSize: 11, color: "#4B5563", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.04em" }}>Próxima Medalha</div>
             </div>
           </div>
         </div>
@@ -2220,16 +2041,16 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
       </div>
 
       {/* INTEGRATION CARDS — Next Mission + Weak Areas */}
-      <div className="resp-grid-2" style={{ maxWidth: 1100, margin: "24px auto 0", padding: "0 clamp(16px, 4vw, 48px)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <div className="resp-grid-2 aura-home-features" style={{ maxWidth: 1100, margin: "24px auto 0", padding: "0 clamp(16px, 4vw, 48px)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
         {/* Next Mission */}
         {nextMission && (
           <div style={{
-            background: "rgba(24,24,27,0.5)", backdropFilter: "blur(20px)",
-            border: "1px solid rgba(16,185,129,0.12)", borderRadius: 16, padding: "20px 22px",
+            background: "#FFFFFF", backdropFilter: "none",
+            border: "1.5px solid #111827", borderRadius: 16, padding: "20px 22px",
             cursor: "pointer", transition: "all 0.2s",
           }}
             onClick={() => onTreino?.()}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; e.currentTarget.style.boxShadow = "0 4px 20px rgba(16,185,129,0.1)"; }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; }}
             onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(16,185,129,0.12)"; e.currentTarget.style.boxShadow = "none"; }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
@@ -2238,14 +2059,14 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
                 background: `${ACCENT}15`, border: `1px solid ${ACCENT}25`,
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
-                <Footprints size={16} color={ACCENT} />
+                <Footprints size={16} color={ACCENT_DARK} />
               </div>
-              <span style={{ fontSize: 11, fontWeight: 800, color: ACCENT, textTransform: "uppercase", letterSpacing: "0.08em" }}>Próxima Missão</span>
+              <span style={{ fontSize: 11, fontWeight: 800, color: ACCENT_DARK, textTransform: "uppercase", letterSpacing: "0.08em" }}>Próxima Missão</span>
             </div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 4 }}>{nextMission.modulo.title}</div>
-            <div style={{ fontSize: 12, color: "#71717a" }}>{nextMission.area.title}</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "#111827", marginBottom: 4 }}>{nextMission.modulo.title}</div>
+            <div style={{ fontSize: 12, color: "#4B5563" }}>{nextMission.area.title}</div>
             {nextMission.modulo.progresso > 0 && (
-              <div style={{ marginTop: 10, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+              <div style={{ marginTop: 10, height: 4, borderRadius: 2, background: "#E5E7EB", overflow: "hidden" }}>
                 <div style={{ width: `${nextMission.modulo.progresso}%`, height: "100%", background: ACCENT, borderRadius: 2 }} />
               </div>
             )}
@@ -2255,32 +2076,32 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
         {/* Weak Areas from Simulado */}
         {weakRecommendations.length > 0 ? (
           <div style={{
-            background: "rgba(24,24,27,0.5)", backdropFilter: "blur(20px)",
-            border: "1px solid rgba(239,68,68,0.12)", borderRadius: 16, padding: "20px 22px",
+            background: "#FFFFFF", backdropFilter: "none",
+            border: "1.5px solid #111827", borderRadius: 16, padding: "20px 22px",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
               <div style={{
                 width: 32, height: 32, borderRadius: 8,
-                background: "rgba(239,68,68,0.12)", border: "1px solid rgba(239,68,68,0.25)",
+                background: "rgba(239,68,68,0.12)", border: "1.5px solid #111827",
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
                 <AlertTriangle size={16} color="#ef4444" />
               </div>
-              <span style={{ fontSize: 11, fontWeight: 800, color: "#ef4444", textTransform: "uppercase", letterSpacing: "0.08em" }}>Reforçar</span>
+              <span style={{ fontSize: 11, fontWeight: 800, color: "#B91C1C", textTransform: "uppercase", letterSpacing: "0.08em" }}>Reforçar</span>
             </div>
-            <p style={{ fontSize: 12, color: "#71717a", marginBottom: 10 }}>Baseado nos seus simulados:</p>
+            <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Baseado nos seus simulados:</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               {weakRecommendations.map(({ area, modulo }) => (
                 <div key={modulo.slug} onClick={() => setPanel({ area, modulo })} style={{
                   display: "flex", alignItems: "center", gap: 10, padding: "8px 10px",
-                  borderRadius: 8, background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`,
+                  borderRadius: 8, background: "#F3F4F6", border: `1.5px solid ${BORDER}`,
                   cursor: "pointer", transition: "all 0.2s",
                 }}
                   onMouseEnter={e => e.currentTarget.style.background = "rgba(239,68,68,0.06)"}
-                  onMouseLeave={e => e.currentTarget.style.background = "rgba(255,255,255,0.03)"}
+                  onMouseLeave={e => e.currentTarget.style.background = "#F3F4F6"}
                 >
                   {area.icon && <area.icon size={14} color="#ef4444" strokeWidth={1.5} />}
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#ccc", flex: 1 }}>{modulo.title}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "#374151", flex: 1 }}>{modulo.title}</span>
                   <ChevronRight size={12} color="#555" />
                 </div>
               ))}
@@ -2288,22 +2109,22 @@ function HomePage({ onOpenLesson, onClarityLab, searchQuery, onSearch, catalog, 
           </div>
         ) : !nextMission ? null : (
           <div style={{
-            background: "rgba(24,24,27,0.5)", backdropFilter: "blur(20px)",
-            border: "1px solid rgba(79,124,255,0.12)", borderRadius: 16, padding: "20px 22px",
+            background: "#FFFFFF", backdropFilter: "none",
+            border: "1.5px solid #111827", borderRadius: 16, padding: "20px 22px",
             cursor: "pointer",
           }} onClick={onSimulado}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
               <div style={{
                 width: 32, height: 32, borderRadius: 8,
-                background: "rgba(79,124,255,0.12)", border: "1px solid rgba(79,124,255,0.25)",
+                background: "rgba(79,124,255,0.12)", border: "1.5px solid #111827",
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
                 <Brain size={16} color="#4F7CFF" />
               </div>
-              <span style={{ fontSize: 11, fontWeight: 800, color: "#4F7CFF", textTransform: "uppercase", letterSpacing: "0.08em" }}>Simulado IA</span>
+              <span style={{ fontSize: 11, fontWeight: 800, color: "#1D4ED8", textTransform: "uppercase", letterSpacing: "0.08em" }}>Simulado IA</span>
             </div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Teste seus conhecimentos</div>
-            <div style={{ fontSize: 12, color: "#71717a" }}>Faça um simulado e descubra suas áreas fracas</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "#111827", marginBottom: 4 }}>Teste seus conhecimentos</div>
+            <div style={{ fontSize: 12, color: "#4B5563" }}>Faça um simulado e descubra suas áreas fracas</div>
           </div>
         )}
       </div>
@@ -2373,7 +2194,7 @@ const erros = [
 function Callout({ icon, title, children, color }) {
   const c = color || ACCENT;
   return (
-    <div style={{
+    <div className="aura-lesson-callout" style={{
       background: "#FAF8F3",
       border: `2px solid #111827`,
       borderLeft: `5px solid ${c}`,
@@ -2382,7 +2203,7 @@ function Callout({ icon, title, children, color }) {
       marginBottom: 20,
       boxShadow: "3px 3px 0px #111827",
     }}>
-      <p style={{ fontSize: 12, fontWeight: 900, color: c, margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8, letterSpacing: "0.04em", textTransform: "uppercase" }}>
+      <p style={{ fontSize: 12, fontWeight: 900, color: "#111827", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 8, letterSpacing: "0.04em", textTransform: "uppercase" }}>
         <span style={{ fontSize: 16 }}>{icon}</span>{title}
       </p>
       <div style={{ fontSize: 14, color: "#1F2937", lineHeight: 1.7, fontWeight: 600 }}>{children}</div>
@@ -2426,7 +2247,7 @@ function SecInferencia() {
       <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 18 }}>
         {[
           { label: "INFERÊNCIA", color: "#2563EB", bg: "#EFF6FF", icon: "🧠", def: "Identificar informações IMPLÍCITAS — o que está nas entrelinhas.", acoes: ["Sair do explícito para o implícito", "Concluir ideias a partir do que está escrito", "Ir além das palavras sem inventar"] },
-          { label: "DECODIFICAÇÃO", color: "#059669", bg: "#ECFDF5", icon: "🔍", def: "Localizar informações EXPLÍCITAS — o que está literalmente escrito.", acoes: ["Buscar dados concretos no texto", "Verificar palavras-chave", "Confirmar informações diretas"] },
+          { label: "DECODIFICAÇÃO", color: "#047857", bg: "#ECFDF5", icon: "🔍", def: "Localizar informações EXPLÍCITAS — o que está literalmente escrito.", acoes: ["Buscar dados concretos no texto", "Verificar palavras-chave", "Confirmar informações diretas"] },
         ].map(item => (
           <div key={item.label} style={{ background: item.bg, border: `2px solid #111827`, borderTop: `4px solid ${item.color}`, borderRadius: 12, padding: "18px 16px", boxShadow: "3px 3px 0px #111827" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
@@ -2451,7 +2272,7 @@ function SecInferencia() {
         <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           {[
             { label: "🔍 DECODIFICAÇÃO", color: "#2563EB", bg: "#EFF6FF", q: "O texto afirma que a linguagem de sinais é uma língua real?", r: "→ Sim. Está explícito na primeira linha." },
-            { label: "🧠 INFERÊNCIA", color: "#059669", bg: "#ECFDF5", q: "O autor considera as linguagens de sinais e faladas equivalentes?", r: "→ Sim. A comparação implica equiparação." },
+            { label: "🧠 INFERÊNCIA", color: "#047857", bg: "#ECFDF5", q: "O autor considera as linguagens de sinais e faladas equivalentes?", r: "→ Sim. A comparação implica equiparação." },
           ].map(item => (
             <div key={item.label} style={{ background: item.bg, border: `2px solid #111827`, borderRadius: 10, padding: "14px 16px", boxShadow: "2.5px 2.5px 0px #111827" }}>
               <p style={{ fontSize: 12, fontWeight: 900, color: item.color, margin: "0 0 6px" }}>{item.label}</p>
@@ -2686,8 +2507,8 @@ function SecGeneros() {
               <div style={{ flex: 1, paddingBottom: i < 3 ? 12 : 0, paddingTop: 8 }}>
                 <p style={{ fontSize: 13, color: "#374151", fontWeight: 600, margin: "0 0 4px" }}>{item.perg}</p>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "#22C97A15", border: "1px solid #22C97A30", color: "#22C97A", fontWeight: 700 }}>SIM {item.sim}</span>
-                  <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "#F3F4F6", border: `1px solid ${BORDER}`, color: "#4B5563" }}>NÃO {item.nao}</span>
+                  <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "#22C97A15", border: "1px solid #22C97A30", color: "#047857", fontWeight: 700 }}>SIM {item.sim}</span>
+                  <span style={{ fontSize: 11, padding: "2px 10px", borderRadius: 20, background: "#F3F4F6", border: `1.5px solid ${BORDER}`, color: "#4B5563" }}>NÃO {item.nao}</span>
                 </div>
               </div>
             </div>
@@ -2696,7 +2517,7 @@ function SecGeneros() {
       </div>
 
       {/* ── MINI QUIZ DE GÊNEROS ── */}
-      <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px" }}>
+      <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "20px 20px" }}>
         <p style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4B5563", marginBottom: 4 }}>⚡ Treino rápido — identifique o gênero</p>
         <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 18 }}>Questões retiradas da apostila. Use o fluxograma!</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -2707,7 +2528,7 @@ function SecGeneros() {
             return (
               <div key={qi} style={{ borderTop: qi > 0 ? `1px solid ${BORDER}` : "none", paddingTop: qi > 0 ? 18 : 0 }}>
                 <div style={{ display: "flex", gap: 10, marginBottom: 12, alignItems: "flex-start" }}>
-                  <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: RED + "20", border: `1px solid ${RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 900, color: RED, marginTop: 1 }}>{qi + 1}</span>
+                  <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: RED + "20", border: `1px solid ${RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, fontWeight: 900, color: "#B91C1C", marginTop: 1 }}>{qi + 1}</span>
                   <div>
                     <p style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.06em" }}>Leia o trecho e identifique o gênero:</p>
                     <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderLeft: "3px solid #F59E0B", borderRadius: "0 8px 8px 0", padding: "10px 12px", fontSize: 13, fontStyle: "italic", color: "#374151", lineHeight: 1.65 }}>
@@ -2735,7 +2556,7 @@ function SecGeneros() {
                 </div>
                 {revelado && (
                   <div style={{ marginLeft: 32, background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px" }}>
-                    <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 3px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
+                    <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#047857" : "#92400E", margin: "0 0 3px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
                     <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.feedback}</p>
                   </div>
                 )}
@@ -2746,7 +2567,7 @@ function SecGeneros() {
         {/* Botão confirmar */}
         {quizResp && Object.keys(quizResp).length === quizGeneros.length && !quizRev && (
           <button onClick={() => setQuizRev(true)}
-            style={{ marginTop: 16, padding: "9px 22px", borderRadius: 7, background: RED, border: "none", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
+            style={{ marginTop: 16, padding: "9px 22px", borderRadius: 7, background: "#FECACA", border: "2px solid #111827", color: "#111827", boxShadow: "3px 3px 0 #111827", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
             onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
           >Ver resultado</button>
         )}
@@ -2810,8 +2631,8 @@ function SecIdeias() {
       <SectionTitle number="5" title="Ideia Principal × Ideias Secundárias" subtitle="Saber distinguir o central do acessório é fundamental para questões de interpretação." />
       <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 16 }}>
         {[
-          { label: "IDEIA PRINCIPAL", color: RED, icon: "⭐", desc: "Aquela que norteia todas as outras. É o esqueleto do texto — sem ela, o texto não faz sentido.", como: ["Geralmente aparece no início do parágrafo", "Resume o assunto central", "Sem ela o texto perde o sentido"] },
-          { label: "IDEIAS SECUNDÁRIAS", color: "#4F7CFF", icon: "🔗", desc: "Dão progressão à ideia central: exemplos, explicações, comparações e dados que desenvolvem a principal.", como: ["Exemplos e ilustrações", "Dados estatísticos ou científicos", "Comparações e contra-argumentos"] },
+          { label: "IDEIA PRINCIPAL", color: "#B91C1C", icon: "⭐", desc: "Aquela que norteia todas as outras. É o esqueleto do texto — sem ela, o texto não faz sentido.", como: ["Geralmente aparece no início do parágrafo", "Resume o assunto central", "Sem ela o texto perde o sentido"] },
+          { label: "IDEIAS SECUNDÁRIAS", color: "#1D4ED8", icon: "🔗", desc: "Dão progressão à ideia central: exemplos, explicações, comparações e dados que desenvolvem a principal.", como: ["Exemplos e ilustrações", "Dados estatísticos ou científicos", "Comparações e contra-argumentos"] },
         ].map(item => (
           <div key={item.label} style={{ background: CARD_BG, border: `1px solid ${item.color}30`, borderRadius: 10, padding: "16px 16px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
@@ -2836,7 +2657,7 @@ function SecIdeias() {
           <span title="IDEIA SECUNDÁRIA — dado adicional" style={{ background: "#22C97A25", borderBottom: "2px solid #22C97A", padding: "1px 2px", cursor: "help", borderRadius: 2 }}>Apesar da diferença das vias neurais que atuam para sua articulação.</span>
         </p>
         <div style={{ display: "flex", gap: 14, marginTop: 12, flexWrap: "wrap" }}>
-          {[{ label: "Ideia principal", color: RED }, { label: "Ideia sec. — comparação", color: "#4F7CFF" }, { label: "Ideia sec. — dado", color: "#22C97A" }].map(l => (
+          {[{ label: "Ideia principal", color: "#B91C1C" }, { label: "Ideia sec. — comparação", color: "#1D4ED8" }, { label: "Ideia sec. — dado", color: "#047857" }].map(l => (
             <div key={l.label} style={{ display: "flex", alignItems: "center", gap: 5 }}>
               <div style={{ width: 10, height: 3, background: l.color, borderRadius: 2 }} />
               <span style={{ fontSize: 10, color: "#4B5563" }}>{l.label}</span>
@@ -2909,7 +2730,7 @@ function SecVariacao() {
       </div>
       <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         {variacoesData.map((v, i) => (
-          <div key={i} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderLeft: `3px solid ${v.cor}`, borderRadius: 10, padding: "16px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
+          <div key={i} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderLeft: `3px solid ${v.cor}`, borderRadius: 10, padding: "16px 16px", display: "flex", gap: 12, alignItems: "flex-start" }}>
             <div style={{ flexShrink: 0 }}>{v.Icon ? React.createElement(v.Icon, { size: 20, strokeWidth: 1.5, color: v.cor }) : null}</div>
             <div>
               <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 2px" }}>{v.tipo}</p>
@@ -2929,23 +2750,23 @@ function SecCoesaoCoerencia() {
       <SectionTitle number="8" title="Coesão e Coerência" subtitle="Os pilares da construção de sentido e ligação de ideias no texto." />
       <div className="resp-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
         {/* COESÃO */}
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderTop: `4px solid #4F7CFF`, borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderTop: `4px solid #4F7CFF`, borderRadius: 10, overflow: "hidden" }}>
           <div style={{ background: "#4F7CFF15", padding: "16px 20px", borderBottom: `1px solid ${BORDER}`, textAlign: "center" }}>
             <span style={{ fontSize: 24, display: "block", marginBottom: 6 }}>🔗</span>
-            <h3 style={{ fontSize: 16, fontWeight: 900, color: "#4F7CFF", margin: 0, letterSpacing: "0.05em" }}>COESÃO</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 900, color: "#1D4ED8", margin: 0, letterSpacing: "0.05em" }}>COESÃO</h3>
             <p style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", margin: "4px 0 0", textTransform: "uppercase" }}>Ligação de Ideias no Texto</p>
           </div>
           <div style={{ padding: "20px" }}>
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <span style={{ background: "#4F7CFF20", color: "#4F7CFF", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 4, letterSpacing: "0.05em" }}>REFERENCIAL</span>
+                <span style={{ background: "#4F7CFF20", color: "#1D4ED8", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 4, letterSpacing: "0.05em" }}>REFERENCIAL</span>
               </div>
               <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.6 }}>Insere e retoma referentes no texto (evitando repetições através de pronomes, sinônimos, etc).</p>
             </div>
             <div style={{ height: 1, background: BORDER, margin: "16px 0" }} />
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <span style={{ background: "#4F7CFF20", color: "#4F7CFF", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 4, letterSpacing: "0.05em" }}>SEQUENCIAL</span>
+                <span style={{ background: "#4F7CFF20", color: "#1D4ED8", fontSize: 10, fontWeight: 900, padding: "3px 8px", borderRadius: 4, letterSpacing: "0.05em" }}>SEQUENCIAL</span>
               </div>
               <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.6 }}>Utiliza conectivos (conjunções, preposições) para estabelecer ligação entre as ideias contidas na progressão textual.</p>
             </div>
@@ -2953,10 +2774,10 @@ function SecCoesaoCoerencia() {
         </div>
 
         {/* COERÊNCIA */}
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderTop: `4px solid #22C97A`, borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderTop: `4px solid #22C97A`, borderRadius: 10, overflow: "hidden" }}>
           <div style={{ background: "#22C97A15", padding: "16px 20px", borderBottom: `1px solid ${BORDER}`, textAlign: "center" }}>
             <span style={{ fontSize: 24, display: "block", marginBottom: 6 }}>🧠</span>
-            <h3 style={{ fontSize: 16, fontWeight: 900, color: "#22C97A", margin: 0, letterSpacing: "0.05em" }}>COERÊNCIA</h3>
+            <h3 style={{ fontSize: 16, fontWeight: 900, color: "#047857", margin: 0, letterSpacing: "0.05em" }}>COERÊNCIA</h3>
             <p style={{ fontSize: 11, fontWeight: 700, color: "#4B5563", margin: "4px 0 0", textTransform: "uppercase" }}>Estabelecimento de Sentido</p>
           </div>
           <div style={{ padding: "20px" }}>
@@ -2996,12 +2817,12 @@ function SecQuiz() {
           return (
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${rev ? (acertou ? "#22C97A40" : "#FF6B4A40") : BORDER}`, borderRadius: 10, padding: "18px 18px", overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 10, marginBottom: 14, alignItems: "flex-start" }}>
-                <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED }}>{qi + 1}</span>
+                <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#047857" : "#B91C1C") : RED }}>{qi + 1}</span>
                 <p style={{ fontSize: 13, fontWeight: 600, color: "#374151", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                 {q.opcoes.map((op, oi) => {
-                  let bg = "transparent", border = BORDER, cor = "#888";
+                  let bg = "#FFFFFF", border = BORDER, cor = "#374151";
                   if (rev) {
                     if (oi === q.correta) { bg = "#22C97A15"; border = "#22C97A50"; cor = "#22C97A"; }
                     else if (oi === resp && oi !== q.correta) { bg = "#FF6B4A15"; border = "#FF6B4A50"; cor = "#FF6B4A"; }
@@ -3019,13 +2840,13 @@ function SecQuiz() {
               </div>
               {resp !== undefined && !rev && (
                 <button onClick={() => setRevelados(r => ({ ...r, [q.id]: true }))}
-                  style={{ padding: "8px 18px", borderRadius: 7, background: RED, border: "none", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
+                  style={{ padding: "8px 18px", borderRadius: 7, background: "#FECACA", border: "2px solid #111827", color: "#111827", boxShadow: "3px 3px 0 #111827", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
                   onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
                 >Confirmar resposta</button>
               )}
               {rev && (
                 <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#047857" : "#92400E", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
                   <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
@@ -3049,7 +2870,7 @@ function SecResumo({ onHome, onNextLesson }) {
           { icon: "⭐", title: "Encontre a ideia principal", desc: "Ela é o mapa do texto. Identifique-a antes de responder." },
           { icon: "📋", title: "Identifique a tipologia", desc: "Cada tipologia pede um olhar diferente na interpretação." },
         ].map((item, i) => (
-          <div key={i} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "14px 14px", display: "flex", gap: 10, alignItems: "flex-start" }}>
+          <div key={i} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "14px 14px", display: "flex", gap: 10, alignItems: "flex-start" }}>
             <div style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0, background: RED + "15", border: `1px solid ${RED}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>{item.icon}</div>
             <div>
               <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", margin: "0 0 3px" }}>{item.title}</p>
@@ -3062,14 +2883,14 @@ function SecResumo({ onHome, onNextLesson }) {
           <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0 }}>Módulo concluído!</p>
           <button onClick={onNextLesson || onHome} style={{
             marginTop: 6, padding: "10px 24px", borderRadius: 8,
-            background: `linear-gradient(135deg, ${ACCENT}, #059669)`,
+            background: "#00E599",
             border: "none", color: "#111827", fontSize: 12, fontWeight: 700,
             cursor: "pointer", fontFamily: "inherit",
-            boxShadow: `0 4px 16px rgba(16,185,129,0.25)`,
+            boxShadow: `4px 4px 0 #111827`,
             transition: "all 0.25s",
           }}
-            onMouseEnter={e => { e.currentTarget.style.boxShadow = `0 8px 24px rgba(16,185,129,0.4)`; e.currentTarget.style.transform = "translateY(-1px)"; }}
-            onMouseLeave={e => { e.currentTarget.style.boxShadow = `0 4px 16px rgba(16,185,129,0.25)`; e.currentTarget.style.transform = "translateY(0)"; }}
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; e.currentTarget.style.transform = "translateY(-1px)"; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = "5px 5px 0 #111827"; e.currentTarget.style.transform = "translateY(0)"; }}
           >Próxima Aula →</button>
         </div>
       </div>
@@ -3182,8 +3003,8 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-fon-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
-              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#222", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
+              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#374151" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
+              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#FAF8F3", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
               {s}
             </button>
           ))}
@@ -3199,12 +3020,12 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
         {/* Module header */}
         <div style={{ marginBottom: 40, paddingBottom: 28, borderBottom: `1px solid ${BORDER}`, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
-            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{modulo.title}</h1>
-            <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine as regras de fonologia e acentuação gráfica de acordo com a norma-padrão.</p>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT_DARK, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, color: "#111827",  }}>{modulo.title}</h1>
+            <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine as regras de fonologia e acentuação gráfica de acordo com a norma-padrão.</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {[`${sections.length} seções`, "Conteúdo oficial IFRN"].map(b => (
-                <div key={b} style={{ padding: "3px 10px", borderRadius: 20, background: "#F3F4F6", border: `1px solid ${BORDER}`, fontSize: 10, color: "#4B5563" }}>{b}</div>
+                <div key={b} style={{ padding: "3px 10px", borderRadius: 20, background: "#F3F4F6", border: `1.5px solid ${BORDER}`, fontSize: 10, color: "#4B5563" }}>{b}</div>
               ))}
             </div>
           </div>
@@ -3214,15 +3035,15 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
           <section style={{ marginBottom: 52 }}>
             <SectionTitle number="1" title="Tipos de Fonemas" subtitle="Diferença entre vogais, consoantes e semivogais." />
             <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 12 }}>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #4F7CFF" }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #4F7CFF" }}>
                 <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Vogais</p>
                 <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.5 }}>Sons emitidos sem obstrução. Em toda sílaba, há uma vogal, mas apenas uma!</p>
               </div>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #22C97A" }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #22C97A" }}>
                 <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Consoantes</p>
                 <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.5 }}>Sons emitidos com obstrução. São apoios para vogais.</p>
               </div>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #F59E0B" }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px", borderLeft: "4px solid #F59E0B" }}>
                 <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Semivogais</p>
                 <p style={{ fontSize: 13, color: "#374151", margin: 0, lineHeight: 1.5 }}>Na pronúncia de determinada palavra, as semivogais possuem um som mais fraco que as vogais.</p>
               </div>
@@ -3235,7 +3056,7 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
             <SectionTitle number="2" title="Encontros Vocálicos" subtitle="Agrupamentos de vogais e semivogais." />
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 4px" }}>DITONGO</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#1D4ED8", margin: "0 0 4px" }}>DITONGO</p>
                 <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 10px" }}>Encontro de uma vogal e semivogal numa mesma sílaba.</p>
                 <div style={{ display: "flex", gap: 10 }}>
                   <div style={{ flex: 1, background: "#FAF8F3", border: "1.5px solid #111827", padding: "10px", borderRadius: 8 }}>
@@ -3249,12 +3070,12 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
                 </div>
               </div>
               <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 4px" }}>TRITONGO</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#047857", margin: "0 0 4px" }}>TRITONGO</p>
                 <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px" }}>Sequência de SV + V + SV numa só sílaba.</p>
                 <p style={{ fontSize: 13, color: "#374151", margin: 0, fontStyle: "italic" }}>Ex: Pa-ra-guai / quão</p>
               </div>
               <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 4px" }}>HIATO</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#92400E", margin: "0 0 4px" }}>HIATO</p>
                 <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px" }}>Vogais que pertencem a sílabas diferentes.</p>
                 <p style={{ fontSize: 13, color: "#374151", margin: 0, fontStyle: "italic" }}>Ex: sa-í-da / po-e-si-a</p>
               </div>
@@ -3271,7 +3092,7 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
               { l: "Trissílabas", d: "3 sílabas", e: "ci-ne-ma, pró-xi-mo" },
               { l: "Polissílabas", d: "4+ sílabas", e: "a-ve-ni-da, li-te-ra-tu-ra" }
               ].map(x => (
-                <div key={x.l} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 8, padding: "12px" }}>
+                <div key={x.l} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 8, padding: "12px" }}>
                   <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", margin: "0 0 2px" }}>{x.l}</p>
                   <p style={{ fontSize: 11, color: "#4B5563", margin: "0 0 6px" }}>{x.d}</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: 0, fontStyle: "italic" }}>{x.e}</p>
@@ -3304,22 +3125,22 @@ function LessonFonologia({ modulo, area, onHome, onNextLesson }) {
         <div id="sec-fon-4" style={{ scrollMarginTop: 68 }}>
           <section style={{ marginBottom: 52 }}>
             <SectionTitle number="5" title="Acentuação Gráfica" subtitle="Regras fundamentais de acentuação." />
-            <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
-              <p style={{ fontSize: 12, fontWeight: 900, color: RED, margin: "0 0 8px", textTransform: "uppercase" }}>Monossílabos e Oxítonas</p>
+            <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
+              <p style={{ fontSize: 12, fontWeight: 900, color: "#B91C1C", margin: "0 0 8px", textTransform: "uppercase" }}>Monossílabos e Oxítonas</p>
               <p style={{ fontSize: 13, color: "#374151", margin: "0 0 6px" }}>Acentuam-se os terminados em <strong>a(s), e(s), o(s)</strong>.</p>
               <p style={{ fontSize: 13, color: "#4B5563", margin: 0 }}>Oxítonas também acentuam-se terminadas em <strong>em(ens)</strong>.</p>
             </div>
-            <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
-              <p style={{ fontSize: 12, fontWeight: 900, color: "#4F7CFF", margin: "0 0 8px", textTransform: "uppercase" }}>Paroxítonas</p>
+            <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
+              <p style={{ fontSize: 12, fontWeight: 900, color: "#1D4ED8", margin: "0 0 8px", textTransform: "uppercase" }}>Paroxítonas</p>
               <p style={{ fontSize: 13, color: "#374151", margin: "0 0 6px" }}>SÃO ACENTUADOS OS QUE TERMINAM EM:</p>
               <p style={{ fontSize: 12, color: "#4B5563", margin: 0, lineHeight: 1.6 }}>-L, -R, -N, -X, -PS, -OM(ONS), -Ã(S), -ÃO(S), -UM(UNS), -I(S), -U(S), DITONGO ORAL</p>
             </div>
-            <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
-              <p style={{ fontSize: 12, fontWeight: 900, color: "#22C97A", margin: "0 0 8px", textTransform: "uppercase" }}>Proparoxítonas</p>
+            <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px", marginBottom: 12 }}>
+              <p style={{ fontSize: 12, fontWeight: 900, color: "#047857", margin: "0 0 8px", textTransform: "uppercase" }}>Proparoxítonas</p>
               <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0 }}>TODAS SÃO ACENTUADAS!</p>
             </div>
-            <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
-              <p style={{ fontSize: 12, fontWeight: 900, color: "#F59E0B", margin: "0 0 8px", textTransform: "uppercase" }}>Regra do Hiato</p>
+            <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
+              <p style={{ fontSize: 12, fontWeight: 900, color: "#92400E", margin: "0 0 8px", textTransform: "uppercase" }}>Regra do Hiato</p>
               <p style={{ fontSize: 13, color: "#374151", margin: 0 }}>Acentuam-se o "I" e "U" tônicos quando formam hiato com a vogal anterior, sozinhos na sílaba ou com "S".</p>
             </div>
           </section>
@@ -3360,12 +3181,12 @@ function SecQuizFormacao() {
           return (
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${rev ? (acertou ? "#22C97A40" : "#FF6B4A40") : BORDER}`, borderRadius: 10, padding: "18px 18px", overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 10, marginBottom: 14, alignItems: "flex-start" }}>
-                <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED }}>{qi + 1}</span>
+                <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#047857" : "#B91C1C") : RED }}>{qi + 1}</span>
                 <p style={{ fontSize: 13, fontWeight: 600, color: "#374151", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                 {q.opcoes.map((op, oi) => {
-                  let bg = "transparent", border = BORDER, cor = "#888";
+                  let bg = "#FFFFFF", border = BORDER, cor = "#374151";
                   if (rev) {
                     if (oi === q.correta) { bg = "#22C97A15"; border = "#22C97A50"; cor = "#22C97A"; }
                     else if (oi === resp && oi !== q.correta) { bg = "#FF6B4A15"; border = "#FF6B4A50"; cor = "#FF6B4A"; }
@@ -3383,13 +3204,13 @@ function SecQuizFormacao() {
               </div>
               {resp !== undefined && !rev && (
                 <button onClick={() => setRevelados(r => ({ ...r, [q.id]: true }))}
-                  style={{ padding: "8px 18px", borderRadius: 7, background: RED, border: "none", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
+                  style={{ padding: "8px 18px", borderRadius: 7, background: "#FECACA", border: "2px solid #111827", color: "#111827", boxShadow: "3px 3px 0 #111827", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
                   onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
                 >Confirmar resposta</button>
               )}
               {rev && (
                 <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#047857" : "#92400E", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
                   <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
@@ -3414,8 +3235,8 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-form-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
-              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#222", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
+              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#374151" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
+              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#FAF8F3", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
               {s}
             </button>
           ))}
@@ -3429,9 +3250,9 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
       {/* MAIN */}
       <main style={{ flex: 1, padding: "36px 44px 80px", overflowX: "hidden", maxWidth: 840 }}>
         <div style={{ marginBottom: 52, paddingBottom: 32, borderBottom: `1px solid rgba(16,185,129,0.1)` }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
-          <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{modulo.title}</h1>
-          <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Compreenda como as palavras são criadas e estruturadas em português, através da derivação, composição e outros processos.</p>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT_DARK, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
+          <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, color: "#111827",  }}>{modulo.title}</h1>
+          <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Compreenda como as palavras são criadas e estruturadas em português, através da derivação, composição e outros processos.</p>
         </div>
 
         <div id="sec-form-0" style={{ scrollMarginTop: 68 }}>
@@ -3445,22 +3266,22 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
                 <div style={{ borderLeft: "3px solid #4F7CFF", paddingLeft: 14 }}>
                   <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Prefixal</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo de prefixo à palavra primitiva.</p>
-                  <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>Ex: crer → <span style={{ color: "#111827" }}>des</span>crer | ler → <span style={{ color: "#111827" }}>re</span>ler</p>
+                  <p style={{ fontSize: 12, color: "#1D4ED8", margin: 0 }}>Ex: crer → <span style={{ color: "#111827" }}>des</span>crer | ler → <span style={{ color: "#111827" }}>re</span>ler</p>
                 </div>
                 <div style={{ borderLeft: "3px solid #22C97A", paddingLeft: 14 }}>
                   <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Sufixal</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo de sufixo, podendo mudar a classe gramatical.</p>
-                  <p style={{ fontSize: 12, color: "#22C97A", margin: 0 }}>Ex: atual → atual<span style={{ color: "#111827" }}>izar</span> | feliz → feliz<span style={{ color: "#111827" }}>mente</span></p>
+                  <p style={{ fontSize: 12, color: "#047857", margin: 0 }}>Ex: atual → atual<span style={{ color: "#111827" }}>izar</span> | feliz → feliz<span style={{ color: "#111827" }}>mente</span></p>
                 </div>
                 <div style={{ borderLeft: "3px solid #F59E0B", paddingLeft: 14 }}>
                   <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Prefixal e Sufixal</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo não simultâneo (se tirar um, a palavra ainda existe).</p>
-                  <p style={{ fontSize: 12, color: "#F59E0B", margin: 0 }}>Ex: <span style={{ color: "#111827" }}>des</span>leal<span style={{ color: "#111827" }}>dade</span> | <span style={{ color: "#111827" }}>in</span>feliz<span style={{ color: "#111827" }}>mente</span></p>
+                  <p style={{ fontSize: 12, color: "#92400E", margin: 0 }}>Ex: <span style={{ color: "#111827" }}>des</span>leal<span style={{ color: "#111827" }}>dade</span> | <span style={{ color: "#111827" }}>in</span>feliz<span style={{ color: "#111827" }}>mente</span></p>
                 </div>
                 <div style={{ borderLeft: "3px solid #EC4899", paddingLeft: 14 }}>
                   <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Parassintética</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Acréscimo SIMULTÂNEO de afixos (não existe só com um).</p>
-                  <p style={{ fontSize: 12, color: "#EC4899", margin: 0 }}>Ex: <span style={{ color: "#111827" }}>e</span>mud<span style={{ color: "#111827" }}>ecer</span> (não existe "emudo" nem "mudecer")</p>
+                  <p style={{ fontSize: 12, color: "#9D174D", margin: 0 }}>Ex: <span style={{ color: "#111827" }}>e</span>mud<span style={{ color: "#111827" }}>ecer</span> (não existe "emudo" nem "mudecer")</p>
                 </div>
                 <div style={{ borderLeft: "3px solid #8B5CF6", paddingLeft: 14 }}>
                   <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}>Regressiva / Imprópria</p>
@@ -3475,14 +3296,14 @@ function LessonFormacao({ modulo, area, onHome, onNextLesson }) {
           <section style={{ marginBottom: 52 }}>
             <SectionTitle number="2" title="Composição" subtitle="União de dois ou mais radicais." />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Justaposição</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Não ocorre alteração fonética (perda de som) ao juntar os radicais.</p>
                 <div style={{ background: "#22C97A15", borderLeft: "2px solid #22C97A", padding: "8px 10px", borderRadius: "0 6px 6px 0" }}>
                   <p style={{ fontSize: 12, color: "#374151", margin: 0, fontStyle: "italic" }}>couve-flor, passatempo, girassol</p>
                 </div>
               </div>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: "16px" }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 6px" }}>Aglutinação</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Ocorre supressão de um ou mais elementos fonéticos.</p>
                 <div style={{ background: "#F59E0B15", borderLeft: "2px solid #F59E0B", padding: "8px 10px", borderRadius: "0 6px 6px 0" }}>
@@ -3552,12 +3373,12 @@ function SecQuizClasses() {
           return (
             <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${rev ? (acertou ? "#22C97A40" : "#FF6B4A40") : BORDER}`, borderRadius: 10, padding: "18px 18px", overflow: "hidden" }}>
               <div style={{ display: "flex", gap: 10, marginBottom: 14, alignItems: "flex-start" }}>
-                <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED }}>{qi + 1}</span>
+                <span style={{ width: 22, height: 22, borderRadius: "50%", flexShrink: 0, background: rev ? (acertou ? "#22C97A20" : "#FF6B4A20") : RED + "20", border: `1px solid ${rev ? (acertou ? "#22C97A" : "#FF6B4A") : RED}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 900, color: rev ? (acertou ? "#047857" : "#B91C1C") : RED }}>{qi + 1}</span>
                 <p style={{ fontSize: 13, fontWeight: 600, color: "#374151", lineHeight: 1.55, margin: 0 }}>{q.pergunta}</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
                 {q.opcoes.map((op, oi) => {
-                  let bg = "transparent", border = BORDER, cor = "#888";
+                  let bg = "#FFFFFF", border = BORDER, cor = "#374151";
                   if (rev) {
                     if (oi === q.correta) { bg = "#22C97A15"; border = "#22C97A50"; cor = "#22C97A"; }
                     else if (oi === resp && oi !== q.correta) { bg = "#FF6B4A15"; border = "#FF6B4A50"; cor = "#FF6B4A"; }
@@ -3575,13 +3396,13 @@ function SecQuizClasses() {
               </div>
               {resp !== undefined && !rev && (
                 <button onClick={() => setRevelados(r => ({ ...r, [q.id]: true }))}
-                  style={{ padding: "8px 18px", borderRadius: 7, background: RED, border: "none", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
+                  style={{ padding: "8px 18px", borderRadius: 7, background: "#FECACA", border: "2px solid #111827", color: "#111827", boxShadow: "3px 3px 0 #111827", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
                   onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
                 >Confirmar resposta</button>
               )}
               {rev && (
                 <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#047857" : "#92400E", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
                   <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
@@ -3606,8 +3427,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-clas-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
-              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#222", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
+              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? RED + "15" : "transparent", border: `1px solid ${activeSec === i ? RED + "30" : "transparent"}`, color: activeSec === i ? "#374151" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
+              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? RED + "30" : "#FAF8F3", border: `1px solid ${activeSec === i ? RED + "50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? RED : "#444" }}>{i + 1}</span>
               {s}
             </button>
           ))}
@@ -3622,11 +3443,11 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
       <main style={{ flex: 1, padding: "36px 44px 80px", overflowX: "hidden", maxWidth: 840 }}>
         <div style={{ marginBottom: 40, paddingBottom: 28, borderBottom: `1px solid ${BORDER}`, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
-            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{modulo.title}</h1>
-            <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Compreenda as funções de cada classe de palavras na construção do sentido do texto.</p>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT_DARK, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, color: "#111827",  }}>{modulo.title}</h1>
+            <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Compreenda as funções de cada classe de palavras na construção do sentido do texto.</p>
           </div>
-          <button onClick={onClarityLab} style={{ padding: "10px 20px", background: "#F3F4F6", border: `1px solid ${BORDER}`, borderRadius: 8, color: RED, fontSize: 12, fontWeight: 800, cursor: "pointer", letterSpacing: "0.04em" }}>MODO FEYNMAN</button>
+          <button onClick={onClarityLab} style={{ padding: "10px 20px", background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8, color: "#B91C1C", fontSize: 12, fontWeight: 800, cursor: "pointer", letterSpacing: "0.04em" }}>MODO FEYNMAN</button>
         </div>
 
         <div id="sec-clas-0" style={{ scrollMarginTop: 68 }}>
@@ -3636,64 +3457,64 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {/* Main table replacement */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO</p>
+                <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#1D4ED8", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>PALAVRA DETERMINADA – NÚCLEO</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O <b style={{ color: "#4F7CFF" }}>GAROTO</b> INTELIGENTE</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE <b style={{ color: "#4F7CFF" }}>CANTO</b> MATINAL</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 4px", textAlign: "center" }}>O <b style={{ color: "#4F7CFF" }}>CANTAR</b> MATINAL</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O <b style={{ color: "#1D4ED8" }}>GAROTO</b> INTELIGENTE</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE <b style={{ color: "#1D4ED8" }}>CANTO</b> MATINAL</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 4px", textAlign: "center" }}>O <b style={{ color: "#1D4ED8" }}>CANTAR</b> MATINAL</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 8 }}>("cantar" passa de verbo a substantivo)</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS BONS <b style={{ color: "#4F7CFF" }}>ESTUDANTES</b></p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS BONS <b style={{ color: "#1D4ED8" }}>ESTUDANTES</b></p>
                 </div>
 
-                <div id="aura-topic-adjetivo" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px", textAlign: "center" }}>ADJETIVO</p>
+                <div id="aura-topic-adjetivo" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#047857", margin: "0 0 10px", textAlign: "center" }}>ADJETIVO</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE – QUALIFICADOR</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O GAROTO <b style={{ color: "#22C97A" }}>INTELIGENTE</b></p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>MATINAL</b></p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS <b style={{ color: "#22C97A" }}>BONS</b> ESTUDANTES</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>O GAROTO <b style={{ color: "#047857" }}>INTELIGENTE</b></p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#047857" }}>MATINAL</b></p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}>OS <b style={{ color: "#047857" }}>BONS</b> ESTUDANTES</p>
                 </div>
               </div>
 
               {/* Box Locuções */}
               <div style={{ background: "#22C97A15", border: "1px solid #22C97A40", borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px" }}>LOCUÇÕES</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#047857", margin: "0 0 10px" }}>LOCUÇÕES</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px" }}>Expressões que expressam o sentido de uma palavra.</p>
-                <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>MATINAL</b> (Adjetivo)</p>
-                <p style={{ fontSize: 13, color: "#111827", margin: "0 0 16px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#22C97A" }}>DA MANHÃ</b> (Locução adjetiva)</p>
-                <p style={{ fontSize: 13, fontWeight: 800, color: "#22C97A", margin: 0, textAlign: "center" }}>LOCUÇÃO ADJETIVA = PREPOSIÇÃO + SUBSTANTIVO</p>
+                <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#047857" }}>MATINAL</b> (Adjetivo)</p>
+                <p style={{ fontSize: 13, color: "#111827", margin: "0 0 16px", textAlign: "center" }}>AQUELE CANTO <b style={{ color: "#047857" }}>DA MANHÃ</b> (Locução adjetiva)</p>
+                <p style={{ fontSize: 13, fontWeight: 800, color: "#047857", margin: 0, textAlign: "center" }}>LOCUÇÃO ADJETIVA = PREPOSIÇÃO + SUBSTANTIVO</p>
               </div>
 
               {/* Artigo e Numeral */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <div id="aura-topic-artigo" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 10px", textAlign: "center" }}>ARTIGO</p>
+                <div id="aura-topic-artigo" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#92400E", margin: "0 0 10px", textAlign: "center" }}>ARTIGO</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE ESPECIFICADOR</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#F59E0B" }}>O</b> ESTUDANTE</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}><b style={{ color: "#F59E0B" }}>A</b> ESTUDANTE</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#92400E" }}>O</b> ESTUDANTE</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}><b style={{ color: "#92400E" }}>A</b> ESTUDANTE</p>
                 </div>
 
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                  <p style={{ fontSize: 13, fontWeight: 900, color: "#EC4899", margin: "0 0 10px", textAlign: "center" }}>NUMERAL</p>
+                <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                  <p style={{ fontSize: 13, fontWeight: 900, color: "#9D174D", margin: "0 0 10px", textAlign: "center" }}>NUMERAL</p>
                   <p style={{ fontSize: 11, color: "#4B5563", textAlign: "center", marginBottom: 16 }}>DETERMINANTE QUANTIFICADOR</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#EC4899" }}>DOIS</b> GAROTOS</p>
-                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}><b style={{ color: "#EC4899" }}>MEIA</b> PIZZA</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: "0 0 8px", textAlign: "center" }}><b style={{ color: "#9D174D" }}>DOIS</b> GAROTOS</p>
+                  <p style={{ fontSize: 13, color: "#111827", margin: 0, textAlign: "center" }}><b style={{ color: "#9D174D" }}>MEIA</b> PIZZA</p>
                 </div>
               </div>
 
               {/* Substantivo Concreto e Abstrato */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO CONCRETO</p>
-                  <p style={{ fontSize: 11, color: "#4F7CFF", textAlign: "center", marginBottom: 16 }}>EXISTÊNCIA INDEPENDENTE</p>
+                  <p style={{ fontSize: 11, color: "#1D4ED8", textAlign: "center", marginBottom: 16 }}>EXISTÊNCIA INDEPENDENTE</p>
                   <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Caderno</p>
                   <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Flor</p>
                   <p style={{ fontSize: 13, color: "#374151", margin: 0, textAlign: "center" }}>Ar</p>
                 </div>
 
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px", textAlign: "center" }}>SUBSTANTIVO ABSTRATO</p>
-                  <p style={{ fontSize: 11, color: "#EC4899", textAlign: "center", marginBottom: 16 }}>EXISTÊNCIA DEPENDENTE</p>
+                  <p style={{ fontSize: 11, color: "#9D174D", textAlign: "center", marginBottom: 16 }}>EXISTÊNCIA DEPENDENTE</p>
                   <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Saudade</p>
                   <p style={{ fontSize: 13, color: "#374151", margin: "0 0 4px", textAlign: "center" }}>Coragem</p>
                   <p style={{ fontSize: 13, color: "#374151", margin: 0, textAlign: "center" }}>Acesso</p>
@@ -3716,7 +3537,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
 
             <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 52 }}>
               {/* Pronomes Pessoais Table */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, overflow: "hidden" }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, overflow: "hidden" }}>
                 <div style={{ background: "#F3F4F6", border: "1.5px solid #111827", padding: "12px 16px", borderBottom: `1px solid ${BORDER}` }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: 0, textAlign: "center" }}>TABELA DOS PRONOMES PESSOAIS</p>
                 </div>
@@ -3756,19 +3577,19 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
 
               {/* Atenção BOX */}
               <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: RED, margin: "0 0 8px" }}>ATENÇÃO, FORMAS ESPECIAIS!</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", margin: "0 0 8px" }}>ATENÇÃO, FORMAS ESPECIAIS!</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
                   <div>
                     <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Verbos terminados em <strong>-z, -s ou -r</strong>: o pronome assume a forma <strong>lo, los, la, las</strong>.</p>
-                    <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>fiz + o = fi-lo</p>
-                    <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>fazeis + o = fazê-lo</p>
-                    <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>dizer + a = dizê-la</p>
+                    <p style={{ fontSize: 12, color: "#1D4ED8", margin: "0 0 4px" }}>fiz + o = fi-lo</p>
+                    <p style={{ fontSize: 12, color: "#1D4ED8", margin: "0 0 4px" }}>fazeis + o = fazê-lo</p>
+                    <p style={{ fontSize: 12, color: "#1D4ED8", margin: 0 }}>dizer + a = dizê-la</p>
                   </div>
                   <div>
                     <p style={{ fontSize: 12, color: "#374151", margin: "0 0 10px", lineHeight: 1.5 }}>Verbos terminados em <strong>som nasal</strong>: o pronome assume as formas <strong>no, nos, na, nas</strong>.</p>
-                    <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>viram + o = viram-no</p>
-                    <p style={{ fontSize: 12, color: "#4F7CFF", margin: "0 0 4px" }}>repõe + os = repõe-nos</p>
-                    <p style={{ fontSize: 12, color: "#4F7CFF", margin: 0 }}>retém + a = retém-na</p>
+                    <p style={{ fontSize: 12, color: "#1D4ED8", margin: "0 0 4px" }}>viram + o = viram-no</p>
+                    <p style={{ fontSize: 12, color: "#1D4ED8", margin: "0 0 4px" }}>repõe + os = repõe-nos</p>
+                    <p style={{ fontSize: 12, color: "#1D4ED8", margin: 0 }}>retém + a = retém-na</p>
                   </div>
                 </div>
               </div>
@@ -3777,14 +3598,14 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 8px" }}>Uniformidade de Tratamento</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 12px", lineHeight: 1.5 }}>Ao longo do texto, não mude a pessoa do tratamento. Se chamamos alguém de "você", não usamos "te" ou "teu".</p>
-                <p style={{ fontSize: 12, color: "#FF6B4A", margin: "0 0 4px" }}>✗ Quando você vier, eu te abraçarei e enrolar-me-ei nos teus cabelos.</p>
-                <p style={{ fontSize: 12, color: "#22C97A", margin: "0 0 4px" }}>✓ Quando você vier, eu a abraçarei e enrolar-me-ei nos seus cabelos.</p>
-                <p style={{ fontSize: 12, color: "#22C97A", margin: 0 }}>✓ Quando tu vieres, eu te abraçarei e enrolar-me-ei nos teus cabelos.</p>
+                <p style={{ fontSize: 12, color: "#B91C1C", margin: "0 0 4px" }}>✗ Quando você vier, eu te abraçarei e enrolar-me-ei nos teus cabelos.</p>
+                <p style={{ fontSize: 12, color: "#047857", margin: "0 0 4px" }}>✓ Quando você vier, eu a abraçarei e enrolar-me-ei nos seus cabelos.</p>
+                <p style={{ fontSize: 12, color: "#047857", margin: 0 }}>✓ Quando tu vieres, eu te abraçarei e enrolar-me-ei nos teus cabelos.</p>
               </div>
 
               {/* Grid 2 cols for Possessivos and Demonstrativos */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                   <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Demonstrativos</p>
                   <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 12px" }}>Explicita posição em relação ao espaço, tempo ou discurso.</p>
 
@@ -3807,7 +3628,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                  <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                     <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Possessivos</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px" }}>Indicam a pessoa gramatical e posse.</p>
                     <p style={{ fontSize: 12, color: "#374151", margin: "0 0 4px" }}><strong>1ª pessoa:</strong> meu, minha, nosso, nossa.</p>
@@ -3815,7 +3636,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                     <p style={{ fontSize: 12, color: "#374151", margin: 0 }}><strong>3ª pessoa:</strong> seu, sua.</p>
                   </div>
 
-                  <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                  <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                     <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Indefinidos & Interrogativos</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 8px", lineHeight: 1.5 }}><strong>Indefinidos:</strong> algum, nenhum, todo, muito, pouco, tanto, quanto, qualquer, tudo, nada, algo.</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}><strong>Interrogativos:</strong> Que, Quem, Qual, Quanto.</p>
@@ -3824,19 +3645,19 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* Pronomes Relativos */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 10px" }}>Pronomes Relativos</p>
                 <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 16px", lineHeight: 1.5 }}>Representam nomes já mencionados anteriormente e com os quais se relacionam. Introduzem as orações subordinadas adjetivas.</p>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                  <div style={{ border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
+                  <div style={{ border: `1.5px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
                     <div style={{ background: "#F3F4F6", border: "1.5px solid #111827", padding: "8px 12px", borderBottom: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: 0 }}>VARIÁVEIS</p></div>
                     <div style={{ padding: 12, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                       <p style={{ fontSize: 12, color: "#374151", margin: 0 }}>o qual, os quais<br />cujo, cujos<br />quanto, quantos</p>
                       <p style={{ fontSize: 12, color: "#374151", margin: 0 }}>a qual, as quais<br />cuja, cujas<br />quanta, quantas</p>
                     </div>
                   </div>
-                  <div style={{ border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
+                  <div style={{ border: `1.5px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
                     <div style={{ background: "#F3F4F6", border: "1.5px solid #111827", padding: "8px 12px", borderBottom: `1px solid ${BORDER}` }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: 0 }}>INVARIÁVEIS</p></div>
                     <div style={{ padding: 12 }}>
                       <p style={{ fontSize: 12, color: "#374151", margin: 0 }}>quem, que, onde</p>
@@ -3882,7 +3703,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                 { t: "FEN NATUREZA", e: "Choveu na cidade", c: "#3B82F6" },
                 { t: "EXISTÊNCIA", e: "Há muitos alunos", c: "#F59E0B" }
               ].map(x => (
-                <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderTop: `3px solid ${x.c}`, borderRadius: 8, padding: 12 }}>
+                <div key={x.t} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderTop: `3px solid ${x.c}`, borderRadius: 8, padding: 12 }}>
                   <p style={{ fontSize: 11, fontWeight: 900, color: "#111827", margin: "0 0 8px" }}>{x.t}</p>
                   <p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.5 }}>Ex: {x.e}</p>
                 </div>
@@ -3891,8 +3712,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
 
             {/* MARIO */}
             <div style={{ background: "#F3F4F6", border: `2px solid ${RED}`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 20, marginBottom: 20, position: "relative", overflow: "hidden" }}>
-              <div style={{ position: "absolute", top: -20, right: -20, opacity: 0.1, fontSize: 150, fontWeight: 900, color: RED, userSelect: "none" }}>M</div>
-              <p style={{ fontSize: 13, fontWeight: 900, color: RED, margin: "0 0 8px" }}>VERBOS IRREGULARES (MARIO)</p>
+              <div style={{ position: "absolute", top: -20, right: -20, opacity: 0.1, fontSize: 150, fontWeight: 900, color: "#B91C1C", userSelect: "none" }}>M</div>
+              <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", margin: "0 0 8px" }}>VERBOS IRREGULARES (MARIO)</p>
               <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", maxWidth: "80%" }}>Verbos terminados em -IAR que conjugam diferentemente dos outros.</p>
 
               <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 20, alignItems: "center" }}>
@@ -3904,37 +3725,37 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                     ["I", "NCENDIAR/INTERMEDIAR"],
                     ["O", "DIAR"]
                   ].map(x => (
-                    <p key={x[0]} style={{ fontSize: 14, fontWeight: 800, color: "#eee", margin: "0 0 4px" }}><span style={{ color: RED }}>{x[0]}</span>{x[1]}</p>
+                    <p key={x[0]} style={{ fontSize: 14, fontWeight: 800, color: "#111827", margin: "0 0 4px" }}><span style={{ color: "#B91C1C" }}>{x[0]}</span>{x[1]}</p>
                   ))}
                 </div>
                 <div style={{ borderLeft: `1px solid ${BORDER}`, paddingLeft: 20 }}>
-                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 6px" }}>Exemplo (Eu): <span style={{ color: RED }}>medeio</span> / <span style={{ color: RED }}>anseio</span> / <span style={{ color: RED }}>remedeio</span></p>
-                  <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Exemplo (Ele): <span style={{ color: RED }}>odeia</span> / <span style={{ color: RED }}>medeia</span> / <span style={{ color: RED }}>intermedeia</span></p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 6px" }}>Exemplo (Eu): <span style={{ color: "#B91C1C" }}>medeio</span> / <span style={{ color: "#B91C1C" }}>anseio</span> / <span style={{ color: "#B91C1C" }}>remedeio</span></p>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Exemplo (Ele): <span style={{ color: "#B91C1C" }}>odeia</span> / <span style={{ color: "#B91C1C" }}>medeia</span> / <span style={{ color: "#B91C1C" }}>intermedeia</span></p>
                 </div>
               </div>
             </div>
 
             {/* Vozes Verbais */}
-            <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, overflow: "hidden", marginBottom: 20 }}>
+            <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, overflow: "hidden", marginBottom: 20 }}>
               <div style={{ background: RED, padding: "12px 16px" }}>
                 <p style={{ fontSize: 14, fontWeight: 900, color: "#111827", margin: 0, textAlign: "center" }}>VOZES VERBAIS</p>
               </div>
               <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ background: "#FFFBEB", border: "1.5px solid #F59E0B", borderRadius: 6, padding: 12 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: "#F59E0B", margin: "0 0 6px", textAlign: "center" }}>VOZ ATIVA: QUANDO O SUJEITO PRATICA A AÇÃO</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: "#92400E", margin: "0 0 6px", textAlign: "center" }}>VOZ ATIVA: QUANDO O SUJEITO PRATICA A AÇÃO</p>
                   <p style={{ fontSize: 12, color: "#111827", margin: 0, textAlign: "center" }}>LUCAS BANHOU A CRIANÇA.</p>
                 </div>
                 <div style={{ background: "#FFFBEB", border: "1.5px solid #F59E0B", borderRadius: 6, padding: 12 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: "#F59E0B", margin: "0 0 6px", textAlign: "center" }}>VOZ PASSIVA: QUANDO O SUJEITO SOFRE A AÇÃO</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: "#92400E", margin: "0 0 6px", textAlign: "center" }}>VOZ PASSIVA: QUANDO O SUJEITO SOFRE A AÇÃO</p>
                   <p style={{ fontSize: 12, color: "#111827", margin: 0, textAlign: "center" }}>A CRIANÇA FOI BANHADA POR LUCAS.</p>
                 </div>
                 <div style={{ background: "#FFFBEB", border: "1.5px solid #F59E0B", borderRadius: 6, padding: 12 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: "#F59E0B", margin: "0 0 6px", textAlign: "center" }}>VOZ REFLEXIVA: QUANDO O SUJEITO PRATICA E SOFRE A AÇÃO</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: "#92400E", margin: "0 0 6px", textAlign: "center" }}>VOZ REFLEXIVA: QUANDO O SUJEITO PRATICA E SOFRE A AÇÃO</p>
                   <p style={{ fontSize: 12, color: "#111827", margin: 0, textAlign: "center" }}>LUCAS BANHOU-SE NO RIO.</p>
                 </div>
 
                 <div style={{ marginTop: 16 }}>
-                  <p style={{ fontSize: 12, fontWeight: 900, color: "#111827", margin: "0 0 12px", textAlign: "center", background: "#333", padding: "8px", borderRadius: 4 }}>TROCA DAS VOZES VERBAIS</p>
+                  <p style={{ fontSize: 12, fontWeight: 900, color: "#111827", margin: "0 0 12px", textAlign: "center", background: "#E5E7EB", padding: "8px", borderRadius: 4 }}>TROCA DAS VOZES VERBAIS</p>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 16 }}>
                     <div style={{ background: "#8B5CF6", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>LUCAS</div>
                     <div style={{ background: "#3B82F6", padding: 12, borderRadius: 6, textAlign: "center", color: "#111827", fontSize: 11, fontWeight: 800 }}>COMPROU</div>
@@ -3953,7 +3774,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 16px", textAlign: "center" }}>FORMAS NOMINAIS</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
                   <div style={{ textAlign: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 4px" }}>Infinitivo</p><p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Termina em -r</p></div>
@@ -3961,7 +3782,7 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                   <div style={{ textAlign: "center" }}><p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 4px" }}>Particípio</p><p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>-ado, -ido ou irreg.</p></div>
                 </div>
               </div>
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 8px", textAlign: "center" }}>LOCUÇÃO VERBAL</p>
                 <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 12px", textAlign: "center" }}>Junção de verbos para expressar um evento.</p>
                 <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: 10, textAlign: "center" }}>
@@ -3973,19 +3794,19 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {/* Particípio Abundante Box */}
               <div style={{ background: "#F3F4F6", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: RED, margin: "0 0 12px", textAlign: "center" }}>PARTICÍPIO ABUNDANTE</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", margin: "0 0 12px", textAlign: "center" }}>PARTICÍPIO ABUNDANTE</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", textAlign: "center", lineHeight: 1.5 }}>Verbos que possuem duas formas no particípio. Use o verbo auxiliar correto:</p>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-                  <div style={{ border: `1px solid ${BORDER}`, background: CARD_BG, borderRadius: 8, padding: 16 }}>
+                  <div style={{ border: `1.5px solid ${BORDER}`, background: CARD_BG, borderRadius: 8, padding: 16 }}>
                     <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px", textAlign: "center" }}>FORMA REGULAR (ado/ido)</p>
-                    <p style={{ fontSize: 11, color: "#4F7CFF", margin: "0 0 14px", textAlign: "center", fontWeight: 700 }}>VERBOS AUXILIARES: TER ou HAVER</p>
+                    <p style={{ fontSize: 11, color: "#1D4ED8", margin: "0 0 14px", textAlign: "center", fontWeight: 700 }}>VERBOS AUXILIARES: TER ou HAVER</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Ex: Ele já <strong style={{ color: "#111827" }}>tinha aceitado</strong>.</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Ex: Eu <strong style={{ color: "#111827" }}>havia pagado</strong> a conta.</p>
                   </div>
-                  <div style={{ border: `1px solid ${BORDER}`, background: CARD_BG, borderRadius: 8, padding: 16 }}>
+                  <div style={{ border: `1.5px solid ${BORDER}`, background: CARD_BG, borderRadius: 8, padding: 16 }}>
                     <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px", textAlign: "center" }}>FORMA IRREGULAR (curta)</p>
-                    <p style={{ fontSize: 11, color: "#F59E0B", margin: "0 0 14px", textAlign: "center", fontWeight: 700 }}>VERBOS AUXILIARES: SER ou ESTAR</p>
+                    <p style={{ fontSize: 11, color: "#92400E", margin: "0 0 14px", textAlign: "center", fontWeight: 700 }}>VERBOS AUXILIARES: SER ou ESTAR</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: "0 0 4px" }}>Ex: O acordo <strong style={{ color: "#111827" }}>foi aceito</strong>.</p>
                     <p style={{ fontSize: 12, color: "#4B5563", margin: 0 }}>Ex: A conta já <strong style={{ color: "#111827" }}>está paga</strong>.</p>
                   </div>
@@ -3993,19 +3814,19 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* Modos Verbais */}
-              <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+              <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
                 <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", margin: "0 0 12px", textAlign: "center" }}>MODOS VERBAIS & CORRELAÇÃO</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 20 }}>
                   <div style={{ background: "#22C97A15", padding: "12px", borderRadius: 8, textAlign: "center" }}>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: "#22C97A", margin: "0 0 4px" }}>INDICATIVO</p>
+                    <p style={{ fontSize: 12, fontWeight: 800, color: "#047857", margin: "0 0 4px" }}>INDICATIVO</p>
                     <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Certeza ("cheguei")</p>
                   </div>
                   <div style={{ background: "#F59E0B15", padding: "12px", borderRadius: 8, textAlign: "center" }}>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: "#F59E0B", margin: "0 0 4px" }}>SUBJUNTIVO</p>
+                    <p style={{ fontSize: 12, fontWeight: 800, color: "#92400E", margin: "0 0 4px" }}>SUBJUNTIVO</p>
                     <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Dúvida / Hipótese ("chegasse")</p>
                   </div>
                   <div style={{ background: "#EC489915", padding: "12px", borderRadius: 8, textAlign: "center" }}>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: "#EC4899", margin: "0 0 4px" }}>IMPERATIVO</p>
+                    <p style={{ fontSize: 12, fontWeight: 800, color: "#9D174D", margin: "0 0 4px" }}>IMPERATIVO</p>
                     <p style={{ fontSize: 11, color: "#4B5563", margin: 0 }}>Ordem</p>
                   </div>
                 </div>
@@ -4014,25 +3835,25 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
                   <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ fontSize: 11, color: "#4B5563" }}>Pretérito Imperfeito (Sub) ⇆ Futuro do Pretérito (Ind)</span>
-                    <span style={{ fontSize: 12, color: "#374151" }}>Se eu <span style={{ color: RED }}>tivesse</span> estudado, <span style={{ color: RED }}>teria</span> passado.</span>
+                    <span style={{ fontSize: 12, color: "#374151" }}>Se eu <span style={{ color: "#B91C1C" }}>tivesse</span> estudado, <span style={{ color: "#B91C1C" }}>teria</span> passado.</span>
                   </div>
                   <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ fontSize: 11, color: "#4B5563" }}>Presente (Sub) ⇆ Presente (Ind)</span>
-                    <span style={{ fontSize: 12, color: "#374151" }}><span style={{ color: RED }}>Quero</span> que todos <span style={{ color: RED }}>aprendam</span>.</span>
+                    <span style={{ fontSize: 12, color: "#374151" }}><span style={{ color: "#B91C1C" }}>Quero</span> que todos <span style={{ color: "#B91C1C" }}>aprendam</span>.</span>
                   </div>
                   <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ fontSize: 11, color: "#4B5563" }}>Futuro (Sub) ⇆ Futuro do Presente (Ind)</span>
-                    <span style={{ fontSize: 12, color: "#374151" }}>Quando vocês <span style={{ color: RED }}>errarem</span>, <span style={{ color: RED }}>aprenderão</span> também.</span>
+                    <span style={{ fontSize: 12, color: "#374151" }}>Quando vocês <span style={{ color: "#B91C1C" }}>errarem</span>, <span style={{ color: "#B91C1C" }}>aprenderão</span> também.</span>
                   </div>
                 </div>
               </div>
 
               {/* ADVÉRBIOS */}
-              <div id="aura-topic-adverbio" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#4F7CFF", margin: "0 0 10px" }}>ADVÉRBIOS E LOCUÇÕES ADVERBIAIS</p>
+              <div id="aura-topic-adverbio" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#1D4ED8", margin: "0 0 10px" }}>ADVÉRBIOS E LOCUÇÕES ADVERBIAIS</p>
                 <div style={{ borderLeft: "3px solid #4F7CFF", paddingLeft: 12, marginBottom: 16 }}>
                   <p style={{ fontSize: 12, color: "#374151", margin: "0 0 6px", lineHeight: 1.5 }}>Modificam verbo, adjetivo ou outro advérbio. São palavras <strong style={{ color: "#111827" }}>INVARIÁVEIS</strong>.</p>
-                  <p style={{ fontSize: 12, color: "#111827", margin: 0 }}>Neymar joga <strong style={{ color: "#4F7CFF" }}>bem</strong>. / Neymar joga <strong style={{ color: "#4F7CFF" }}>muito</strong> bem. / Neymar é feio <strong style={{ color: "#4F7CFF" }}>demais</strong>.</p>
+                  <p style={{ fontSize: 12, color: "#111827", margin: 0 }}>Neymar joga <strong style={{ color: "#1D4ED8" }}>bem</strong>. / Neymar joga <strong style={{ color: "#1D4ED8" }}>muito</strong> bem. / Neymar é feio <strong style={{ color: "#1D4ED8" }}>demais</strong>.</p>
                 </div>
 
                 <p style={{ fontSize: 12, fontWeight: 800, color: "#374151", margin: "0 0 8px" }}>Sempre exprimem circunstâncias:</p>
@@ -4050,12 +3871,12 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* PREPOSIÇÕES */}
-              <div id="aura-topic-preposicao" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#22C97A", margin: "0 0 10px" }}>PREPOSIÇÕES</p>
+              <div id="aura-topic-preposicao" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#047857", margin: "0 0 10px" }}>PREPOSIÇÕES</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 12px", lineHeight: 1.5 }}>São conectivos solicitados por um nome (substantivo, adjetivo, advérbio) ou verbo.</p>
 
                 <div style={{ background: "#FAF8F3", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 6, padding: 12, marginBottom: 16 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: "#22C97A", margin: "0 0 6px", textAlign: "center" }}>AS PREPOSIÇÕES (Ritmo Escravos de Jó)</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: "#047857", margin: "0 0 6px", textAlign: "center" }}>AS PREPOSIÇÕES (Ritmo Escravos de Jó)</p>
                   <p style={{ fontSize: 11, color: "#374151", margin: 0, textAlign: "center", lineHeight: 1.5 }}>A, ANTE, APÓS<br />ATÉ, COM, CONTRA, DE,<br />DESDE, ENTRE, PARA, EM, PERANTE, POR<br />SEM, SOBRE, TRÁS,<br />SEM, SOB, TRÁS,<br />SEM, SOB, TRÁS, TRÁS, TRÁS.</p>
                 </div>
 
@@ -4073,11 +3894,11 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* CONJUNÇÕES */}
-              <div id="aura-topic-conjuncao" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#F59E0B", margin: "0 0 10px" }}>CONJUNÇÕES</p>
+              <div id="aura-topic-conjuncao" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#92400E", margin: "0 0 10px" }}>CONJUNÇÕES</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 16px", lineHeight: 1.5 }}>Conectivos que ligam orações ou termos de mesmo valor sintático.</p>
 
-                <div style={{ border: `1px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
+                <div style={{ border: `1.5px solid ${BORDER}`, borderRadius: 8, overflow: "hidden" }}>
                   <div style={{ display: "grid", gridTemplateColumns: "2fr 3fr 3fr", background: "#F3F4F6", border: "1.5px solid #111827", borderBottom: `1px solid ${BORDER}` }}>
                     <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#374151", margin: 0 }}>TIPO</p></div>
                     <div style={{ padding: "8px 10px" }}><p style={{ fontSize: 11, fontWeight: 800, color: "#374151", margin: 0 }}>CONECTIVOS</p></div>
@@ -4097,8 +3918,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
                     ["PROPORCIONAIS", "À medida que, À proporção que", "À medida que estudo, aprendo."],
                     ["TEMPORAIS", "Quando, Enquanto, Assim que, Logo que", "Quando chegar, ficarei feliz."]
                   ].map((row, i) => (
-                    <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 3fr 3fr", borderBottom: i < 11 ? `1px solid ${BORDER}` : "none", background: i % 2 === 0 ? "transparent" : "#1a1a1a" }}>
-                      <div style={{ padding: "10px", display: "flex", alignItems: "center" }}><p style={{ fontSize: 11, fontWeight: 700, color: "#F59E0B", margin: 0 }}>{row[0]}</p></div>
+                    <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 3fr 3fr", borderBottom: i < 11 ? `1px solid ${BORDER}` : "none", background: i % 2 === 0 ? "transparent" : "#FAF8F3" }}>
+                      <div style={{ padding: "10px", display: "flex", alignItems: "center" }}><p style={{ fontSize: 11, fontWeight: 700, color: "#92400E", margin: 0 }}>{row[0]}</p></div>
                       <div style={{ padding: "10px", display: "flex", alignItems: "center", borderLeft: `1px solid ${BORDER}` }}><p style={{ fontSize: 11, color: "#374151", margin: 0, lineHeight: 1.4 }}>{row[1]}</p></div>
                       <div style={{ padding: "10px", display: "flex", alignItems: "center", borderLeft: `1px solid ${BORDER}` }}><p style={{ fontSize: 11, color: "#4B5563", margin: 0, lineHeight: 1.4, fontStyle: "italic" }}>{row[2]}</p></div>
                     </div>
@@ -4107,8 +3928,8 @@ function LessonClasses({ modulo, area, onHome, onClarityLab, onNextLesson }) {
               </div>
 
               {/* INTERJEIÇÃO */}
-              <div id="aura-topic-interjeicao" style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderLeft: "4px solid #EC4899", borderRadius: 10, padding: 16 }}>
-                <p style={{ fontSize: 13, fontWeight: 900, color: "#EC4899", margin: "0 0 6px" }}>INTERJEIÇÃO</p>
+              <div id="aura-topic-interjeicao" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderLeft: "4px solid #EC4899", borderRadius: 10, padding: 16 }}>
+                <p style={{ fontSize: 13, fontWeight: 900, color: "#9D174D", margin: "0 0 6px" }}>INTERJEIÇÃO</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: "0 0 8px", lineHeight: 1.5 }}>Expressa sentimentos e emoções agudas. Raramente abordada, mas importante.</p>
                 <p style={{ fontSize: 12, color: "#374151", margin: 0, fontStyle: "italic", fontWeight: 700 }}>Meu Deus! Droga! Parabéns!</p>
               </div>
@@ -4156,7 +3977,7 @@ function SecFraseOracao() {
       <SectionTitle number="1" title="Frase, Oração e Período" subtitle="A base da organização das sentenças." />
       <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 18 }}>
         <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, margin: "0 0 16px" }}>
-          Na sintaxe, não estudamos a classificação gramatical (morfologia), mas sim as <strong style={{ color: RED }}>funções</strong> que as palavras exercem na frase.
+          Na sintaxe, não estudamos a classificação gramatical (morfologia), mas sim as <strong style={{ color: "#B91C1C" }}>funções</strong> que as palavras exercem na frase.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
           {[
@@ -4164,8 +3985,8 @@ function SecFraseOracao() {
             { t: "ORAÇÃO", d: "Frase que contém verbo (ou locução).", e: "Tenha um bom dia!" },
             { t: "PERÍODO", d: "Organização de uma ou mais orações.", e: "Período Simples ou Composto." }
           ].map(x => (
-            <div key={x.t} style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
-              <p style={{ fontSize: 11, fontWeight: 900, color: RED, marginBottom: 4 }}>{x.t}</p>
+            <div key={x.t} style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1.5px solid ${BORDER}` }}>
+              <p style={{ fontSize: 11, fontWeight: 900, color: "#B91C1C", marginBottom: 4 }}>{x.t}</p>
               <p style={{ fontSize: 12, color: "#111827", marginBottom: 6 }}>{x.d}</p>
               <p style={{ fontSize: 11, color: "#4B5563", fontStyle: "italic" }}>Ex: {x.e}</p>
             </div>
@@ -4173,17 +3994,17 @@ function SecFraseOracao() {
         </div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 12 }}>PERÍODO SIMPLES</p>
           <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Possui apenas uma oração (chamada de oração absoluta).</p>
-          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 10, borderRadius: 6, fontSize: 13, color: RED }}>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 10, borderRadius: 6, fontSize: 13, color: "#B91C1C" }}>
             "Tenha um bom dia!"
           </div>
         </div>
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 12 }}>PERÍODO COMPOSTO</p>
           <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>Possui duas ou mais orações.</p>
-          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 10, borderRadius: 6, fontSize: 13, color: RED }}>
+          <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 10, borderRadius: 6, fontSize: 13, color: "#B91C1C" }}>
             "Tenha um bom dia e acredite no futuro!"
           </div>
         </div>
@@ -4196,14 +4017,14 @@ function SecEstruturaOracao() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="2" title="A Estrutura da Oração" subtitle="A ordem direta dos elementos sintáticos." />
-      <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "24px", textAlign: "center" }}>
+      <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: "24px", textAlign: "center" }}>
         <p style={{ fontSize: 11, fontWeight: 800, color: "#4B5563", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 20 }}>ORDEM DIRETA</p>
         <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
           {[
-            { label: "SUJEITO", content: "O ALUNO", color: "#4F7CFF" },
-            { label: "VERBO", content: "APRENDEU", color: RED },
-            { label: "COMPLEMENTO", content: "LÍNGUA PORTUGUESA", color: "#22C97A" },
-            { label: "ADJUNTO ADV.", content: "COM FACILIDADE", color: "#F59E0B" }
+            { label: "SUJEITO", content: "O ALUNO", color: "#1D4ED8" },
+            { label: "VERBO", content: "APRENDEU", color: "#B91C1C" },
+            { label: "COMPLEMENTO", content: "LÍNGUA PORTUGUESA", color: "#047857" },
+            { label: "ADJUNTO ADV.", content: "COM FACILIDADE", color: "#92400E" }
           ].map(x => (
             <div key={x.label} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div style={{ background: x.color + "20", border: `1px solid ${x.color}40`, color: x.color, padding: "6px 12px", borderRadius: 4, fontSize: 11, fontWeight: 800 }}>{x.label}</div>
@@ -4227,10 +4048,10 @@ function SecClassificacaoVerbo() {
           { t: "VERBO DE LIGAÇÃO", d: "Liga o sujeito ao seu atributo.", e: "O professor é poeta." },
           { t: "BITRANSITIVO", d: "Possui dois complementos (Direto e Indireto).", e: "Dei o presente ao João." }
         ].map(x => (
-          <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <div key={x.t} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
             <p style={{ fontSize: 13, fontWeight: 900, color: "#111827", marginBottom: 6 }}>{x.t}</p>
             <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 8 }}>{x.d}</p>
-            <p style={{ fontSize: 12, color: RED, fontWeight: 600, fontStyle: "italic" }}>Ex: {x.e}</p>
+            <p style={{ fontSize: 12, color: "#B91C1C", fontWeight: 600, fontStyle: "italic" }}>Ex: {x.e}</p>
           </div>
         ))}
       </div>
@@ -4254,7 +4075,7 @@ function SecTermosSintaticos() {
             <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 8 }}>{x.d}</p>
             <div style={{ padding: "8px 12px", background: "#FAF8F3", border: "1.5px solid #111827", borderRadius: 6, fontSize: 13, color: "#374151" }}>
               {x.e.split(' ').map((word, i) => (
-                <span key={i} style={{ color: (i === x.e.split(' ').length - 1 || (x.t === "OBJETO INDIRETO" && i >= 3)) ? "#fff" : "inherit", fontWeight: (i === x.e.split(' ').length - 1 || (x.t === "OBJETO INDIRETO" && i >= 3)) ? 800 : 400 }}>{word} </span>
+                <span key={i} style={{ color: (i === x.e.split(' ').length - 1 || (x.t === "OBJETO INDIRETO" && i >= 3)) ? "#111827" : "inherit", fontWeight: (i === x.e.split(' ').length - 1 || (x.t === "OBJETO INDIRETO" && i >= 3)) ? 800 : 400 }}>{word} </span>
               ))}
             </div>
           </div>
@@ -4277,8 +4098,8 @@ function SecTermosSintaticos2() {
           { t: "AGENTE DA PASSIVA", d: "Quem age na voz passiva.", e: "O professor foi homenageado pelos alunos." },
           { t: "PREDICATIVO DO OBJETO", d: "Atributo dado ao objeto.", e: "O professor considera aquele aluno inteligente." }
         ].map(x => (
-          <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-            <p style={{ fontSize: 12, fontWeight: 900, color: RED, marginBottom: 6 }}>{x.t}</p>
+          <div key={x.t} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+            <p style={{ fontSize: 12, fontWeight: 900, color: "#B91C1C", marginBottom: 6 }}>{x.t}</p>
             <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10, lineHeight: 1.5 }}>{x.d}</p>
             <p style={{ fontSize: 12, color: "#111827", fontStyle: "italic" }}>Ex: {x.e}</p>
           </div>
@@ -4294,8 +4115,8 @@ function SecAdjuntoVsComplemento() {
       <SectionTitle number="6" title="Adjunto Adnominal vs Complemento Nominal" subtitle="O terror dos concursos decodificado." />
       <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 12, padding: 24 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-          <div style={{ background: "rgba(79,124,255,0.05)", border: "1px solid rgba(79,124,255,0.2)", borderRadius: 10, padding: 16 }}>
-            <h4 style={{ color: "#4F7CFF", fontSize: 13, marginBottom: 12, fontWeight: 900 }}>ADJUNTO ADNOMINAL</h4>
+          <div style={{ background: "rgba(79,124,255,0.05)", border: "1.5px solid #111827", borderRadius: 10, padding: 16 }}>
+            <h4 style={{ color: "#1D4ED8", fontSize: 13, marginBottom: 12, fontWeight: 900 }}>ADJUNTO ADNOMINAL</h4>
             <ul style={{ fontSize: 12, color: "#4B5563", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 8 }}>
               <li>Acompanha substantivo <strong>concreto ou abstrato</strong>.</li>
               <li>Tem valor <strong>ATIVO</strong> (pratica a ação).</li>
@@ -4303,7 +4124,7 @@ function SecAdjuntoVsComplemento() {
             </ul>
           </div>
           <div style={{ background: "rgba(34,201,122,0.05)", border: "1px solid rgba(34,201,122,0.2)", borderRadius: 10, padding: 16 }}>
-            <h4 style={{ color: "#22C97A", fontSize: 13, marginBottom: 12, fontWeight: 900 }}>COMPLEMENTO NOMINAL</h4>
+            <h4 style={{ color: "#047857", fontSize: 13, marginBottom: 12, fontWeight: 900 }}>COMPLEMENTO NOMINAL</h4>
             <ul style={{ fontSize: 12, color: "#4B5563", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 8 }}>
               <li>Acompanha <strong>adjetivo, advérbio ou substantivo abstrato</strong>.</li>
               <li>Tem valor <strong>PASSIVO</strong> (sofre a ação).</li>
@@ -4327,10 +4148,10 @@ function SecEstudoSujeito() {
           { t: "SUJEITO OCULTO", d: "Não pronunciado, mas identificado pelo contexto.", e: "(Eu) Estudo muito." },
           { t: "SUJEITO INDETERMINADO", d: "Não se quer ou não se pode identificar.", e: "Quebraram a janela / Precisa-se de trabalhadores." }
         ].map(x => (
-          <div key={x.t} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <div key={x.t} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
             <p style={{ fontSize: 12, fontWeight: 900, color: "#111827", marginBottom: 6 }}>{x.t}</p>
             <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>{x.d}</p>
-            <p style={{ fontSize: 12, color: RED, fontStyle: "italic" }}>Ex: {x.e}</p>
+            <p style={{ fontSize: 12, color: "#B91C1C", fontStyle: "italic" }}>Ex: {x.e}</p>
           </div>
         ))}
       </div>
@@ -4346,22 +4167,22 @@ function SecSujeitoInexistente() {
         <p style={{ fontSize: 12, color: "#111827", marginBottom: 16, fontWeight: 700 }}>VERBOS QUE NÃO TÊM SUJEITO (Sempre no Singular!*) :</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>HAVER</p>
+            <p style={{ fontSize: 11, color: "#B91C1C", fontWeight: 900, marginBottom: 6 }}>HAVER</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Sentido de EXISTÊNCIA ou TEMPO DECORRIDO.</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: Houve muitos problemas / Há anos não te vejo.</p>
           </div>
           <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>FAZER</p>
+            <p style={{ fontSize: 11, color: "#B91C1C", fontWeight: 900, marginBottom: 6 }}>FAZER</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Sentido de TEMPO DECORRIDO.</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: Faz dez anos / Fazia meses.</p>
           </div>
           <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>FENÔMENOS DA NATUREZA</p>
+            <p style={{ fontSize: 11, color: "#B91C1C", fontWeight: 900, marginBottom: 6 }}>FENÔMENOS DA NATUREZA</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Sentido denotativo (real).</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: Choveu muito em São Paulo.</p>
           </div>
           <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 11, color: RED, fontWeight: 900, marginBottom: 6 }}>INDICAÇÃO DE TEMPO</p>
+            <p style={{ fontSize: 11, color: "#B91C1C", fontWeight: 900, marginBottom: 6 }}>INDICAÇÃO DE TEMPO</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Horas, datas e distâncias.</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Ex: São duas horas / É meio-dia.</p>
           </div>
@@ -4380,14 +4201,14 @@ function SecConcordanciaVerbal() {
       <SectionTitle number="9" title="Concordância Verbal" subtitle="A relação de concordância entre o sujeito e o verbo." />
       <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 18 }}>
         <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, margin: "0 0 16px" }}>
-          Regra Geral: O verbo deve concordar com o <strong style={{ color: RED }}>núcleo do sujeito</strong> em número e pessoa.
+          Regra Geral: O verbo deve concordar com o <strong style={{ color: "#B91C1C" }}>núcleo do sujeito</strong> em número e pessoa.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
+          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1.5px solid ${BORDER}` }}>
             <p style={{ fontSize: 13, color: "#111827", marginBottom: 6 }}>O menino comeu o bolo.</p>
             <p style={{ fontSize: 11, color: "#4B5563" }}>Singular (menino) → Verbo no Singular</p>
           </div>
-          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1px solid ${BORDER}` }}>
+          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8, border: `1.5px solid ${BORDER}` }}>
             <p style={{ fontSize: 13, color: "#111827", marginBottom: 6 }}>Os meninos comeram o bolo.</p>
             <p style={{ fontSize: 11, color: "#4B5563" }}>Plural (meninos) → Verbo no Plural</p>
           </div>
@@ -4400,23 +4221,23 @@ function SecConcordanciaVerbal() {
           <p style={{ fontSize: 13, color: "#111827" }}><strong>Existem</strong> muitos problemas. (✅ Correto)</p>
         </Callout>
 
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>EXPRESSÕES PARTITIVAS</p>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", marginBottom: 12 }}>EXPRESSÕES PARTITIVAS</p>
           <p style={{ fontSize: 12, color: "#4B5563", marginBottom: 10 }}>(A maioria de, Grande parte de, etc. + Plural)</p>
           <p style={{ fontSize: 13, color: "#111827" }}>A maioria das pessoas <strong>gosta/gostam</strong> de gramática.</p>
           <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>*Ambas as formas são aceitas.</p>
         </div>
 
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>ESTADOS UNIDOS / NOMES NO PLURAL</p>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", marginBottom: 12 }}>ESTADOS UNIDOS / NOMES NO PLURAL</p>
           <div style={{ fontSize: 13, color: "#111827", display: "flex", flexDirection: "column", gap: 6 }}>
             <p>Estados Unidos <strong>é</strong> uma nação poderosa. (Sem artigo → Singular)</p>
             <p><strong>Os</strong> Estados Unidos <strong>são</strong> uma potência. (Com artigo → Plural)</p>
           </div>
         </div>
 
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>UM DOS QUE</p>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", marginBottom: 12 }}>UM DOS QUE</p>
           <p style={{ fontSize: 13, color: "#111827" }}>Um dos que <strong>participou/participaram</strong>...</p>
           <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>*Preferencialmente no plural, mas o singular é aceito.</p>
         </div>
@@ -4429,7 +4250,7 @@ function SecConcordanciaNominal() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="10" title="Concordância Nominal" subtitle="A relação entre o substantivo e seus determinantes." />
-      <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "24px" }}>
+      <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: "24px" }}>
         <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6, marginBottom: 20 }}>
           Diz respeito à relação do <strong>substantivo</strong> com seus determinantes (artigo, adjetivo, pronome, numeral).
         </p>
@@ -4447,7 +4268,7 @@ function SecConcordanciaNominal() {
         <p style={{ fontSize: 14, fontWeight: 800, color: "#111827", marginBottom: 16 }}>PLURAL DOS SUBSTANTIVOS COMPOSTOS</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
           <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 18 }}>
-            <p style={{ fontSize: 12, fontWeight: 900, color: RED, marginBottom: 10 }}>CLASSES QUE VARIAM (Vão ao plural)</p>
+            <p style={{ fontSize: 12, fontWeight: 900, color: "#B91C1C", marginBottom: 10 }}>CLASSES QUE VARIAM (Vão ao plural)</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Substantivos, Adjetivos, Pronomes, Numerais.</p>
             <p style={{ fontSize: 12, color: "#111827", marginTop: 10, fontStyle: "italic" }}>Ex: Beija-flores, Guardas-civis.</p>
           </div>
@@ -4490,11 +4311,11 @@ function SecPeriodoComposto() {
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           <div style={{ background: "rgba(192,57,43,0.05)", border: "1px solid rgba(192,57,43,0.15)", borderRadius: 8, padding: 16 }}>
-            <p style={{ fontSize: 13, fontWeight: 800, color: RED, marginBottom: 8 }}>COORDENAÇÃO</p>
+            <p style={{ fontSize: 13, fontWeight: 800, color: "#B91C1C", marginBottom: 8 }}>COORDENAÇÃO</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Orações independentes sintaticamente. Fazem sentido sozinhas.</p>
             <p style={{ fontSize: 12, color: "#111827", marginTop: 8 }}>Ex: Fui à praia <strong>e</strong> tomei sorvete.</p>
           </div>
-          <div style={{ background: "#F3F4F6", border: `1px solid ${BORDER}`, borderRadius: 8, padding: 16 }}>
+          <div style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8, padding: 16 }}>
             <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", marginBottom: 8 }}>SUBORDINAÇÃO</p>
             <p style={{ fontSize: 12, color: "#4B5563" }}>Orações dependentes. Uma exerce função sintática em relação à outra.</p>
             <p style={{ fontSize: 12, color: "#111827", marginTop: 8 }}>Ex: Quero <strong>que você seja feliz</strong>.</p>
@@ -4509,7 +4330,7 @@ function SecSubstantivas() {
   return (
     <section style={{ marginBottom: 52 }}>
       <SectionTitle number="12" title="Orações Subordinadas Substantivas" subtitle="Exercem função de substantivo." />
-      <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: "20px" }}>
+      <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: "20px" }}>
         <Callout icon="💡" title="Truque de Mestre: O Método ISSO" color="#3B82F6">
           <p style={{ fontSize: 13, color: "#111827" }}>
             As orações substantivas podem ser substituídas pela palavra <strong>"ISSO"</strong>.
@@ -4529,7 +4350,7 @@ function SecSubstantivas() {
             { nome: "Predicativa", func: "Predicativo", ex: "A verdade é que eu te amo." },
           ].map((item, idx) => (
             <div key={idx} style={{ background: "#FAF8F3", border: "1.5px solid #111827", padding: 14, borderRadius: 8 }}>
-              <p style={{ fontSize: 11, fontWeight: 800, color: RED, textTransform: "uppercase", marginBottom: 4 }}>{item.nome}</p>
+              <p style={{ fontSize: 11, fontWeight: 800, color: "#B91C1C", textTransform: "uppercase", marginBottom: 4 }}>{item.nome}</p>
               <p style={{ fontSize: 10, color: "#4B5563", marginBottom: 8 }}>Função: {item.func}</p>
               <p style={{ fontSize: 12, color: "#111827" }}>{item.ex}</p>
             </div>
@@ -4587,7 +4408,7 @@ function SecAdverbiais() {
         {adverbiais.map((a, idx) => (
           <div key={idx} style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-              <p style={{ fontSize: 12, fontWeight: 900, color: RED }}>{a.tipo.toUpperCase()}</p>
+              <p style={{ fontSize: 12, fontWeight: 900, color: "#B91C1C" }}>{a.tipo.toUpperCase()}</p>
               <span style={{ fontSize: 9, color: "#4B5563" }}>#{idx + 1}</span>
             </div>
             <p style={{ fontSize: 12, color: "#111827", marginBottom: 8, lineHeight: 1.4 }}>{a.ex}</p>
@@ -4614,8 +4435,8 @@ function SecCoordenadas() {
       <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {coordenadas.map((c, i) => (
-            <div key={i} style={{ background: "rgba(255,255,255,0.02)", padding: 16, borderRadius: 8, border: `1px solid ${BORDER}` }}>
-              <p style={{ fontSize: 13, fontWeight: 800, color: RED, marginBottom: 8 }}>{c.t.toUpperCase()}</p>
+            <div key={i} style={{ background: "#F3F4F6", padding: 16, borderRadius: 8, border: `1.5px solid ${BORDER}` }}>
+              <p style={{ fontSize: 13, fontWeight: 800, color: "#B91C1C", marginBottom: 8 }}>{c.t.toUpperCase()}</p>
               <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 12 }}>Conectivos: {c.ex}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {c.frases.map((f, j) => <p key={j} style={{ fontSize: 13, color: "#111827" }}>• {f}</p>)}
@@ -4645,24 +4466,24 @@ function SecParticulasQueSe() {
       <SectionTitle number="16" title="As Partículas QUE e SE" subtitle="Funções morfos sintáticas essenciais." />
 
       <div style={{ marginBottom: 24 }}>
-        <p style={{ fontSize: 14, fontWeight: 800, color: RED, marginBottom: 16 }}>FUNÇÕES DO "QUE"</p>
+        <p style={{ fontSize: 14, fontWeight: 800, color: "#B91C1C", marginBottom: 16 }}>FUNÇÕES DO "QUE"</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Pronome Relativo</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Substituível por "o qual". Inicia Oração Adjetiva.</p>
             <p style={{ fontSize: 12, color: "#374151" }}>O aluno <strong>que</strong> estuda passa.</p>
           </div>
-          <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Conjunção Integrante</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Substituível por "ISSO". Inicia Oração Substantiva.</p>
             <p style={{ fontSize: 12, color: "#374151" }}>Disse <strong>que</strong> viria.</p>
           </div>
-          <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Partícula Expletiva</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Pode ser retirada sem prejuízo gramatical.</p>
             <p style={{ fontSize: 12, color: "#374151" }}>Quase <strong>que</strong> caí.</p>
           </div>
-          <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
+          <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 16 }}>
             <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 6 }}>Consecutiva</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginBottom: 8 }}>Ideia de consequência (tão... que).</p>
             <p style={{ fontSize: 12, color: "#374151" }}>Gritou tanto <strong>que</strong> ficou rouco.</p>
@@ -4671,7 +4492,7 @@ function SecParticulasQueSe() {
       </div>
 
       <div>
-        <p style={{ fontSize: 14, fontWeight: 800, color: RED, marginBottom: 16 }}>FUNÇÕES DO "SE"</p>
+        <p style={{ fontSize: 14, fontWeight: 800, color: "#B91C1C", marginBottom: 16 }}>FUNÇÕES DO "SE"</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ background: "#FAF8F3", border: "1.5px solid #111827", borderLeft: `4px solid ${RED}`, padding: 16, borderRadius: "0 8px 8px 0" }}>
             <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 4 }}>Partícula Apassivadora (PA)</p>
@@ -4699,20 +4520,20 @@ function SecCrase() {
       <SectionTitle number="17" title="Estudo da Crase" subtitle="A fusão da preposição A com o artigo A." />
 
       <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "24px", textAlign: "center", marginBottom: 24 }}>
-        <p style={{ fontSize: 32, fontWeight: 900, color: RED, marginBottom: 8 }}>a + a = à</p>
+        <p style={{ fontSize: 32, fontWeight: 900, color: "#B91C1C", marginBottom: 8 }}>a + a = à</p>
         <p style={{ fontSize: 12, color: "#4B5563" }}>Preposição (Pedida pelo verbo) + Artigo (Aceito pelo substantivo)</p>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 12, fontWeight: 900, color: RED, marginBottom: 10 }}>CRASES OBRIGATÓRIAS</p>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <p style={{ fontSize: 12, fontWeight: 900, color: "#B91C1C", marginBottom: 10 }}>CRASES OBRIGATÓRIAS</p>
           <ul style={{ fontSize: 12, color: "#374151", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 6 }}>
             <li>Locuções femininas (À noite, À medida que).</li>
             <li>Horas determinadas (Às 15h).</li>
             <li>Expressão "À moda de" (mesmo implícita).</li>
           </ul>
         </div>
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
           <p style={{ fontSize: 12, fontWeight: 900, color: "#4B5563", marginBottom: 10 }}>CRASES FACULTATIVAS</p>
           <ul style={{ fontSize: 12, color: "#374151", paddingLeft: 16, display: "flex", flexDirection: "column", gap: 6 }}>
             <li>Antes de nomes próprios femininos.</li>
@@ -4726,11 +4547,11 @@ function SecCrase() {
         <p style={{ fontSize: 13, fontWeight: 800, color: "#111827", marginBottom: 14 }}>MACETE PARA LUGARES</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           <div style={{ background: "rgba(192,57,43,0.05)", padding: 14, borderRadius: 8 }}>
-            <p style={{ fontSize: 12, color: RED, fontWeight: 700 }}>Se vou A e volto DA...</p>
+            <p style={{ fontSize: 12, color: "#B91C1C", fontWeight: 700 }}>Se vou A e volto DA...</p>
             <p style={{ fontSize: 14, color: "#111827", marginTop: 4 }}>CRASE HÁ!</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Vou à Bahia (Volto da Bahia)</p>
           </div>
-          <div style={{ background: "rgba(255,255,255,0.02)", padding: 14, borderRadius: 8 }}>
+          <div style={{ background: "#F3F4F6", padding: 14, borderRadius: 8 }}>
             <p style={{ fontSize: 12, color: "#4B5563", fontWeight: 700 }}>Se vou A e volto DE...</p>
             <p style={{ fontSize: 14, color: "#111827", marginTop: 4 }}>CRASE PRA QUÊ?</p>
             <p style={{ fontSize: 11, color: "#4B5563", marginTop: 4 }}>Vou a Natal (Volto de Natal)</p>
@@ -4771,10 +4592,10 @@ function SecPontuacao() {
       </div>
 
       <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "20px", marginBottom: 24 }}>
-        <p style={{ fontSize: 14, fontWeight: 800, color: RED, marginBottom: 16 }}>CASOS DE USO DA VÍRGULA</p>
+        <p style={{ fontSize: 14, fontWeight: 800, color: "#B91C1C", marginBottom: 16 }}>CASOS DE USO DA VÍRGULA</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {commaRules.map((r, i) => (
-            <div key={i} style={{ background: "rgba(255,255,255,0.02)", padding: 12, borderRadius: 8, border: `1px solid ${BORDER}` }}>
+            <div key={i} style={{ background: "#F3F4F6", padding: 12, borderRadius: 8, border: `1.5px solid ${BORDER}` }}>
               <p style={{ fontSize: 12, fontWeight: 800, color: "#111827", marginBottom: 4 }}>{i + 1}. {r.t}</p>
               <p style={{ fontSize: 12, color: "#374151" }}>{r.ex}</p>
             </div>
@@ -4783,8 +4604,8 @@ function SecPontuacao() {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>OUTROS SINAIS</p>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", marginBottom: 12 }}>OUTROS SINAIS</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
               <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>PONTO E VÍRGULA (;)</p>
@@ -4800,8 +4621,8 @@ function SecPontuacao() {
             </div>
           </div>
         </div>
-        <div style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
-          <p style={{ fontSize: 13, fontWeight: 900, color: RED, marginBottom: 12 }}>CASOS ESPECIAIS</p>
+        <div style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 10, padding: 18 }}>
+          <p style={{ fontSize: 13, fontWeight: 900, color: "#B91C1C", marginBottom: 12 }}>CASOS ESPECIAIS</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div>
               <p style={{ fontSize: 11, fontWeight: 800, color: "#111827" }}>ASPAS ("")</p>
@@ -4845,7 +4666,7 @@ function SecSyntaxQuiz() {
           const acertou = resp === q.correta;
 
           return (
-            <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
+            <div key={q.id} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
               <p style={{ fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 16 }}>{q.id}. {q.pergunta}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
                 {q.opcoes.map((op, oi) => {
@@ -4866,13 +4687,13 @@ function SecSyntaxQuiz() {
               </div>
               {resp !== undefined && !rev && (
                 <button onClick={() => setRevelados(r => ({ ...r, [q.id]: true }))}
-                  style={{ padding: "8px 18px", borderRadius: 7, background: RED, border: "none", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
+                  style={{ padding: "8px 18px", borderRadius: 7, background: "#FECACA", border: "2px solid #111827", color: "#111827", boxShadow: "3px 3px 0 #111827", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
                   onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
                 >Confirmar resposta</button>
               )}
               {rev && (
                 <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#047857" : "#92400E", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
                   <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
@@ -4912,13 +4733,13 @@ function LessonSintaxe({ modulo, area, onHome, onUpdateProgress, onNextLesson })
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {syntaxSectionsNames.map((s, i) => (
             <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => handleSectionClick(i)}
-              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? "#C0392B15" : "transparent", border: `1px solid ${activeSec === i ? "#C0392B30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
-              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? "#C0392B30" : "#222", border: `1px solid ${activeSec === i ? "#C0392B50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? "#C0392B" : "#444" }}>{i + 1}</span>
+              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? "#C0392B15" : "transparent", border: `1px solid ${activeSec === i ? "#C0392B30" : "transparent"}`, color: activeSec === i ? "#374151" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
+              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? "#C0392B30" : "#FAF8F3", border: `1px solid ${activeSec === i ? "#C0392B50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? "#C0392B" : "#444" }}>{i + 1}</span>
               {s}
             </button>
           ))}
         </div>
-        <div style={{ height: 1, background: "rgba(255,255,255,0.06)", margin: "16px 0" }} />
+        <div style={{ height: 1, background: "#E5E7EB", margin: "16px 0" }} />
         <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: "2px solid #111827", boxShadow: "2px 2px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
@@ -4927,9 +4748,9 @@ function LessonSintaxe({ modulo, area, onHome, onUpdateProgress, onNextLesson })
       <main style={{ flex: 1, padding: "36px 44px 80px", overflowX: "hidden", maxWidth: 840 }}>
         <div style={{ marginBottom: 40, paddingBottom: 28, borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
-            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{modulo.title}</h1>
-            <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine a organização das frases e as funções sintáticas fundamentais.</p>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT_DARK, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, color: "#111827",  }}>{modulo.title}</h1>
+            <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine a organização das frases e as funções sintáticas fundamentais.</p>
           </div>
         </div>
 
@@ -4981,7 +4802,7 @@ function SecOrtografiaQuiz() {
           const acertou = resp === q.correta;
 
           return (
-            <div key={q.id} style={{ background: CARD_BG, border: `1px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
+            <div key={q.id} style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: 24 }}>
               <p style={{ fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 16 }}>{q.id}. {q.pergunta}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
                 {q.opcoes.map((op, oi) => {
@@ -5002,13 +4823,13 @@ function SecOrtografiaQuiz() {
               </div>
               {resp !== undefined && !rev && (
                 <button onClick={() => setRevelados(r => ({ ...r, [q.id]: true }))}
-                  style={{ padding: "8px 18px", borderRadius: 7, background: RED, border: "none", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
+                  style={{ padding: "8px 18px", borderRadius: 7, background: "#FECACA", border: "2px solid #111827", color: "#111827", boxShadow: "3px 3px 0 #111827", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "opacity 0.15s" }}
                   onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
                 >Confirmar resposta</button>
               )}
               {rev && (
                 <div style={{ background: "#FFFFFF", border: `2px solid #111827`, boxShadow: "3px 3px 0px #111827", borderLeft: `3px solid ${acertou ? "#22C97A" : "#F59E0B"}`, borderRadius: "0 8px 8px 0", padding: "10px 12px", marginTop: 4 }}>
-                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#22C97A" : "#F59E0B", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: acertou ? "#047857" : "#92400E", margin: "0 0 4px" }}>{acertou ? "✓ Correto!" : "✗ Incorreto"} — Explicação</p>
                   <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.6 }}>{q.explicacao}</p>
                 </div>
               )}
@@ -5048,13 +4869,13 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {sections.map((s, i) => (
             <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => handleSectionClick(i)}
-              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? "#C0392B15" : "transparent", border: `1px solid ${activeSec === i ? "#C0392B30" : "transparent"}`, color: activeSec === i ? "#ddd" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
-              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? "#C0392B30" : "#222", border: `1px solid ${activeSec === i ? "#C0392B50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? "#C0392B" : "#444" }}>{i + 1}</span>
+              style={{ width: "100%", padding: "7px 9px", borderRadius: 6, background: activeSec === i ? "#C0392B15" : "transparent", border: `1px solid ${activeSec === i ? "#C0392B30" : "transparent"}`, color: activeSec === i ? "#374151" : "#555", fontSize: 11, fontWeight: activeSec === i ? 700 : 400, textAlign: "left", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 7, transition: "all 0.15s" }}>
+              <span style={{ width: 16, height: 16, borderRadius: "50%", flexShrink: 0, background: activeSec === i ? "#C0392B30" : "#FAF8F3", border: `1px solid ${activeSec === i ? "#C0392B50" : "#333"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: activeSec === i ? "#C0392B" : "#444" }}>{i + 1}</span>
               {s}
             </button>
           ))}
         </div>
-        <div style={{ height: 1, background: "rgba(255,255,255,0.06)", margin: "16px 0" }} />
+        <div style={{ height: 1, background: "#E5E7EB", margin: "16px 0" }} />
         <button onClick={onHome} style={{ width: "100%", padding: "8px 10px", borderRadius: 6, background: "#FAF8F3", border: "2px solid #111827", boxShadow: "2px 2px 0px #111827", color: "#4B5563", fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           ← Voltar à home
         </button>
@@ -5063,9 +4884,9 @@ function LessonOrtografia({ modulo, area, onHome, onUpdateProgress, onNextLesson
       <main style={{ flex: 1, padding: "36px 44px 80px", overflowX: "hidden", maxWidth: 840 }}>
         <div style={{ marginBottom: 40, paddingBottom: 28, borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
-            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{modulo.title}</h1>
-            <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine o uso da crase e as regras de pontuação para o IFRN.</p>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT_DARK, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px", letterSpacing: "-0.04em", lineHeight: 1.1, color: "#111827",  }}>{modulo.title}</h1>
+            <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, maxWidth: 520, margin: "0 0 16px" }}>Domine o uso da crase e as regras de pontuação para o IFRN.</p>
           </div>
         </div>
 
@@ -5103,7 +4924,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
         position: "sticky", top: 60, height: "calc(100vh - 60px)", overflowY: "auto",
         background: "linear-gradient(180deg, rgba(16,185,129,0.02) 0%, transparent 100%)",
       }}>
-        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", color: ACCENT, marginBottom: 14 }}>Neste módulo</p>
+        <p style={{ fontSize: 9, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", color: ACCENT_DARK, marginBottom: 14 }}>Neste módulo</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
           {sections.map((s, i) => (
             <button key={i} type="button" data-lesson-section aria-current={activeSec === i ? "location" : undefined} onClick={() => { setActiveSec(i); setShowSidebar(false); document.getElementById(`sec-int-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
@@ -5111,7 +4932,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
                 width: "100%", padding: "8px 10px", borderRadius: 8,
                 background: activeSec === i ? `${ACCENT}12` : "transparent",
                 border: `1px solid ${activeSec === i ? `${ACCENT}25` : "transparent"}`,
-                color: activeSec === i ? "#e4e4e7" : "#52525b",
+                color: activeSec === i ? "#111827" : "#52525b",
                 fontSize: 11, fontWeight: activeSec === i ? 700 : 500,
                 textAlign: "left", cursor: "pointer", fontFamily: "inherit",
                 display: "flex", alignItems: "center", gap: 8,
@@ -5122,7 +4943,7 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
                 background: activeSec === i ? `${ACCENT}20` : "#1a1a1e",
                 border: `1px solid ${activeSec === i ? `${ACCENT}40` : "#27272a"}`,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 9, fontWeight: 800, color: activeSec === i ? ACCENT : "#52525b",
+                fontSize: 9, fontWeight: 800, color: activeSec === i ? ACCENT_DARK : "#52525b",
               }}>{i + 1}</span>
               {s}
             </button>
@@ -5131,15 +4952,15 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
         <div style={{ height: 1, background: "linear-gradient(90deg, transparent, rgba(16,185,129,0.12), transparent)", margin: "20px 0" }} />
         <button onClick={onHome} style={{
           width: "100%", padding: "10px 12px", borderRadius: 8,
-          background: "rgba(255,255,255,0.02)",
+          background: "#F3F4F6",
           border: "1.5px solid #111827",
           color: "#52525b", fontSize: 11, fontWeight: 600,
           cursor: "pointer", fontFamily: "inherit",
           display: "flex", alignItems: "center", gap: 6,
           transition: "all 0.2s",
         }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = `${ACCENT}30`; e.currentTarget.style.color = "#a1a1aa"; }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)"; e.currentTarget.style.color = "#52525b"; }}
+          onMouseEnter={e => { e.currentTarget.style.borderColor = `${ACCENT}30`; e.currentTarget.style.color = "#111827"; }}
+          onMouseLeave={e => { e.currentTarget.style.borderColor = "#111827"; e.currentTarget.style.color = "#52525b"; }}
         >
           ← Voltar à home
         </button>
@@ -5164,15 +4985,13 @@ function LessonInterpretacao({ modulo, area, onHome, onUpdateProgress, onNextLes
 
         {/* Module header */}
         <div style={{ marginBottom: 52, paddingBottom: 32, borderBottom: "1px solid rgba(16,185,129,0.1)", position: "relative", zIndex: 1 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 14px", borderRadius: 20, background: `${ACCENT}12`, border: `1px solid ${ACCENT}25`, color: ACCENT_DARK, fontSize: 11, fontWeight: 700, marginBottom: 16, letterSpacing: "0.06em", textTransform: "uppercase" }}><AreaIcon area={area} size={12} /> {area.title}</div>
           <h1 style={{
             fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 900, margin: "0 0 14px",
             letterSpacing: "-0.04em", lineHeight: 1.1,
-            background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)",
-            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
+            color: "#111827", 
           }}>{modulo.title}</h1>
-          <p style={{ fontSize: 14, color: "#71717a", lineHeight: 1.7, maxWidth: 520, margin: "0 0 20px" }}>Domine a leitura e análise crítica para as provas do IFRN.</p>
+          <p style={{ fontSize: 14, color: "#4B5563", lineHeight: 1.7, maxWidth: 520, margin: "0 0 20px" }}>Domine a leitura e análise crítica para as provas do IFRN.</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {[`${sections.length} seções`, "Conteúdo oficial IFRN"].map(b => (
               <div key={b} style={{ padding: "4px 12px", borderRadius: 20, background: "#F3F4F6", border: "1.5px solid #111827", fontSize: 10, color: "#52525b", fontWeight: 600, letterSpacing: "0.04em" }}>{b}</div>
@@ -5250,20 +5069,20 @@ function PomodoroTool({ session, focoState }) {
 
   /* ── Achievements ── */
   const ACHIEVEMENTS = [
-    { id: "pe_na_estrada", icon: Footprints, title: "Pé na Estrada", desc: "10 min de foco total", target: 10, color: "#5eead4", glowColor: "rgba(94,234,212,0.5)" },
-    { id: "mestre_pomodoro", icon: Timer, title: "Mestre Pomodoro", desc: "25 min de foco total", target: 25, color: "#10B981", glowColor: "rgba(16,185,129,0.5)" },
-    { id: "blindado", icon: ShieldCheck, title: "Blindado", desc: "50 min de foco total", target: 50, color: "#94a3b8", glowColor: "rgba(148,163,184,0.5)" },
-    { id: "elite_topado", icon: Crown, title: "Elite AURA", desc: "100 min de foco total", target: 100, color: "#10B981", glowColor: "rgba(16,185,129,0.6)" },
+    { id: "pe_na_estrada", icon: Footprints, title: "Pé na Estrada", desc: "10 min de foco total", target: 10, color: "#0F766E", glowColor: "rgba(94,234,212,0.5)" },
+    { id: "mestre_pomodoro", icon: Timer, title: "Mestre Pomodoro", desc: "25 min de foco total", target: 25, color: "#047857", glowColor: "rgba(16,185,129,0.5)" },
+    { id: "blindado", icon: ShieldCheck, title: "Blindado", desc: "50 min de foco total", target: 50, color: "#475569", glowColor: "rgba(148,163,184,0.5)" },
+    { id: "elite_topado", icon: Crown, title: "Elite AURA", desc: "100 min de foco total", target: 100, color: "#047857", glowColor: "rgba(16,185,129,0.6)" },
   ];
 
   const startSession = () => globalStartSession(subject);
 
   /* ── Focus Level ── */
   const LEVELS = [
-    { level: 1, min: 0, max: 100, title: "Iniciante", color: "#71717a" },
-    { level: 2, min: 101, max: 400, title: "Focado", color: "#10b981" },
-    { level: 3, min: 401, max: 1000, title: "Hiperfocado", color: "#06b6d4" },
-    { level: 4, min: 1001, max: Infinity, title: "Mestre AURA", color: "#10B981" },
+    { level: 1, min: 0, max: 100, title: "Iniciante", color: "#4B5563" },
+    { level: 2, min: 101, max: 400, title: "Focado", color: "#047857" },
+    { level: 3, min: 401, max: 1000, title: "Hiperfocado", color: "#0E7490" },
+    { level: 4, min: 1001, max: Infinity, title: "Mestre AURA", color: "#047857" },
   ];
   const currentLevel = LEVELS.find(l => totalMinutes >= l.min && totalMinutes <= l.max) || LEVELS[0];
   const levelProgress = currentLevel.max === Infinity ? 1 : Math.min(1, (totalMinutes - currentLevel.min) / (currentLevel.max - currentLevel.min));
@@ -5282,7 +5101,7 @@ function PomodoroTool({ session, focoState }) {
     : "drop-shadow(0 0 6px rgba(16,185,129,0.5))";
   const ring = (
     <svg width="280" height="280" style={{ position: "absolute", top: 0, left: 0, transform: "rotate(-90deg)" }}>
-      <circle cx="140" cy="140" r={R} fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="2" />
+      <circle cx="140" cy="140" r={R} fill="none" stroke="#D1D5DB" strokeWidth="2" />
       <circle cx="140" cy="140" r={R} fill="none" stroke={ACCENT} strokeWidth="1.5"
         strokeDasharray={C} strokeDashoffset={C * (1 - progress)}
         strokeLinecap="round"
@@ -5359,7 +5178,7 @@ function PomodoroTool({ session, focoState }) {
               stroke={unlocked ? `url(#hex-border-${achievement.id})` : "#333"}
               strokeWidth={unlocked ? "2" : "1"}
               style={{
-                filter: unlocked ? `drop-shadow(0 0 8px ${achievement.glowColor})` : "none",
+                filter: unlocked ? `none` : "none",
                 transition: "all 0.5s ease",
               }}
             />
@@ -5368,7 +5187,7 @@ function PomodoroTool({ session, focoState }) {
         </div>
         <p style={{
           fontSize: 10, fontWeight: 700, textAlign: "center", margin: 0,
-          color: unlocked ? "#fff" : "#333",
+          color: unlocked ? "#111827" : "#333",
           letterSpacing: "0.03em",
         }}>{achievement.title}</p>
         <p style={{ fontSize: 9, color: unlocked ? "#555" : "#222", margin: 0, textAlign: "center" }}>{achievement.desc}</p>
@@ -5388,9 +5207,9 @@ function PomodoroTool({ session, focoState }) {
       }}>
         <div style={{
           padding: "20px 28px", borderRadius: 14, minWidth: 300,
-          background: "rgba(9,9,11,0.95)", backdropFilter: "blur(20px)",
+          background: "#FFFFFF", backdropFilter: "none",
           border: `1px solid ${achievementToast.color}40`,
-          boxShadow: `0 0 30px ${achievementToast.glowColor}, 0 20px 60px rgba(0,0,0,0.5)`,
+          boxShadow: `4px 4px 0 #111827`,
           position: "relative", overflow: "hidden",
         }}>
           {/* Particle background */}
@@ -5411,7 +5230,7 @@ function PomodoroTool({ session, focoState }) {
               background: `${achievementToast.color}20`,
               border: `1px solid ${achievementToast.color}40`,
               display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: `0 0 15px ${achievementToast.glowColor}`,
+              boxShadow: `4px 4px 0 #111827`,
             }}>
               <AIcon size={22} color={achievementToast.color} strokeWidth={1.5} />
             </div>
@@ -5440,9 +5259,9 @@ function PomodoroTool({ session, focoState }) {
     <div className="focus-setup-container" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 24px", fontFamily: "inherit" }}>
       <style>{focoStyles}</style>
       <AchievementToast />
-      <div style={{ maxWidth: 520, width: "100%" }}>
+      <div className="aura-panel aura-focus-setup" style={{ maxWidth: 560, width: "100%" }}>
         <p style={{ fontSize: 11, fontWeight: 700, color: "#444", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 14 }}>Protocolo de Foco</p>
-        <h1 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 900, letterSpacing: "-0.03em", marginBottom: 10, textTransform: "uppercase", background: "linear-gradient(135deg, #10B981 0%, #ffffff 60%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Sessão de Estudo</h1>
+        <h1 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 900, letterSpacing: "-0.03em", marginBottom: 10, textTransform: "uppercase", color: "#111827",  }}>Sessão de Estudo</h1>
         <p style={{ fontSize: 14, color: "#444", marginBottom: 44, lineHeight: 1.6 }}>
           Defina o foco antes de iniciar. Sessões com intenção definida produzem maior retenção.
         </p>
@@ -5454,7 +5273,7 @@ function PomodoroTool({ session, focoState }) {
             <button key={s} onClick={() => setSubject(s)} style={{
               padding: "10px 14px", background: subject === s ? `${ACCENT}18` : "transparent",
               border: `1px solid ${subject === s ? ACCENT : BORDER}`, borderRadius: 6,
-              color: subject === s ? "#fff" : "#555", fontSize: 12, fontWeight: 600,
+              color: subject === s ? "#111827" : "#555", fontSize: 12, fontWeight: 600,
               cursor: "pointer", fontFamily: "inherit", textAlign: "left",
               letterSpacing: "0.01em", transition: "all 0.15s",
             }}>{s}</button>
@@ -5468,18 +5287,18 @@ function PomodoroTool({ session, focoState }) {
             { label: "Minutos de Foco", val: totalMinutes },
             { label: "Ciclos Totais", val: cycles },
           ].map(m => (
-            <div key={m.label} style={{ padding: "14px 16px", background: "rgba(255,255,255,0.02)", border: `1px solid ${BORDER}`, borderRadius: 7 }}>
+            <div key={m.label} style={{ padding: "14px 16px", background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 7 }}>
               <p style={{ fontSize: 10, color: "#444", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", margin: "0 0 6px" }}>{m.label}</p>
-              <p style={{ fontSize: 22, fontWeight: 900, color: "#fff", margin: 0, lineHeight: 1 }}>{m.val}</p>
+              <p style={{ fontSize: 22, fontWeight: 900, color: "#111827", margin: 0, lineHeight: 1 }}>{m.val}</p>
             </div>
           ))}
         </div>
 
         <button onClick={startSession} style={{
-          width: "100%", padding: "16px 0", background: ACCENT, border: "none", borderRadius: 6,
-          color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+          width: "100%", padding: "16px 0", background: ACCENT, border: "2px solid #111827", boxShadow: "3px 3px 0 #111827", borderRadius: 6,
+          color: "#111827", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
           letterSpacing: "0.04em", transition: "opacity 0.15s",
-          boxShadow: "0 0 20px rgba(16,185,129,0.3)",
+          boxShadow: "4px 4px 0 #111827",
         }}
           onMouseEnter={e => e.currentTarget.style.opacity = "0.85"}
           onMouseLeave={e => e.currentTarget.style.opacity = "1"}
@@ -5507,9 +5326,9 @@ function PomodoroTool({ session, focoState }) {
               return (
                 <div key={ch.id} style={{
                   padding: "16px 14px", borderRadius: 10,
-                  background: completed ? "rgba(16,185,129,0.06)" : "rgba(255,255,255,0.02)",
+                  background: completed ? "rgba(16,185,129,0.06)" : "#F3F4F6",
                   border: `1px solid ${completed ? "rgba(16,185,129,0.2)" : "rgba(255,255,255,0.05)"}`,
-                  backdropFilter: "blur(12px)",
+                  backdropFilter: "none",
                   transition: "all 0.3s ease",
                   animation: completed ? "challengeGlow 2s ease-out" : "none",
                 }}>
@@ -5522,9 +5341,9 @@ function PomodoroTool({ session, focoState }) {
                       <CIcon size={14} color={completed ? "#10B981" : "#71717a"} strokeWidth={2} />
                     </div>
                   </div>
-                  <p style={{ fontSize: 12, fontWeight: 700, color: completed ? "#10B981" : "#fff", margin: "0 0 4px", lineHeight: 1.2 }}>{ch.title}</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: completed ? "#047857" : "#111827", margin: "0 0 4px", lineHeight: 1.2 }}>{ch.title}</p>
                   <p style={{ fontSize: 10, color: "#555", margin: "0 0 10px" }}>{ch.desc}</p>
-                  <div style={{ height: 3, borderRadius: 2, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+                  <div style={{ height: 3, borderRadius: 2, background: "#E5E7EB", overflow: "hidden" }}>
                     <div style={{
                       height: "100%", borderRadius: 2, width: `${prog * 100}%`,
                       background: completed ? "#10B981" : "rgba(113,113,122,0.5)",
@@ -5547,7 +5366,7 @@ function PomodoroTool({ session, focoState }) {
               background: `${currentLevel.color}20`,
               border: `1px solid ${currentLevel.color}40`,
               display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: `0 0 12px ${currentLevel.color}30`,
+              boxShadow: `4px 4px 0 #111827`,
             }}>
               <GraduationCap size={18} color={currentLevel.color} strokeWidth={1.5} />
             </div>
@@ -5557,21 +5376,17 @@ function PomodoroTool({ session, focoState }) {
                 fontFamily: "'Inter', sans-serif",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                background: `linear-gradient(90deg, ${currentLevel.color}, #fff, ${currentLevel.color})`,
-                backgroundSize: "200% auto",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                animation: "shimmer 3s linear infinite",
+                color: "#111827",
               }}>{currentLevel.title}</p>
               <p style={{ fontSize: 10, color: "#555", margin: 0 }}>Nível {currentLevel.level} • {totalMinutes} min acumulados</p>
             </div>
           </div>
           {currentLevel.max !== Infinity && (
-            <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.04)", overflow: "hidden", marginBottom: 20 }}>
+            <div style={{ height: 4, borderRadius: 2, background: "#F3F4F6", overflow: "hidden", marginBottom: 20 }}>
               <div style={{ height: "100%", borderRadius: 2, width: `${levelProgress * 100}%`, background: `linear-gradient(90deg, ${currentLevel.color}, ${ACCENT})`, transition: "width 0.5s ease" }} />
             </div>
           )}
-          <div style={{ borderRadius: 8, overflow: "hidden", border: `1px solid ${BORDER}` }}>
+          <div style={{ borderRadius: 8, overflow: "hidden", border: `1.5px solid ${BORDER}` }}>
             {LEVELS.map((l, i) => {
               const isCurrent = l.level === currentLevel.level;
               return (
@@ -5582,7 +5397,7 @@ function PomodoroTool({ session, focoState }) {
                   borderBottom: i < LEVELS.length - 1 ? `1px solid ${BORDER}` : "none",
                 }}>
                   <span style={{ fontSize: 11, fontWeight: 800, color: l.color }}>{l.level}</span>
-                  <span style={{ fontSize: 12, fontWeight: isCurrent ? 700 : 500, color: isCurrent ? "#fff" : "#555" }}>{l.title}</span>
+                  <span style={{ fontSize: 12, fontWeight: isCurrent ? 700 : 500, color: isCurrent ? "#111827" : "#555" }}>{l.title}</span>
                   <span style={{ fontSize: 10, color: "#444" }}>{l.max === Infinity ? "1000+" : `${l.min}–${l.max}`} min</span>
                 </div>
               );
@@ -5601,13 +5416,13 @@ function PomodoroTool({ session, focoState }) {
       <div style={{ maxWidth: 440, width: "100%", textAlign: "center" }}>
         <p style={{ fontSize: 11, fontWeight: 700, color: "#444", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 20 }}>Sessão concluída</p>
         <p style={{ fontSize: 13, color: "#555", marginBottom: 6 }}>{subject}</p>
-        <div style={{ fontSize: "clamp(52px, 8vw, 72px)", fontWeight: 900, color: "#fff", lineHeight: 1, marginBottom: 8 }}>25<span style={{ fontSize: "45%", color: "#444" }}>min</span></div>
+        <div style={{ fontSize: "clamp(52px, 8vw, 72px)", fontWeight: 900, color: "#111827", lineHeight: 1, marginBottom: 8 }}>25<span style={{ fontSize: "45%", color: "#444" }}>min</span></div>
         <p style={{ fontSize: 13, color: "#555", marginBottom: 44 }}>de foco ininterrupto</p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
-          <button onClick={startBreak} style={{ padding: "13px 28px", background: "rgba(255,255,255,0.05)", border: `1px solid ${BORDER}`, borderRadius: 6, color: "#aaa", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}>
+          <button onClick={startBreak} style={{ padding: "13px 28px", background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 6, color: "#4B5563", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}>
             PAUSA ({cycles % 4 === 0 ? "15" : "5"} MIN)
           </button>
-          <button onClick={startSession} style={{ padding: "13px 28px", background: ACCENT, border: "none", borderRadius: 6, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em", boxShadow: "0 0 15px rgba(16,185,129,0.3)" }}
+          <button onClick={startSession} style={{ padding: "13px 28px", background: ACCENT, border: "2px solid #111827", boxShadow: "3px 3px 0 #111827", borderRadius: 6, color: "#111827", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em", boxShadow: "4px 4px 0 #111827" }}
             onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
           >NOVA SESSÃO</button>
         </div>
@@ -5636,13 +5451,13 @@ function PomodoroTool({ session, focoState }) {
         <p style={{ fontSize: 12, color: "#3a3a3a", margin: 0 }}>{subject}</p>
       </div>
 
-      <div className="focus-timer-container" style={{
+      <div className="focus-timer-container aura-focus-timer" style={{
         position: "relative", width: 280, height: 280, marginBottom: 48,
         animation: isRunning && isFocus ? "ringPulse 2s ease-in-out infinite" : "none",
       }}>
         {ring}
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <span style={{ fontSize: 56, fontWeight: 900, color: "#fff", letterSpacing: "-2px", fontVariantNumeric: "tabular-nums" }}>
+          <span style={{ fontSize: 56, fontWeight: 900, color: "#111827", letterSpacing: "-2px", fontVariantNumeric: "tabular-nums" }}>
             {fmt(timeLeft)}
           </span>
         </div>
@@ -5650,14 +5465,14 @@ function PomodoroTool({ session, focoState }) {
 
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
         <button onClick={togglePause}
-          style={{ padding: "14px 44px", background: isFocus ? ACCENT : "rgba(255,255,255,0.06)", border: `1px solid ${isFocus ? ACCENT : BORDER}`, borderRadius: 6, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.06em", transition: "opacity 0.15s", boxShadow: isFocus ? "0 0 15px rgba(16,185,129,0.3)" : "none" }}
+          style={{ padding: "14px 44px", background: isFocus ? ACCENT : "#E5E7EB", border: `1px solid ${isFocus ? ACCENT : BORDER}`, borderRadius: 6, color: "#111827", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.06em", transition: "opacity 0.15s", boxShadow: isFocus ? "4px 4px 0 #111827" : "none" }}
           onMouseEnter={e => e.currentTarget.style.opacity = "0.8"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
         >
           {isRunning ? "PAUSAR" : "CONTINUAR"}
         </button>
         <button onClick={reset} title="Encerrar"
-          style={{ width: 44, height: 44, background: "none", border: `1px solid ${BORDER}`, borderRadius: 6, color: "#444", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "border-color 0.15s" }}
-          onMouseEnter={e => e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)"}
+          style={{ width: 44, height: 44, background: "none", border: `1.5px solid ${BORDER}`, borderRadius: 6, color: "#444", fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "border-color 0.15s" }}
+          onMouseEnter={e => e.currentTarget.style.borderColor = "#111827"}
           onMouseLeave={e => e.currentTarget.style.borderColor = BORDER}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-3.85" /></svg>
@@ -5768,7 +5583,7 @@ function FlashcardsTool({ catalog }) {
       <div className="flashcard-immersive" style={{ position: "fixed", inset: 0, background: BG, zIndex: 200, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>
         {/* Top bar */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0 }}>
-          <div style={{ height: 2, background: `rgba(255,255,255,0.05)` }}>
+          <div style={{ height: 2, background: `#F3F4F6` }}>
             <div style={{ height: "100%", width: `${progress * 100}%`, background: RED, transition: "width 0.4s ease" }} />
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 28px" }}>
@@ -5784,18 +5599,18 @@ function FlashcardsTool({ catalog }) {
 
         {/* Card */}
         <div className="flashcard-view-container" style={{ width: "100%", maxWidth: 600, padding: "0 24px" }}>
-          <div style={{
+          <div className="aura-panel aura-flashcard" style={{
             minHeight: 280, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
             padding: "48px 40px", textAlign: "center",
           }}>
             {!revealed ? (
-              <p style={{ fontSize: "clamp(20px, 3vw, 28px)", fontWeight: 700, color: "#fff", lineHeight: 1.45, letterSpacing: "-0.01em", margin: 0 }}>
+              <p style={{ fontSize: "clamp(20px, 3vw, 28px)", fontWeight: 700, color: "#111827", lineHeight: 1.45, letterSpacing: "-0.01em", margin: 0 }}>
                 {card.front}
               </p>
             ) : (
               <div style={{ animation: "fadeInUp 0.2s ease" }}>
                 <p style={{ fontSize: 11, fontWeight: 700, color: "#444", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 20 }}>Resposta</p>
-                <p style={{ fontSize: "clamp(16px, 2.5vw, 22px)", fontWeight: 500, color: "#e0e0e0", lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: "clamp(16px, 2.5vw, 22px)", fontWeight: 500, color: "#374151", lineHeight: 1.6, margin: 0 }}>
                   {card.back}
                 </p>
               </div>
@@ -5803,15 +5618,15 @@ function FlashcardsTool({ catalog }) {
           </div>
 
           {/* Divider */}
-          <div style={{ height: 1, background: "rgba(255,255,255,0.05)", margin: "0 0 32px" }} />
+          <div style={{ height: 1, background: "#F3F4F6", margin: "0 0 32px" }} />
 
           {/* Actions */}
           {!revealed ? (
             <button
               onClick={() => setRevealed(true)}
-              style={{ width: "100%", padding: "16px 0", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "#aaa", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em", transition: "all 0.15s" }}
-              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#fff"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.05)"; e.currentTarget.style.color = "#aaa"; }}
+              style={{ width: "100%", padding: "16px 0", background: "#F3F4F6", border: "1.5px solid #CBD5E1", borderRadius: 8, color: "#4B5563", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em", transition: "all 0.15s" }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#F3F4F6"; e.currentTarget.style.color = "#111827"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "#F3F4F6"; e.currentTarget.style.color = "#111827"; }}
             >
               MOSTRAR RESPOSTA
             </button>
@@ -5819,8 +5634,8 @@ function FlashcardsTool({ catalog }) {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
               {[
                 { key: "errei", label: "ERREI", bg: "rgba(192,57,43,0.12)", border: "rgba(192,57,43,0.3)", color: "#C0392B" },
-                { key: "dificil", label: "DIFÍCIL", bg: "rgba(255,255,255,0.04)", border: "rgba(255,255,255,0.1)", color: "#888" },
-                { key: "acertei", label: "ACERTEI", bg: "rgba(255,255,255,0.06)", border: "rgba(255,255,255,0.15)", color: "#ccc" },
+                { key: "dificil", label: "DIFÍCIL", bg: "rgba(255,255,255,0.04)", border: "rgba(255,255,255,0.1)", color: "#4B5563" },
+                { key: "acertei", label: "ACERTEI", bg: "#D1FAE5", border: "#047857", color: "#065F46" },
               ].map(btn => (
                 <button
                   key={btn.key}
@@ -5848,16 +5663,16 @@ function FlashcardsTool({ catalog }) {
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: 40, fontFamily: "inherit" }}>
         <div style={{ maxWidth: 480, width: "100%", textAlign: "center" }}>
           <p style={{ fontSize: 11, fontWeight: 700, color: "#444", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 20 }}>Sessão concluída</p>
-          <div style={{ fontSize: "clamp(56px, 8vw, 80px)", fontWeight: 900, color: "#fff", lineHeight: 1, marginBottom: 8 }}>{pct}<span style={{ fontSize: "40%", color: "#555" }}>%</span></div>
+          <div style={{ fontSize: "clamp(56px, 8vw, 80px)", fontWeight: 900, color: "#111827", lineHeight: 1, marginBottom: 8 }}>{pct}<span style={{ fontSize: "40%", color: "#555" }}>%</span></div>
           <p style={{ fontSize: 13, color: "#555", marginBottom: 40 }}>taxa de acerto nesta sessão</p>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginBottom: 40 }}>
             {[
-              { label: "ACERTEI", val: sessionResults.acertei, color: "#fff" },
+              { label: "ACERTEI", val: sessionResults.acertei, color: "#111827" },
               { label: "DIFÍCIL", val: sessionResults.dificil, color: "#555" },
-              { label: "ERREI", val: sessionResults.errei, color: RED },
+              { label: "ERREI", val: sessionResults.errei, color: "#B91C1C" },
             ].map(s => (
-              <div key={s.label} style={{ padding: "16px 12px", background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: 8 }}>
+              <div key={s.label} style={{ padding: "16px 12px", background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8 }}>
                 <div style={{ fontSize: 28, fontWeight: 900, color: s.color, marginBottom: 4 }}>{s.val}</div>
                 <div style={{ fontSize: 10, fontWeight: 700, color: "#444", letterSpacing: "0.08em" }}>{s.label}</div>
               </div>
@@ -5867,12 +5682,12 @@ function FlashcardsTool({ catalog }) {
           <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
             <button
               onClick={startTraining}
-              style={{ padding: "13px 32px", background: RED, border: "none", borderRadius: 6, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
+              style={{ padding: "13px 32px", background: RED, border: "none", borderRadius: 6, color: "#111827", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
               onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
             >REPETIR ERROS</button>
             <button
               onClick={() => setMode("dashboard")}
-              style={{ padding: "13px 32px", background: "transparent", border: `1px solid ${BORDER}`, borderRadius: 6, color: "#666", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
+              style={{ padding: "13px 32px", background: "transparent", border: `1.5px solid ${BORDER}`, borderRadius: 6, color: "#666", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
             >VER PAINEL</button>
           </div>
         </div>
@@ -5887,14 +5702,14 @@ function FlashcardsTool({ catalog }) {
       {/* Header */}
       <div style={{ marginBottom: 52 }}>
         <p style={{ fontSize: 11, fontWeight: 700, color: "#444", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 12 }}>Laboratório de Revisão</p>
-        <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: "#fff", letterSpacing: "-0.03em", marginBottom: 8, textTransform: "uppercase" }}>Treino de Hoje</h1>
+        <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: "#111827", letterSpacing: "-0.03em", marginBottom: 8, textTransform: "uppercase" }}>Treino de Hoje</h1>
         <p style={{ fontSize: 14, color: "#444", marginBottom: 36 }}>
           {dueToday.length} itens para revisar &middot; estimativa {estMinutes} min
         </p>
         <button
           onClick={dueToday.length > 0 ? startTraining : undefined}
           disabled={dueToday.length === 0}
-          style={{ padding: "14px 36px", background: dueToday.length > 0 ? RED : "rgba(255,255,255,0.05)", border: "none", borderRadius: 6, color: dueToday.length > 0 ? "#fff" : "#333", fontSize: 14, fontWeight: 700, cursor: dueToday.length > 0 ? "pointer" : "default", fontFamily: "inherit", letterSpacing: "0.04em", transition: "opacity 0.15s" }}
+          style={{ padding: "14px 36px", background: dueToday.length > 0 ? "#00E599" : "#E5E7EB", border: "none", borderRadius: 6, color: dueToday.length > 0 ? "#111827" : "#333", fontSize: 14, fontWeight: 700, cursor: dueToday.length > 0 ? "pointer" : "default", fontFamily: "inherit", letterSpacing: "0.04em", transition: "opacity 0.15s" }}
           onMouseEnter={e => dueToday.length > 0 && (e.currentTarget.style.opacity = "0.85")}
           onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
         >
@@ -5910,16 +5725,16 @@ function FlashcardsTool({ catalog }) {
           { label: "Mais forte", val: strongest?.topic ?? "—", sub: `${strongest?.rate ?? 0}% acerto`, small: true },
           { label: "Mais fraco", val: weakest?.topic ?? "—", sub: `${weakest?.rate ?? 0}% acerto`, small: true },
         ].map(s => (
-          <div key={s.label} style={{ padding: "20px 20px 18px", background: "rgba(255,255,255,0.02)", border: `1px solid ${BORDER}`, borderRadius: 8 }}>
+          <div key={s.label} style={{ padding: "20px 20px 18px", background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8 }}>
             <p style={{ fontSize: 10, fontWeight: 700, color: "#444", textTransform: "uppercase", letterSpacing: "0.08em", margin: "0 0 10px" }}>{s.label}</p>
-            <p style={{ fontSize: s.small ? 16 : 28, fontWeight: 900, color: "#fff", margin: "0 0 4px", lineHeight: 1.2 }}>{s.val}</p>
+            <p style={{ fontSize: s.small ? 16 : 28, fontWeight: 900, color: "#111827", margin: "0 0 4px", lineHeight: 1.2 }}>{s.val}</p>
             <p style={{ fontSize: 11, color: "#444", margin: 0 }}>{s.sub}</p>
           </div>
         ))}
       </div>
 
       {/* Divider */}
-      <div style={{ height: 1, background: `rgba(255,255,255,0.04)`, marginBottom: 40 }} />
+      <div style={{ height: 1, background: `#F3F4F6`, marginBottom: 40 }} />
 
       {/* Topic breakdown */}
       <div style={{ marginBottom: 48 }}>
@@ -5928,8 +5743,8 @@ function FlashcardsTool({ catalog }) {
           {topicStats.map(ts => (
             <div key={ts.topic} style={{ display: "flex", alignItems: "center", gap: 16 }}>
               <span style={{ fontSize: 12, color: "#555", width: 120, flexShrink: 0 }}>{ts.topic}</span>
-              <div style={{ flex: 1, height: 3, background: "rgba(255,255,255,0.05)", borderRadius: 99 }}>
-                <div style={{ height: "100%", width: `${ts.rate}%`, background: ts.rate > 60 ? "#fff" : RED, borderRadius: 99, opacity: ts.rate > 60 ? 0.6 : 0.9, transition: "width 0.4s ease" }} />
+              <div style={{ flex: 1, height: 3, background: "#F3F4F6", borderRadius: 99 }}>
+                <div style={{ height: "100%", width: `${ts.rate}%`, background: ts.rate > 60 ? "#00E599" : "#FCA5A5", borderRadius: 99, opacity: ts.rate > 60 ? 0.6 : 0.9, transition: "width 0.4s ease" }} />
               </div>
               <span style={{ fontSize: 11, color: "#444", width: 36, textAlign: "right", flexShrink: 0 }}>{ts.rate}%</span>
             </div>
@@ -5943,7 +5758,7 @@ function FlashcardsTool({ catalog }) {
           <p style={{ fontSize: 10, fontWeight: 700, color: "#444", letterSpacing: "0.1em", textTransform: "uppercase", margin: 0 }}>Adicionar item</p>
           <button
             onClick={() => setShowAdd(v => !v)}
-            style={{ background: "none", border: `1px solid ${BORDER}`, borderRadius: 4, color: "#555", fontSize: 11, fontWeight: 600, padding: "5px 14px", cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
+            style={{ background: "none", border: `1.5px solid ${BORDER}`, borderRadius: 4, color: "#555", fontSize: 11, fontWeight: 600, padding: "5px 14px", cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
           >{showAdd ? "CANCELAR" : "NOVO ITEM"}</button>
         </div>
 
@@ -5951,16 +5766,16 @@ function FlashcardsTool({ catalog }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 12, animation: "fadeInUp 0.2s ease" }}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <input value={newFront} onChange={e => setNewFront(e.target.value)} placeholder="Pergunta"
-                style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: 6, padding: "12px 14px", color: "#fff", fontSize: 13, outline: "none", fontFamily: "inherit" }} />
+                style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 6, padding: "12px 14px", color: "#111827", fontSize: 13, outline: "none", fontFamily: "inherit" }} />
               <select value={newTopic} onChange={e => setNewTopic(e.target.value)}
-                style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: 6, padding: "12px 14px", color: "#fff", fontSize: 13, outline: "none", fontFamily: "inherit" }}>
+                style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 6, padding: "12px 14px", color: "#111827", fontSize: 13, outline: "none", fontFamily: "inherit" }}>
                 {["Interpretação", "Coesão", "Fonologia", "Classes", "Acentuação", "Ortografia"].map(t => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <textarea value={newBack} onChange={e => setNewBack(e.target.value)} placeholder="Resposta" rows={3}
-              style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${BORDER}`, borderRadius: 6, padding: "12px 14px", color: "#fff", fontSize: 13, outline: "none", fontFamily: "inherit", resize: "none" }} />
+              style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 6, padding: "12px 14px", color: "#111827", fontSize: 13, outline: "none", fontFamily: "inherit", resize: "none" }} />
             <button onClick={addCard}
-              style={{ alignSelf: "flex-end", padding: "11px 28px", background: RED, border: "none", borderRadius: 6, color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
+              style={{ alignSelf: "flex-end", padding: "11px 28px", background: RED, border: "none", borderRadius: 6, color: "#111827", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.04em" }}
               onMouseEnter={e => e.currentTarget.style.opacity = "0.85"} onMouseLeave={e => e.currentTarget.style.opacity = "1"}
             >SALVAR</button>
           </div>
@@ -5985,7 +5800,6 @@ function CorretorTopadoPage() {
   const [imagemPreview, setImagemPreview] = useState(null);
   const [inputMode, setInputMode] = useState("texto"); // "texto" or "foto"
   const resultRef = useRef(null);
-  const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
 
   const handleImageUpload = (e) => {
@@ -6020,53 +5834,6 @@ function CorretorTopadoPage() {
     { value: "artigo-opiniao", label: "Artigo de Opinião", desc: "Defesa de ponto de vista", icon: Quote },
     { value: "texto-livre", label: "Texto Livre", desc: "Correção geral", icon: Layers },
   ];
-
-  // Mini cosmic background for corretor
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animId;
-    let w, h;
-    const particles = [];
-    const COUNT = 50;
-    const SYMS = ["✍", "📝", "A", "B", "C", "?", "!", ".", "→", "✓"];
-    function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
-    function init() {
-      resize(); particles.length = 0;
-      for (let i = 0; i < COUNT; i++) {
-        particles.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.15, vy: (Math.random() - 0.5) * 0.1 - 0.02,
-          size: Math.random() * 1.5 + 0.5, opacity: Math.random() * 0.06 + 0.01,
-          type: Math.random() > 0.6 ? "symbol" : "dot",
-          symbol: SYMS[Math.floor(Math.random() * SYMS.length)],
-        });
-      }
-    }
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
-        ctx.globalAlpha = p.opacity;
-        if (p.type === "dot") {
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(16,185,129,0.5)"; ctx.fill();
-        } else {
-          ctx.fillStyle = "rgba(16,185,129,0.4)";
-          ctx.font = `${p.size * 6}px 'Plus Jakarta Sans', monospace`;
-          ctx.fillText(p.symbol, p.x, p.y);
-        }
-      }
-      ctx.globalAlpha = 1;
-      animId = requestAnimationFrame(draw);
-    }
-    init(); draw();
-    window.addEventListener("resize", resize);
-    return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
-  }, []);
 
   const corrigir = async () => {
     const hasText = texto.trim().length >= 20;
@@ -6176,50 +5943,37 @@ function CorretorTopadoPage() {
   ];
 
   return (
-    <div style={{ flex: 1, position: "relative", minHeight: "100vh" }}>
-      {/* Animated background canvas */}
-      <canvas ref={canvasRef} style={{
-        position: "absolute", inset: 0, width: "100%", height: "100%",
-        pointerEvents: "none", zIndex: 0,
-      }} />
+    <div className="aura-writing-tool" style={{ flex: 1, position: "relative", minHeight: "100vh" }}>
 
       <div style={{ position: "relative", zIndex: 1, padding: "clamp(16px, 4vw, 48px)", maxWidth: 960, margin: "0 auto", width: "100%" }}>
 
-        {/* ── Hero Header with Glassmorphism ── */}
-        <div className="corretor-hero" style={{
+        {/* ── Editorial header ── */}
+        <div className="corretor-hero aura-panel" style={{
           padding: "clamp(24px, 4vw, 40px)", borderRadius: 20, marginBottom: 32,
-          background: "rgba(24,24,27,0.4)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)",
-          border: "1px solid rgba(16,185,129,0.15)",
-          boxShadow: "0 0 60px rgba(16,185,129,0.06), 0 8px 32px rgba(0,0,0,0.3)",
+          background: "#FFFFFF", backdropFilter: "none", WebkitBackdropFilter: "none",
+          border: "1.5px solid #111827",
+          boxShadow: "4px 4px 0 #111827",
           position: "relative", overflow: "hidden",
         }}>
-          {/* Emerald glow orb */}
-          <div style={{
-            position: "absolute", top: -60, right: -60, width: 200, height: 200,
-            background: "radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%)",
-            borderRadius: "50%", pointerEvents: "none",
-          }} />
 
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 12, position: "relative" }}>
             <div style={{
               width: 52, height: 52, borderRadius: 14,
-              background: "linear-gradient(135deg, #10B981, #0D9488)",
+              background: "#00E599",
               display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 0 20px rgba(16,185,129,0.3)",
-              filter: "drop-shadow(0 0 8px rgba(16,185,129,0.4))",
+              boxShadow: "4px 4px 0 #111827",
+              filter: "none",
             }}>
-              <PenTool size={24} color="#fff" />
+              <PenTool size={24} color="#111827" />
             </div>
             <div>
               <h1 style={{
                 fontSize: "clamp(22px, 4vw, 28px)", fontWeight: 900, margin: 0,
-                background: "linear-gradient(135deg, #10B981, #fff 80%)",
-                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-                letterSpacing: "-0.03em",
+                color: "#111827", letterSpacing: "-0.03em",
               }}>
                 Corretor AURA IA
               </h1>
-              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", margin: 0, fontWeight: 500 }}>
+              <p style={{ fontSize: 14, color: "#4B5563", margin: 0, fontWeight: 500 }}>
                 IA corretora especialista no padrão IFRN • 5 critérios oficiais • Nota de 0 a 100
               </p>
             </div>
@@ -6233,10 +5987,10 @@ function CorretorTopadoPage() {
                 <div key={i} style={{
                   display: "flex", alignItems: "center", gap: 6,
                   padding: "6px 12px", borderRadius: 20,
-                  background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.15)",
-                  fontSize: 11, color: "rgba(255,255,255,0.7)", fontWeight: 600,
+                  background: "rgba(16,185,129,0.08)", border: "1.5px solid #111827",
+                  fontSize: 11, color: "#4B5563", fontWeight: 600,
                 }}>
-                  <Icon size={12} style={{ color: "#10B981", filter: "drop-shadow(0 0 4px #10B981)" }} />
+                  <Icon size={12} style={{ color: "#047857", filter: "none" }} />
                   {c.label}
                 </div>
               );
@@ -6246,7 +6000,7 @@ function CorretorTopadoPage() {
 
         {/* ── Modalidade selector — Glass cards ── */}
         <div style={{ marginBottom: 24 }}>
-          <label style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.4)", marginBottom: 10, display: "block", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+          <label style={{ fontSize: 12, fontWeight: 700, color: "#4B5563", marginBottom: 10, display: "block", textTransform: "uppercase", letterSpacing: "0.08em" }}>
             Modalidade textual
           </label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
@@ -6257,15 +6011,15 @@ function CorretorTopadoPage() {
                 <button key={m.value} onClick={() => setModalidade(m.value)} style={{
                   padding: "14px 16px", borderRadius: 14, cursor: "pointer", textAlign: "left",
                   transition: "all 0.2s ease",
-                  background: active ? "rgba(16,185,129,0.1)" : "rgba(24,24,27,0.4)",
-                  backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
-                  border: active ? "1.5px solid rgba(16,185,129,0.4)" : "1px solid rgba(255,255,255,0.06)",
-                  boxShadow: active ? "0 0 20px rgba(16,185,129,0.1)" : "none",
+                  background: active ? "rgba(16,185,129,0.1)" : "#FFFFFF",
+                  backdropFilter: "none", WebkitBackdropFilter: "none",
+                  border: active ? "1.5px solid rgba(16,185,129,0.4)" : "1.5px solid #CBD5E1",
+                  boxShadow: active ? "4px 4px 0 #111827" : "none",
                   borderBottom: `2px solid ${active ? "#10B981" : "transparent"}`,
                 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                    <Icon size={14} style={{ color: active ? "#10B981" : "#666", filter: active ? "drop-shadow(0 0 6px #10B981)" : "none" }} />
-                    <span style={{ fontSize: 13, fontWeight: 700, color: active ? "#fff" : "#aaa" }}>{m.label}</span>
+                    <Icon size={14} style={{ color: active ? "#047857" : "#666", filter: active ? "none" : "none" }} />
+                    <span style={{ fontSize: 13, fontWeight: 700, color: active ? "#111827" : "#4B5563" }}>{m.label}</span>
                   </div>
                   <div style={{ fontSize: 11, color: "#666", paddingLeft: 22 }}>{m.desc}</div>
                 </button>
@@ -6286,12 +6040,12 @@ function CorretorTopadoPage() {
               <button key={m.key} onClick={() => setInputMode(m.key)} style={{
                 padding: "10px 20px", borderRadius: 12, cursor: "pointer",
                 display: "flex", alignItems: "center", gap: 8,
-                background: active ? "rgba(16,185,129,0.12)" : "rgba(24,24,27,0.4)",
-                border: active ? "1.5px solid rgba(16,185,129,0.35)" : "1px solid rgba(255,255,255,0.06)",
-                color: active ? "#fff" : "#888", fontSize: 13, fontWeight: 600,
+                background: active ? "rgba(16,185,129,0.12)" : "#FFFFFF",
+                border: active ? "1.5px solid rgba(16,185,129,0.35)" : "1.5px solid #CBD5E1",
+                color: active ? "#111827" : "#4B5563", fontSize: 13, fontWeight: 600,
                 transition: "all 0.2s",
               }}>
-                <Icon size={15} style={{ color: active ? "#10B981" : "#666" }} />
+                <Icon size={15} style={{ color: active ? "#047857" : "#666" }} />
                 {m.label}
               </button>
             );
@@ -6302,9 +6056,9 @@ function CorretorTopadoPage() {
         {inputMode === "texto" && (
           <div style={{
             position: "relative", marginBottom: 8, borderRadius: 16, overflow: "hidden",
-            background: "rgba(24,24,27,0.5)", backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255,255,255,0.06)",
-            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)",
+            background: "#FFFFFF", backdropFilter: "none",
+            border: "1.5px solid #CBD5E1",
+            boxShadow: "4px 4px 0 #111827",
           }}>
             <textarea
               value={texto}
@@ -6312,7 +6066,7 @@ function CorretorTopadoPage() {
               placeholder="Cole ou escreva seu texto aqui para correção..."
               style={{
                 width: "100%", minHeight: 280, padding: "20px 20px 40px", borderRadius: 0,
-                background: "transparent", border: "none", color: "#fff",
+                background: "transparent", border: "none", color: "#111827",
                 fontSize: 15, lineHeight: 1.75, fontFamily: "'Plus Jakarta Sans', sans-serif",
                 resize: "vertical", outline: "none",
               }}
@@ -6331,12 +6085,12 @@ function CorretorTopadoPage() {
             {/* Aviso de legibilidade */}
             <div style={{
               padding: "12px 16px", borderRadius: 12, marginBottom: 14,
-              background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)",
+              background: "rgba(245,158,11,0.08)", border: "1.5px solid #111827",
               display: "flex", alignItems: "flex-start", gap: 10,
             }}>
-              <AlertTriangle size={16} style={{ color: "#F59E0B", flexShrink: 0, marginTop: 2 }} />
-              <div style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", lineHeight: 1.6 }}>
-                <strong style={{ color: "#F59E0B" }}>Dica importante:</strong> Certifique-se de que a letra está legível para garantir uma melhor correção da IA. De todo modo, <strong style={{ color: "#fff" }}>digitando o texto no modo "Digitar texto"</strong> você garantirá uma correção mais precisa.
+              <AlertTriangle size={16} style={{ color: "#92400E", flexShrink: 0, marginTop: 2 }} />
+              <div style={{ fontSize: 12, color: "#4B5563", lineHeight: 1.6 }}>
+                <strong style={{ color: "#92400E" }}>Dica importante:</strong> Certifique-se de que a letra está legível para garantir uma melhor correção da IA. De todo modo, <strong style={{ color: "#111827" }}>digitando o texto no modo "Digitar texto"</strong> você garantirá uma correção mais precisa.
               </div>
             </div>
             <input
@@ -6351,7 +6105,7 @@ function CorretorTopadoPage() {
             {!imagemPreview ? (
               <button onClick={() => fileInputRef.current?.click()} style={{
                 width: "100%", minHeight: 260, borderRadius: 16,
-                background: "rgba(24,24,27,0.5)", backdropFilter: "blur(16px)",
+                background: "#FFFFFF", backdropFilter: "none",
                 border: "2px dashed rgba(16,185,129,0.25)", cursor: "pointer",
                 display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
                 gap: 12, transition: "all 0.2s",
@@ -6363,13 +6117,13 @@ function CorretorTopadoPage() {
                   width: 64, height: 64, borderRadius: 16,
                   background: "rgba(16,185,129,0.08)", display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
-                  <Camera size={28} style={{ color: "#10B981", filter: "drop-shadow(0 0 8px #10B981)" }} />
+                  <Camera size={28} style={{ color: "#047857", filter: "none" }} />
                 </div>
                 <div style={{ textAlign: "center" }}>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: "#fff", margin: 0 }}>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: "#111827", margin: 0 }}>
                     Tire uma foto ou selecione uma imagem
                   </p>
-                  <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "6px 0 0" }}>
+                  <p style={{ fontSize: 12, color: "#4B5563", margin: "6px 0 0" }}>
                     JPG, PNG • Máximo 10MB
                   </p>
                 </div>
@@ -6377,7 +6131,7 @@ function CorretorTopadoPage() {
             ) : (
               <div style={{
                 borderRadius: 16, overflow: "hidden", position: "relative",
-                background: "rgba(24,24,27,0.5)", border: "1px solid rgba(16,185,129,0.2)",
+                background: "#FFFFFF", border: "1.5px solid #111827",
               }}>
                 <img src={imagemPreview} alt="Redação" style={{
                   width: "100%", maxHeight: 400, objectFit: "contain",
@@ -6388,14 +6142,14 @@ function CorretorTopadoPage() {
                 }}>
                   <button onClick={() => fileInputRef.current?.click()} style={{
                     padding: "8px 14px", borderRadius: 10, border: "none", cursor: "pointer",
-                    background: "rgba(0,0,0,0.6)", backdropFilter: "blur(8px)", color: "#fff",
+                    background: "#FFFFFF", backdropFilter: "none", color: "#111827", boxShadow: "2px 2px 0 #111827",
                     fontSize: 12, fontWeight: 600, display: "flex", alignItems: "center", gap: 6,
                   }}>
                     <Upload size={13} /> Trocar
                   </button>
                   <button onClick={removeImage} style={{
                     padding: "8px 10px", borderRadius: 10, border: "none", cursor: "pointer",
-                    background: "rgba(192,57,43,0.7)", backdropFilter: "blur(8px)", color: "#fff",
+                    background: "#FECACA", backdropFilter: "none", color: "#111827",
                     display: "flex", alignItems: "center",
                   }}>
                     <Trash2 size={14} />
@@ -6404,7 +6158,7 @@ function CorretorTopadoPage() {
                 <div style={{
                   padding: "10px 16px", background: "rgba(16,185,129,0.06)",
                   borderTop: "1px solid rgba(16,185,129,0.1)",
-                  fontSize: 12, color: "rgba(255,255,255,0.5)", display: "flex", alignItems: "center", gap: 6,
+                  fontSize: 12, color: "#4B5563", display: "flex", alignItems: "center", gap: 6,
                 }}>
                   <CheckCircle size={13} color="#10B981" /> Imagem carregada — a IA vai transcrever e corrigir o texto
                 </div>
@@ -6419,8 +6173,8 @@ function CorretorTopadoPage() {
                 placeholder="(Opcional) Cole aqui a transcrição do texto caso a letra esteja difícil de ler..."
                 style={{
                   width: "100%", minHeight: 80, padding: 14, borderRadius: 12,
-                  background: "rgba(24,24,27,0.4)", border: "1px solid rgba(255,255,255,0.06)",
-                  color: "#fff", fontSize: 13, lineHeight: 1.6,
+                  background: "#FFFFFF", border: "1.5px solid #CBD5E1",
+                  color: "#111827", fontSize: 13, lineHeight: 1.6,
                   fontFamily: "'Plus Jakarta Sans', sans-serif",
                   resize: "vertical", outline: "none",
                 }}
@@ -6431,7 +6185,7 @@ function CorretorTopadoPage() {
 
         {/* ── Stats + Button ── */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 28 }}>
-          <div style={{ display: "flex", gap: 16, fontSize: 12, color: "rgba(255,255,255,0.3)" }}>
+          <div style={{ display: "flex", gap: 16, fontSize: 12, color: "#4B5563" }}>
             {inputMode === "texto" && <>
               <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
                 <Hash size={11} /> {charCount} caracteres
@@ -6444,7 +6198,7 @@ function CorretorTopadoPage() {
               </span>
             </>}
             {inputMode === "foto" && imagemPreview && (
-              <span style={{ display: "flex", alignItems: "center", gap: 4, color: "#10B981" }}>
+              <span style={{ display: "flex", alignItems: "center", gap: 4, color: "#047857" }}>
                 <CheckCircle size={11} /> Foto pronta para análise
               </span>
             )}
@@ -6452,29 +6206,29 @@ function CorretorTopadoPage() {
           <button
             onClick={corrigir}
             disabled={loading || (inputMode === "texto" && texto.trim().length < 20 && !imagemBase64) || (inputMode === "foto" && !imagemBase64 && texto.trim().length < 20)}
-            className="corretor-shimmer-btn"
+            className="aura-action aura-action--mint"
             style={{
               padding: "13px 32px", borderRadius: 12, border: "none",
-              background: loading ? "#333" : "linear-gradient(135deg, #10B981, #0D9488)",
-              color: "#fff", fontSize: 15, fontWeight: 700, cursor: loading ? "wait" : "pointer",
+              background: loading ? "#E5E7EB" : "#00E599",
+              color: "#111827", fontSize: 15, fontWeight: 700, cursor: loading ? "wait" : "pointer",
               display: "flex", alignItems: "center", gap: 8,
               opacity: texto.trim().length < 20 ? 0.4 : 1,
               transition: "all 0.25s ease",
-              boxShadow: loading ? "none" : "0 0 24px rgba(16,185,129,0.25)",
+              boxShadow: loading ? "none" : "4px 4px 0 #111827",
               position: "relative", overflow: "hidden",
             }}
           >
             {loading ? (
               <>
                 <div style={{
-                  width: 16, height: 16, border: "2px solid rgba(255,255,255,0.2)", borderTop: "2px solid #fff",
+                  width: 16, height: 16, border: "2px solid #D1D5DB", borderTop: "2px solid #047857",
                   borderRadius: "50%", animation: "spin 0.8s linear infinite",
                 }} />
                 Corrigindo...
               </>
             ) : (
               <>
-                <Sparkles size={16} style={{ filter: "drop-shadow(0 0 4px rgba(255,255,255,0.5))" }} />
+                <Sparkles size={16} style={{ filter: "none" }} />
                 Corrigir com IA
               </>
             )}
@@ -6484,9 +6238,9 @@ function CorretorTopadoPage() {
         {error && (
           <div style={{
             padding: "14px 18px", borderRadius: 12, marginBottom: 20,
-            background: "rgba(192,57,43,0.08)", border: "1px solid rgba(192,57,43,0.2)", color: "#ff6b6b",
+            background: "rgba(192,57,43,0.08)", border: "1px solid rgba(192,57,43,0.2)", color: "#B91C1C",
             fontSize: 13, display: "flex", alignItems: "center", gap: 10,
-            backdropFilter: "blur(8px)",
+            backdropFilter: "none",
           }}>
             <AlertTriangle size={16} style={{ flexShrink: 0 }} /> {error}
           </div>
@@ -6494,11 +6248,11 @@ function CorretorTopadoPage() {
 
         {/* ── Correction result — Glass panel ── */}
         {correcao && (
-          <div ref={resultRef} style={{
+          <div ref={resultRef} className="aura-panel" style={{
             padding: "clamp(20px, 3vw, 32px)", borderRadius: 18, marginBottom: 40,
-            background: "rgba(24,24,27,0.5)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-            border: "1px solid rgba(16,185,129,0.12)",
-            boxShadow: "0 0 40px rgba(16,185,129,0.04), 0 8px 32px rgba(0,0,0,0.2)",
+            background: "#FFFFFF", backdropFilter: "none", WebkitBackdropFilter: "none",
+            border: "1.5px solid #111827",
+            boxShadow: "4px 4px 0 #111827",
           }}>
             <div style={{
               display: "flex", alignItems: "center", gap: 10, marginBottom: 20, paddingBottom: 14,
@@ -6508,16 +6262,16 @@ function CorretorTopadoPage() {
                 width: 32, height: 32, borderRadius: 8,
                 background: "rgba(16,185,129,0.1)", display: "flex", alignItems: "center", justifyContent: "center",
               }}>
-                <FileCheck size={16} color="#10B981" style={{ filter: "drop-shadow(0 0 6px #10B981)" }} />
+                <FileCheck size={16} color="#10B981" style={{ filter: "none" }} />
               </div>
-              <span style={{ fontSize: 16, fontWeight: 800, color: "#fff", letterSpacing: "-0.02em" }}>Resultado da Correção</span>
+              <span style={{ fontSize: 16, fontWeight: 800, color: "#111827", letterSpacing: "-0.02em" }}>Resultado da Correção</span>
               {loading && <div style={{
                 width: 8, height: 8, borderRadius: "50%", background: "#10B981",
                 animation: "pulse-dot 1.5s ease-in-out infinite", marginLeft: "auto",
               }} />}
             </div>
             <div className="corretor-result-markdown" style={{
-              fontSize: 14, lineHeight: 1.85, color: "rgba(255,255,255,0.8)",
+              fontSize: 14, lineHeight: 1.85, color: "#4B5563",
               overflowWrap: "break-word", wordBreak: "break-word",
             }}>
               <MarkdownRenderer content={correcao} />
@@ -6541,19 +6295,19 @@ function CorretorTopadoPage() {
             pointer-events: none;
           }
           .corretor-shimmer-btn:disabled::after { display: none; }
-          .corretor-result-markdown h2 { font-size: 18px; font-weight: 900; color: #fff; margin: 24px 0 12px; background: linear-gradient(135deg, #10B981, #fff 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-          .corretor-result-markdown h3 { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.7); margin: 18px 0 8px; }
-          .corretor-result-markdown strong { color: #fff; }
+          .corretor-result-markdown h2 { font-size: 18px; font-weight: 900; color: #111827; margin: 24px 0 12px; }
+          .corretor-result-markdown h3 { font-size: 15px; font-weight: 700; color: #374151; margin: 18px 0 8px; }
+          .corretor-result-markdown strong { color: #111827; }
           .corretor-result-markdown ul, .corretor-result-markdown ol { padding-left: 20px; margin: 10px 0; }
-          .corretor-result-markdown li { margin-bottom: 6px; color: rgba(255,255,255,0.75); }
-          .corretor-result-markdown li::marker { color: #10B981; }
+          .corretor-result-markdown li { margin-bottom: 6px; color: #374151; }
+          .corretor-result-markdown li::marker { color: #047857; }
           .corretor-result-markdown hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(16,185,129,0.2), transparent); margin: 20px 0; }
-          .corretor-result-markdown blockquote { border-left: 3px solid #10B981; padding-left: 14px; margin: 14px 0; color: rgba(255,255,255,0.5); font-style: italic; background: rgba(16,185,129,0.04); padding: 12px 14px; border-radius: 0 8px 8px 0; }
-          .corretor-result-markdown code { background: rgba(16,185,129,0.08); padding: 2px 7px; border-radius: 5px; font-size: 13px; color: #10B981; }
+          .corretor-result-markdown blockquote { border-left: 3px solid #10B981; padding-left: 14px; margin: 14px 0; color: #374151; font-style: italic; background: rgba(16,185,129,0.04); padding: 12px 14px; border-radius: 0 8px 8px 0; }
+          .corretor-result-markdown code { background: rgba(16,185,129,0.08); padding: 2px 7px; border-radius: 5px; font-size: 13px; color: #047857; }
           .corretor-result-markdown p { margin: 10px 0; }
           .corretor-result-markdown table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-          .corretor-result-markdown th { background: rgba(16,185,129,0.1); color: #10B981; font-weight: 700; padding: 10px 14px; text-align: left; border-bottom: 2px solid rgba(16,185,129,0.2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-          .corretor-result-markdown td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 13px; }
+          .corretor-result-markdown th { background: rgba(16,185,129,0.1); color: #047857; font-weight: 700; padding: 10px 14px; text-align: left; border-bottom: 2px solid rgba(16,185,129,0.2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+          .corretor-result-markdown td { padding: 10px 14px; border-bottom: 1px solid #D1D5DB; font-size: 13px; }
           .corretor-result-markdown tr:hover td { background: rgba(16,185,129,0.03); }
           .corretor-hero { animation: fade-in 0.5s ease-out; }
           @keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -6712,7 +6466,7 @@ function EditalMapeado({ onHome, catalog }) {
   }
 
   const Block = ({ emoji, num, title, page: pg, color = TAG, children }) => (
-    <div style={{ background: CARD_BG, border: `1px solid ${color}25`, borderTop: `3px solid ${color}`, borderRadius: 12, padding: "28px 32px", marginBottom: 24 }}>
+    <div className="aura-panel" style={{ background: CARD_BG, border: `1px solid ${color}25`, borderTop: `3px solid ${color}`, borderRadius: 12, padding: "28px 32px", marginBottom: 24 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
         <span style={{ fontSize: 24 }}>{emoji}</span>
         <div>
@@ -6739,7 +6493,7 @@ function EditalMapeado({ onHome, catalog }) {
   const Row = ({ label, value, accent }) => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: `1px solid rgba(255,255,255,0.04)` }}>
       <span style={{ fontSize: 12, color: "#4B5563" }}>{label}</span>
-      <span style={{ fontSize: 13, fontWeight: 700, color: accent || "#ddd" }}>{value}</span>
+      <span style={{ fontSize: 13, fontWeight: 700, color: accent || "#374151" }}>{value}</span>
     </div>
   );
 
@@ -6757,9 +6511,9 @@ function EditalMapeado({ onHome, catalog }) {
     { sigla: "AC", nome: "Ampla Concorrência", desc: "Aberta a todos os candidatos, sem restrição.", color: BLUE },
     { sigla: "LB", nome: "EP + Baixa Renda", desc: "Todo o Fundamental em escola pública E renda familiar até 1 salário mínimo per capita.", color: GREEN },
     { sigla: "LI", nome: "EP Independente de Renda", desc: "Todo o Fundamental em escola pública, independentemente da renda familiar.", color: PURPLE },
-    { sigla: "PPI", nome: "Pretos, Pardos e Indígenas", desc: "Candidatos que se autodeclaram PPI, sujeitos à heteroidentificação presencial.", color: "#EC4899" },
+    { sigla: "PPI", nome: "Pretos, Pardos e Indígenas", desc: "Candidatos que se autodeclaram PPI, sujeitos à heteroidentificação presencial.", color: "#9D174D" },
     { sigla: "Q", nome: "Quilombola", desc: "Candidatos quilombolas mediante comprovação documental.", color: GOLD },
-    { sigla: "PCD", nome: "Pessoa com Deficiência", desc: "Candidatos com deficiência, mediante apresentação de laudo médico atualizado.", color: "#22C97A" },
+    { sigla: "PCD", nome: "Pessoa com Deficiência", desc: "Candidatos com deficiência, mediante apresentação de laudo médico atualizado.", color: "#047857" },
   ];
 
   const portuguesConteudos = ["Interpretação de texto", "Gêneros textuais", "Ortografia", "Pontuação", "Concordância", "Regência", "Figuras de linguagem", "Sintaxe", "Coesão e coerência"];
@@ -6799,7 +6553,7 @@ function EditalMapeado({ onHome, catalog }) {
             { icon: "📅", label: "Duração", sub: "4 anos" },
             { icon: "📜", label: "Diploma", sub: "Só ao concluir o curso completo" },
           ].map(c => (
-            <div key={c.label} style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px", textAlign: "center" }}>
+            <div key={c.label} className="aura-panel" style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px", textAlign: "center" }}>
               <div style={{ fontSize: 28, marginBottom: 8 }}>{c.icon}</div>
               <div style={{ fontSize: 12, fontWeight: 800, color: BLUE, marginBottom: 4 }}>{c.label}</div>
               <div style={{ fontSize: 12, color: "#4B5563" }}>{c.sub}</div>
@@ -6825,7 +6579,7 @@ function EditalMapeado({ onHome, catalog }) {
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12, marginBottom: 20 }}>
           {cotasData.map(c => (
-            <div key={c.sigla} style={{ background: "#FFFFFF", border: `2px solid ${c.color}`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
+            <div key={c.sigla} className="aura-panel" style={{ background: "#FFFFFF", border: `2px solid ${c.color}`, boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: "16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
                 <span style={{ background: c.color + "20", border: `1px solid ${c.color}40`, color: c.color, fontSize: 11, fontWeight: 900, padding: "3px 9px", borderRadius: 6 }}>{c.sigla}</span>
                 <span style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>{c.nome}</span>
@@ -6844,20 +6598,20 @@ function EditalMapeado({ onHome, catalog }) {
       {/* Bloco 4 */}
       <Block emoji="📝" num="4" title="Inscrição" page="(p.11–14)" color={GOLD}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginBottom: 20 }}>
-          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
+          <div className="aura-panel" style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Site</div>
-            <a href="https://inscricoes.funcern.org" target="_blank" rel="noreferrer" style={{ fontSize: 13, color: "#4F7CFF", fontWeight: 700 }}>inscricoes.funcern.org</a>
+            <a href="https://inscricoes.funcern.org" target="_blank" rel="noreferrer" style={{ fontSize: 13, color: "#1D4ED8", fontWeight: 700 }}>inscricoes.funcern.org</a>
           </div>
-          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
+          <div className="aura-panel" style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Taxa</div>
             <div style={{ fontSize: 20, fontWeight: 900, color: "#111827" }}>R$ 50</div>
           </div>
-          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
+          <div className="aura-panel" style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Inscrições</div>
             <div style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>05/09 a 06/10/2025</div>
             <div style={{ fontSize: 11, color: "#4B5563" }}>Início: 14h do dia 05/09</div>
           </div>
-          <div style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
+          <div className="aura-panel" style={{ background: "#FFFFFF", border: "2px solid #111827", boxShadow: "3px 3px 0px #111827", borderRadius: 10, padding: 16 }}>
             <div style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: "uppercase", marginBottom: 6 }}>Pagamento</div>
             <div style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>Até 07/10/2025</div>
           </div>
@@ -6896,7 +6650,7 @@ function EditalMapeado({ onHome, catalog }) {
               return (
                 <Item key={c} icon={covered ? "✓" : "▸"} color={covered ? ACCENT : "#aaa"}>
                   <span style={{ textDecoration: covered ? "none" : "none" }}>{c}</span>
-                  {covered && <span style={{ fontSize: 10, color: ACCENT, fontWeight: 700, marginLeft: 6 }}>estudado</span>}
+                  {covered && <span style={{ fontSize: 10, color: ACCENT_DARK, fontWeight: 700, marginLeft: 6 }}>estudado</span>}
                 </Item>
               );
             })}
@@ -6920,7 +6674,7 @@ function EditalMapeado({ onHome, catalog }) {
           {[
             { label: "Data", value: "26/10/2025", color: TAG },
             { label: "Duração", value: "13h às 17h", color: GOLD },
-            { label: "Portões fecham", value: "12h45", color: "#EC4899" },
+            { label: "Portões fecham", value: "12h45", color: "#9D174D" },
           ].map(c => (
             <div key={c.label} style={{ background: `${c.color}12`, border: `1px solid ${c.color}25`, borderRadius: 10, padding: "16px", textAlign: "center" }}>
               <div style={{ fontSize: 10, fontWeight: 800, color: c.color, textTransform: "uppercase", marginBottom: 6 }}>{c.label}</div>
@@ -6944,7 +6698,7 @@ function EditalMapeado({ onHome, catalog }) {
       </Block>
 
       {/* Cronograma */}
-      <div style={{ background: CARD_BG, border: `1px solid rgba(255,255,255,0.06)`, borderTop: `3px solid ${GOLD}`, borderRadius: 12, padding: "28px 32px", marginBottom: 24 }}>
+      <div className="aura-panel" style={{ background: CARD_BG, border: `1.5px solid #CBD5E1`, borderTop: `3px solid ${GOLD}`, borderRadius: 12, padding: "28px 32px", marginBottom: 24 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
           <span style={{ fontSize: 24 }}>📅</span>
           <div>
@@ -6996,7 +6750,7 @@ function EditalMapeado({ onHome, catalog }) {
       </Block>
 
       {/* Resumo final */}
-      <div style={{ background: "linear-gradient(135deg, #1a0808, #0f0B0F)", border: `1px solid ${TAG}30`, borderRadius: 16, padding: "32px", marginBottom: 24 }}>
+      <div className="aura-panel" style={{ background: "#FFFFFF", border: `1px solid ${TAG}30`, borderRadius: 16, padding: "32px", marginBottom: 24 }}>
         <div style={{ fontSize: 11, fontWeight: 800, color: TAG, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 6 }}>🎯 Resumo Final</div>
         <h2 style={{ fontSize: 20, fontWeight: 900, color: "#111827", marginBottom: 24, letterSpacing: "-0.02em" }}>Se você quer entrar no IFRN 2026:</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
@@ -7010,15 +6764,15 @@ function EditalMapeado({ onHome, catalog }) {
       </div>
 
       {/* Link do Edital */}
-      <div style={{ background: CARD_BG, border: `1px solid rgba(255,255,255,0.08)`, borderRadius: 12, padding: "24px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
+      <div className="aura-panel" style={{ background: CARD_BG, border: `1.5px solid #CBD5E1`, borderRadius: 12, padding: "24px 32px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
         <div>
           <div style={{ fontSize: 12, fontWeight: 800, color: "#555", textTransform: "uppercase", marginBottom: 4 }}>📄 Edital Completo</div>
-          <div style={{ fontSize: 13, color: "#888" }}>Edital nº 48/2025 — Cursos Técnicos Integrados 2026</div>
+          <div style={{ fontSize: 13, color: "#4B5563" }}>Edital nº 48/2025 — Cursos Técnicos Integrados 2026</div>
         </div>
         <a
           href="https://nyc3.digitaloceanspaces.com/repo/funcern.br/media/documents/Edital_48_2025_Cursos_Tecnicos_Integrados_2026_-_Retificado_01_e_02.pdf"
           target="_blank" rel="noreferrer"
-          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", background: TAG, border: "none", borderRadius: 8, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", textDecoration: "none", transition: "opacity 0.2s" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", background: TAG, border: "none", borderRadius: 8, color: "#111827", fontSize: 13, fontWeight: 700, cursor: "pointer", textDecoration: "none", transition: "opacity 0.2s" }}
           onMouseEnter={e => e.currentTarget.style.opacity = "0.85"}
           onMouseLeave={e => e.currentTarget.style.opacity = "1"}
         >👉 Acessar Edital Oficial</a>
@@ -7038,19 +6792,19 @@ function LockedFeatureView({ featureName, onUpgrade }) {
     }}>
       <div style={{
         width: 80, height: 80, borderRadius: 24, background: "rgba(16,185,129,0.1)",
-        border: "1px solid rgba(16,185,129,0.2)", display: "flex", alignItems: "center",
+        border: "1.5px solid #111827", display: "flex", alignItems: "center",
         justifyContent: "center", marginBottom: 24, animation: "hexPulse 2s infinite ease-in-out"
       }}>
-        <ShieldCheck size={40} color={ACCENT} />
+        <ShieldCheck size={40} color={ACCENT_DARK} />
       </div>
       <h2 style={{ fontSize: 24, fontWeight: 900, marginBottom: 16 }}>{featureName} Bloqueado</h2>
-      <p style={{ color: "rgba(255,255,255,0.5)", maxWidth: 400, marginBottom: 32, lineHeight: 1.6 }}>
+      <p style={{ color: "#4B5563", maxWidth: 400, marginBottom: 32, lineHeight: 1.6 }}>
         O recurso de {featureName.toLowerCase()} está disponível apenas no Plano Completo. 
         Desbloqueie agora para ter acesso total à plataforma.
       </p>
       <button 
         onClick={onUpgrade}
-        className="cosmic-shimmer-btn"
+        className="aura-action aura-action--mint"
         style={{
           padding: "16px 32px", borderRadius: 12, color: "#000", fontWeight: 800,
           border: "none", cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", gap: 10
@@ -7428,7 +7182,7 @@ export default function App() {
           userPlan={userPlan}
         />
 
-        <div className="main-content-area" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+        <div className="main-content-area" data-aura-view={page} style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
           {mustChangePassword ? (
             <AlterarSenha session={session} onPasswordChanged={() => setMustChangePassword(false)} />
           ) : (
@@ -7516,10 +7270,10 @@ export default function App() {
               position: "fixed", bottom: 24, right: 24, zIndex: 9990,
               display: "flex", alignItems: "center", gap: 10,
               padding: "10px 16px 10px 12px",
-              background: "rgba(9,9,11,0.92)", backdropFilter: "blur(16px)",
+              background: "#FFFFFF", backdropFilter: "none",
               border: `1px solid ${focoPhase === "active" ? "rgba(16,185,129,0.3)" : "rgba(192,57,43,0.3)"}`,
               borderRadius: 12, cursor: "pointer",
-              boxShadow: `0 0 20px ${focoPhase === "active" ? "rgba(16,185,129,0.15)" : "rgba(192,57,43,0.15)"}, 0 8px 32px rgba(0,0,0,0.4)`,
+              boxShadow: `4px 4px 0 #111827`,
               transition: "all 0.2s ease",
             }}
             onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.05)"; e.currentTarget.style.boxShadow = `0 0 30px ${focoPhase === "active" ? "rgba(16,185,129,0.3)" : "rgba(192,57,43,0.3)"}, 0 12px 40px rgba(0,0,0,0.5)`; }}
@@ -7539,7 +7293,7 @@ export default function App() {
               </p>
               <p style={{
                 fontSize: 20, fontWeight: 900, margin: 0, lineHeight: 1.2,
-                color: focoPhase === "active" ? ACCENT : RED,
+                color: focoPhase === "active" ? ACCENT_DARK : RED,
                 fontVariantNumeric: "tabular-nums",
               }}>
                 {focoFmt(focoTimeLeft)}
@@ -7564,10 +7318,10 @@ export default function App() {
               position: "fixed", bottom: 24, right: 24, zIndex: 9990,
               display: "flex", alignItems: "center", gap: 12,
               padding: "14px 20px",
-              background: "rgba(9,9,11,0.95)", backdropFilter: "blur(16px)",
-              border: "1px solid rgba(16,185,129,0.4)",
+              background: "#FFFFFF", backdropFilter: "none",
+              border: "1.5px solid #111827",
               borderRadius: 14, cursor: "pointer",
-              boxShadow: "0 0 30px rgba(16,185,129,0.2), 0 12px 40px rgba(0,0,0,0.5)",
+              boxShadow: "4px 4px 0 #111827",
               animation: "toastSlide 0.5s ease-out",
             }}
           >
@@ -7576,10 +7330,10 @@ export default function App() {
               background: "rgba(16,185,129,0.15)",
               display: "flex", alignItems: "center", justifyContent: "center",
             }}>
-              <CheckCircle size={18} color={ACCENT} />
+              <CheckCircle size={18} color={ACCENT_DARK} />
             </div>
             <div>
-              <p style={{ fontSize: 13, fontWeight: 800, color: ACCENT, margin: 0 }}>Sessão Concluída!</p>
+              <p style={{ fontSize: 13, fontWeight: 800, color: ACCENT_DARK, margin: 0 }}>Sessão Concluída!</p>
               <p style={{ fontSize: 11, color: "#666", margin: 0 }}>Clique para ver seus resultados</p>
             </div>
           </div>
