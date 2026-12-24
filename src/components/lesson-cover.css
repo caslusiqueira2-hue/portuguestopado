@@ -1,0 +1,319 @@
+/* AURA — individual lesson covers, adapted to the existing light neo-brutalism. */
+.aura-cover {
+  --cover-ink: #111827;
+  --cover-width: 248px;
+  appearance: none;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  width: var(--cover-width);
+  max-width: calc(100vw - 48px);
+  min-width: 0;
+  min-height: 194px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2.5px solid var(--cover-ink);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--cover-ink);
+  box-shadow: 4px 4px 0 var(--cover-ink);
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  scroll-snap-align: start;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.aura-cover[data-size="medium"] { --cover-width: 272px; }
+.aura-cover[data-size="large"] { --cover-width: 304px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .aura-cover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--cover-ink);
+  }
+}
+.aura-cover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--cover-ink);
+}
+.aura-cover:focus-visible {
+  outline: 3px solid #059669;
+  outline-offset: 3px;
+}
+.aura-cover__poster {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-height: 110px;
+  padding: 11px 12px 12px;
+  box-sizing: border-box;
+  position: relative;
+  background-color: var(--cover-paper);
+  border-bottom: 2.5px solid var(--cover-ink);
+  overflow: hidden;
+}
+.aura-cover__poster::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -10px -25px auto;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid var(--cover-ink);
+  background-image: radial-gradient(var(--cover-ink) .9px, transparent 1px);
+  background-size: 7px 7px;
+  opacity: .28;
+  pointer-events: none;
+}
+.aura-cover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  min-height: 16px;
+}
+.aura-cover__area {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .015em;
+  color: #374151;
+}
+.aura-cover__progress-badge {
+  align-self: flex-start;
+  white-space: nowrap;
+  border: 1.5px solid var(--cover-ink);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  padding: 2px 6px;
+  color: var(--cover-ink);
+}
+.aura-cover__art {
+  min-height: 70px;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 3px;
+}
+.aura-cover__symbol {
+  display: grid;
+  place-content: center;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  background: var(--cover-accent);
+  color: var(--cover-ink);
+  border: 2px solid var(--cover-ink);
+  border-radius: 13px;
+  box-shadow: 3px 3px 0 var(--cover-ink);
+  transform: rotate(8deg);
+}
+.aura-cover__marks {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+  font-family: inherit;
+}
+.aura-cover__mark {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+  padding: 5px 7px;
+  color: var(--cover-ink);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  border: 1.7px solid var(--cover-ink);
+  border-radius: 7px;
+  box-shadow: 2px 2px 0 var(--cover-ink);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.aura-cover__operator {
+  flex: 0 0 auto;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--cover-ink);
+  font-weight: 900;
+}
+.aura-cover__marks--flow .aura-cover__mark,
+.aura-cover__marks--sum .aura-cover__mark {
+  font-size: 12px;
+  padding: 6px 5px;
+  white-space: nowrap;
+}
+.aura-cover__marks--flow .aura-cover__mark:last-child,
+.aura-cover__result { background: var(--cover-accent); }
+.aura-cover__marks--sum { gap: 4px; }
+.aura-cover__marks--sum .aura-cover__operator { font-size: 14px; }
+.aura-cover__marks--stamp {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+}
+.aura-cover__marks--stamp .aura-cover__mark:first-child {
+  max-width: 100%;
+  font-size: 25px;
+  letter-spacing: -.07em;
+  line-height: 1.05;
+  background: #fff;
+  border: none;
+  border-radius: 0;
+  padding: 1px 3px 2px;
+  box-shadow: inset 0 -7px 0 var(--cover-accent);
+}
+.aura-cover__marks--stamp .aura-cover__mark:nth-child(2) {
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 3px 6px;
+  background: var(--cover-accent);
+  letter-spacing: -.025em;
+}
+.aura-cover__marks--pair {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+.aura-cover__marks--pair .aura-cover__mark:first-child {
+  transform: rotate(-4deg);
+}
+.aura-cover__marks--pair .aura-cover__mark:nth-child(2) {
+  align-self: center;
+  transform: rotate(3deg);
+  background: var(--cover-accent);
+}
+.aura-cover__marks--stack {
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 2px;
+}
+.aura-cover__marks--stack .aura-cover__mark {
+  padding: 3px 6px;
+  font-size: 11px;
+  letter-spacing: -.025em;
+  box-shadow: 1.5px 1.5px 0 var(--cover-ink);
+}
+.aura-cover__marks--stack .aura-cover__mark:nth-child(2) {
+  margin-left: 13%;
+  background: var(--cover-accent);
+}
+.aura-cover__marks--stack .aura-cover__mark:nth-child(3) {
+  margin-left: 25%;
+}
+.aura-cover__marks--tiles {
+  gap: 5px;
+}
+.aura-cover__marks--tiles .aura-cover__mark {
+  background: #fff;
+  min-width: 26px;
+  text-align: center;
+  padding: 7px 6px;
+  font-size: 20px;
+  transform: rotate(-5deg);
+}
+.aura-cover__marks--tiles .aura-cover__mark:nth-child(2) {
+  background: var(--cover-accent);
+  transform: rotate(4deg) translateY(3px);
+}
+.aura-cover__marks--tiles .aura-cover__mark:nth-child(3) {
+  transform: rotate(-3deg);
+}
+.aura-cover__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  padding: 12px 12px 10px;
+}
+.aura-cover__title {
+  display: block;
+  color: var(--cover-ink);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+  min-height: 2.4em;
+}
+.aura-cover__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: var(--cover-ink);
+}
+.aura-cover__topics {
+  font-size: 11px;
+  font-weight: 650;
+  color: #4B5563;
+}
+.aura-cover__action {
+  color: var(--cover-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-left: auto;
+}
+.aura-cover__progress {
+  display: block;
+  flex: 0 0 4px;
+  height: 4px;
+  background: #E5E7EB;
+}
+.aura-cover__progress-fill {
+  display: block;
+  height: 100%;
+  background: #059669;
+}
+
+/* Keep cards fully readable on a 320px phone while offering a clear swipe cue. */
+@media (max-width: 640px) {
+  .aura-cover,
+  .aura-cover[data-size="medium"],
+  .aura-cover[data-size="large"] {
+    --cover-width: 270px;
+    width: min(76vw, var(--cover-width));
+  }
+  .aura-cover__title { font-size: 15px; }
+}
+@media (max-width: 360px) {
+  .aura-cover {
+    min-height: 185px;
+  }
+  .aura-cover__poster { padding-inline: 10px; }
+  .aura-cover__art { grid-template-columns: minmax(0, 1fr) 34px; gap: 6px; }
+  .aura-cover__symbol { width: 32px; height: 32px; border-radius: 9px; }
+  .aura-cover__symbol svg { width: 21px; height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-cover,
+  .aura-cover:hover,
+  .aura-cover:active {
+    transition: none;
+    transform: none;
+  }
+}
