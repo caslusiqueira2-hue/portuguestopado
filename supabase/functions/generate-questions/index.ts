@@ -1,7 +1,9 @@
+import { authenticate, readJson, reserveAI, RequestError, errorResponse } from "../_shared/aura-ai.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
+  "Access-Control-Expose-Headers": "Retry-After",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
@@ -118,12 +120,14 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { topic, topics, quantity } = await req.json();
-    const topicList: string[] = topics || (topic ? [topic] : []);
+    const { admin, userId } = await authenticate(req);
+    const body = await readJson(req, 16000);
+    const { topic, topics, quantity } = body;
+    const topicList: string[] = [...new Set((Array.isArray(topics) ? topics : (typeof topic==="string" ? [topic] : [])).filter((t: unknown): t is string=>typeof t==="string" && Object.hasOwn(topicPrompts,t)))].slice(0,12);
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
-    const count = Math.min(Math.max(Number(quantity) || 5, 3), 15);
+    const count = Math.min(Math.max(Math.floor(Number(quantity)) || 5, 3), 15);
 
     // Build topic-specific instructions ONLY for requested topics
     const requestedTopics = topicList
@@ -201,7 +205,9 @@ JSON esperado:
 Campo "topic": use EXATAMENTE um destes slugs: ${topicList.join(", ")}
 Campo "correta": índice 0-3 da alternativa correta.`;
 
+    await reserveAI(admin,userId,"quiz");
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      signal: AbortSignal.timeout(90000),
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -230,8 +236,7 @@ Campo "correta": índice 0-3 da alternativa correta.`;
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const t = await response.text();
-      console.error("AI gateway error:", response.status, t);
+      console.error("AI gateway error:", response.status);
       return new Response(JSON.stringify({ error: "Erro ao gerar questões. Tente novamente." }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -250,7 +255,7 @@ Campo "correta": índice 0-3 da alternativa correta.`;
         throw new Error("No JSON found in response");
       }
     } catch (e) {
-      console.error("Failed to parse AI response:", content);
+      console.error("Invalid AI response");
       return new Response(JSON.stringify({ error: "Erro ao processar questões. Tente novamente." }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -266,14 +271,16 @@ Campo "correta": índice 0-3 da alternativa correta.`;
       }));
     }
 
+    if (!Array.isArray(questions.questions)) throw new RequestError(502,"A IA retornou questões inválidas. Tente novamente.");
+    questions.questions=questions.questions.filter((q:any)=>q && typeof q.enunciado==="string" && Array.isArray(q.alternativas) && q.alternativas.length===4 && q.alternativas.every((v:unknown)=>typeof v==="string") && Number.isInteger(q.correta) && q.correta>=0 && q.correta<4).slice(0,count);
+    if (questions.questions.length<3) throw new RequestError(502,"A IA retornou poucas questões válidas. Tente novamente.");
+    const {data:attempt,error:attemptError}=await admin.from("aura_quiz_attempts").insert({user_id:userId,questions:questions.questions.map((q:any)=>({topic:q.topic,correta:q.correta}))}).select("id").single();
+    if (attemptError || !attempt) throw new RequestError(503,"Não foi possível registrar o simulado. Tente novamente.");
+    questions.attemptId=attempt.id;
     return new Response(JSON.stringify(questions), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
-    console.error("generate-questions error:", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Erro desconhecido" }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return errorResponse(e,corsHeaders);
   }
 });

@@ -1,3 +1,4 @@
+import { callAI } from "./shared/aiClient.js";
 import React, { useState, useCallback } from "react";
 import { Calendar, Clock, BookOpen, Brain, Target, Sparkles, ChevronRight, ChevronLeft, Plus, X, RotateCw, GraduationCap, Zap, Sun, Moon, Coffee, Timer, Loader2, TrendingUp, Download, CheckCircle2 } from "lucide-react";
 
@@ -302,14 +303,7 @@ export default function RotinaDiaria({ session }) {
 
     try {
       const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-routine`;
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
-        body: JSON.stringify({ studentData, mode }),
-      });
+      const resp = await callAI("generate-routine", { studentData, mode });
 
       if (!resp.ok) {
         const errData = await resp.json().catch(() => ({}));

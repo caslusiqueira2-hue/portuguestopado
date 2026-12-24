@@ -152,14 +152,13 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
-  const [forgotCpf, setForgotCpf] = useState("");
-  const [recoveredCreds, setRecoveredCreds] = useState(null);
+
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       setError(error.message);
       setLoading(false);
@@ -178,6 +177,10 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
       options: { data: { display_name: displayName || "Estudante" }, emailRedirectTo: window.location.origin },
     });
     if (error) { setError(error.message); setLoading(false); return; }
+    if (data?.user && accessCode.trim() && !data.session) {
+      localStorage.setItem("aura_pending_code:"+data.user.id,accessCode.trim().toUpperCase());
+      setMessage("Conta criada! Confirme o e-mail e entre para ativar o código.");setMode("login");setLoading(false);return;
+    }
     if (data?.user && accessCode.trim()) {
       const { data: redeemed } = await supabase.rpc("redeem_access_code", { _code: accessCode.trim().toUpperCase(), _user_id: data.user.id });
       if (!redeemed) {
@@ -185,7 +188,7 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
         setLoading(false);
         return;
       }
-      setMessage("Conta criada e ativada com sucesso! Faça login para começar.");
+      window.location.reload(); return;
     } else if (data?.user && !accessCode.trim()) {
       setMessage("Conta criada com sucesso! Como você não usou um código de acesso, sua conta está aguardando ativação (pagamento).");
     }
@@ -193,28 +196,14 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
     setLoading(false);
   };
 
-  const handleForgot = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    setMessage("");
-    setRecoveredCreds(null);
-    try {
-      const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/recover-access`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
-        body: JSON.stringify({ email, cpf: forgotCpf }),
-      });
-      const data = await res.json();
-      if (!res.ok) setError(data.error || "Não foi possível recuperar o acesso.");
-      else setRecoveredCreds({ email: data.email, password: data.password });
-    } catch (err) {
-      setError("Erro de conexão. Tente novamente.");
-    }
-    setLoading(false);
+  const handleForgot=async e=>{
+    e.preventDefault();setLoading(true);setError("");setMessage("");
+    try{
+      const {error}=await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(),{redirectTo:window.location.origin});
+      if(error)throw error;
+      setMessage("Se o e-mail estiver associado à sua conta, você receberá um link seguro para redefinir a senha. Confira também o spam.");
+    }catch{setError("Não foi possível enviar a solicitação agora. Aguarde alguns instantes e tente novamente.");}
+    finally{setLoading(false);}
   };
 
   const switchMode = (newMode) => {
@@ -385,7 +374,7 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
                 <p style={{ fontSize: 13.5, color: "#6B7280", marginTop: 6, fontWeight: 500 }}>
                   {mode === "login" ? "Informe seus dados para acessar seus estudos" :
                    mode === "signup" ? "Preencha os campos para iniciar sua jornada" :
-                   "Informe seu email e CPF para restabelecer a senha"}
+                   "Receba um link seguro para redefinir sua senha"}
                 </p>
               </div>
 
@@ -566,94 +555,17 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
 
               {/* MODE: FORGOT */}
               {mode === "forgot" && (
-                recoveredCreds ? (
-                  <div>
-                    <div style={{
-                      padding: "16px", borderRadius: 12,
-                      background: "#D1FAE5", border: "2px solid #111827",
-                      boxShadow: "3px 3px 0px #111827", marginBottom: 20
-                    }}>
-                      <div style={{ color: "#065F46", fontSize: 12, fontWeight: 900, textTransform: "uppercase", marginBottom: 8, textAlign: "center" }}>
-                        ✓ Acesso Recuperado com Sucesso!
-                      </div>
-                      <div style={{ marginBottom: 10 }}>
-                        <div style={{ fontSize: 11, color: "#064E3B", fontWeight: 800, textTransform: "uppercase", marginBottom: 3 }}>Login / E-mail</div>
-                        <div style={{ fontSize: 13.5, color: "#111827", background: "#FFFFFF", border: "1.5px solid #111827", padding: "8px 10px", borderRadius: 8, fontFamily: "monospace" }}>
-                          {recoveredCreds.email}
-                        </div>
-                      </div>
-                      <div>
-                        <div style={{ fontSize: 11, color: "#064E3B", fontWeight: 800, textTransform: "uppercase", marginBottom: 3 }}>Nova Senha Provisória</div>
-                        <div style={{ fontSize: 20, color: "#059669", background: "#FFFFFF", border: "1.5px solid #111827", padding: "10px", borderRadius: 8, fontFamily: "monospace", letterSpacing: 4, fontWeight: 900, textAlign: "center" }}>
-                          {recoveredCreds.password}
-                        </div>
-                      </div>
-                      <p style={{ fontSize: 11.5, color: "#064E3B", margin: "10px 0 0", textAlign: "center", fontWeight: 600 }}>
-                        ⚠️ Você poderá alterar esta senha provisória dentro do seu perfil.
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => { setRecoveredCreds(null); setForgotCpf(""); switchMode("login"); }}
-                      className="neo-auth-btn-primary"
-                    >
-                      Ir para Tela de Login <ArrowRight size={18} />
-                    </button>
+                <form onSubmit={handleForgot}>
+                  <p style={{color:"#4B5563",fontSize:13,marginBottom:18,lineHeight:1.5}}>Informe seu e-mail. Enviaremos um link temporário para você escolher uma nova senha.</p>
+                  <div style={{marginBottom:22}}>
+                    <label style={labelStyle} htmlFor="recovery-email">E-mail</label>
+                    <input id="recovery-email" className="neo-auth-input" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="seu@email.com" required />
                   </div>
-                ) : (
-                  <form onSubmit={handleForgot}>
-                    <p style={{ color: "#4B5563", fontSize: 13, marginBottom: 18, lineHeight: 1.5, fontWeight: 500 }}>
-                      Informe o e-mail e o CPF cadastrados na aquisição da plataforma para gerarmos uma nova senha provisória imediatamente.
-                    </p>
-
-                    <div style={{ marginBottom: 14 }}>
-                      <label style={labelStyle}>E-mail</label>
-                      <input
-                        className="neo-auth-input"
-                        type="email"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        placeholder="seu@email.com"
-                        required
-                      />
-                    </div>
-
-                    <div style={{ marginBottom: 22 }}>
-                      <label style={labelStyle}>CPF</label>
-                      <input
-                        className="neo-auth-input"
-                        type="text"
-                        value={forgotCpf}
-                        onChange={e => setForgotCpf(e.target.value)}
-                        placeholder="000.000.000-00"
-                        required
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="neo-auth-btn-primary"
-                    >
-                      {loading ? "Verificando Dados..." : "Recuperar Acesso"} <ArrowRight size={18} />
-                    </button>
-
-                    <div style={{ textAlign: "center", marginTop: 18 }}>
-                      <button
-                        type="button"
-                        onClick={() => switchMode("login")}
-                        style={{
-                          background: "none", border: "none",
-                          color: "#111827", fontSize: 13, fontWeight: 800,
-                          cursor: "pointer", fontFamily: "inherit", textDecoration: "underline"
-                        }}
-                      >
-                        ← Voltar para login
-                      </button>
-                    </div>
-                  </form>
-                )
+                  <button type="submit" disabled={loading} className="neo-auth-btn-primary">{loading?"Enviando...":"Enviar link de recuperação"} <ArrowRight size={18}/></button>
+                  <div style={{textAlign:"center",marginTop:18}}>
+                    <button type="button" onClick={()=>switchMode("login")} style={{background:"none",border:"none",color:"#111827",fontSize:13,cursor:"pointer",fontFamily:"inherit",textDecoration:"underline"}}>← Voltar para login</button>
+                  </div>
+                </form>
               )}
             </div>
           </div>

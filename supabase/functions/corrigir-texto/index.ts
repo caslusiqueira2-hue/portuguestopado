@@ -1,7 +1,9 @@
+import { authenticate, readJson, reserveAI, RequestError, errorResponse } from "../_shared/aura-ai.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
+  "Access-Control-Expose-Headers": "Retry-After",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
@@ -113,8 +115,11 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const body = await req.json();
-    const { texto, imagem } = body; // imagem = base64 data URL
+    const { admin, userId } = await authenticate(req);
+    const body = await readJson(req, 14500000);
+    const { texto, imagem } = body;
+    if (texto != null && (typeof texto !== "string" || texto.length > 24000)) throw new RequestError(400,"Texto inválido ou muito longo.");
+    if (imagem != null && (typeof imagem !== "string" || !/^data:image\/(jpeg|png|webp);base64,/i.test(imagem) || imagem.length > 14000000)) throw new RequestError(400,"Imagem inválida. Envie JPG, PNG ou WebP."); // imagem = base64 data URL
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
@@ -147,7 +152,9 @@ serve(async (req) => {
       });
     }
 
+    await reserveAI(admin,userId,"essay");
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      signal: AbortSignal.timeout(90000),
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -175,8 +182,7 @@ serve(async (req) => {
           status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const t = await response.text();
-      console.error("AI gateway error:", response.status, t);
+      console.error("AI gateway error:", response.status);
       return new Response(JSON.stringify({ error: "Erro ao corrigir texto. Tente novamente." }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -186,9 +192,6 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });
   } catch (e) {
-    console.error("corrigir-texto error:", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Erro desconhecido" }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return errorResponse(e,corsHeaders);
   }
 });

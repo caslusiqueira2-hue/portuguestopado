@@ -1,7 +1,9 @@
+import { authenticate, readJson, reserveAI, RequestError, errorResponse } from "../_shared/aura-ai.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
+  "Access-Control-Expose-Headers": "Retry-After",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
@@ -40,8 +42,11 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const body = await req.json();
+    const { admin, userId } = await authenticate(req);
+    const body = await readJson(req, 50000);
     const { studentData, mode } = body;
+    if (!studentData || typeof studentData!=="object" || Array.isArray(studentData) || (studentData.subjects && (!Array.isArray(studentData.subjects)||studentData.subjects.length>20)) || (studentData.availableDays && (!Array.isArray(studentData.availableDays)||studentData.availableDays.length>7))) throw new RequestError(400,"Dados de rotina inválidos.");
+    if (studentData.goal!=null && typeof studentData.goal!=="string") throw new RequestError(400,"Objetivo inválido.");
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
@@ -91,7 +96,9 @@ ${studentData.goal?.toLowerCase().includes("ifrn") ? "IMPORTANTE: O aluno está 
 
 Gere a rotina usando a função generate_study_routine. Preencha TODOS os dias disponíveis com slots de estudo.`;
 
+    await reserveAI(admin,userId,"routine");
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      signal: AbortSignal.timeout(90000),
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
@@ -182,8 +189,7 @@ Gere a rotina usando a função generate_study_routine. Preencha TODOS os dias d
           status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const t = await response.text();
-      console.error("AI gateway error:", response.status, t);
+      console.error("AI gateway error:", response.status);
       return new Response(JSON.stringify({ error: "Erro ao gerar rotina. Tente novamente." }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -193,7 +199,7 @@ Gere a rotina usando a função generate_study_routine. Preencha TODOS os dias d
     const toolCall = data.choices?.[0]?.message?.tool_calls?.[0];
     
     if (!toolCall || toolCall.function.name !== "generate_study_routine") {
-      console.error("Unexpected AI response:", JSON.stringify(data));
+      console.error("Unexpected AI response");
       return new Response(JSON.stringify({ error: "Formato de resposta inesperado da IA." }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -203,7 +209,7 @@ Gere a rotina usando a função generate_study_routine. Preencha TODOS os dias d
     try {
       routine = JSON.parse(toolCall.function.arguments);
     } catch (e) {
-      console.error("Failed to parse tool call arguments:", toolCall.function.arguments);
+      console.error("Invalid AI tool arguments");
       return new Response(JSON.stringify({ error: "Erro ao processar a rotina gerada." }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -213,9 +219,6 @@ Gere a rotina usando a função generate_study_routine. Preencha TODOS os dias d
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
-    console.error("generate-routine error:", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Erro desconhecido" }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return errorResponse(e,corsHeaders);
   }
 });
