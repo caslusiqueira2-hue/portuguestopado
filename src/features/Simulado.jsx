@@ -324,8 +324,8 @@ export function SimuladoIAPage({ session, onOpenLesson, catalog, onCompleted }) 
           )}
 
           {/* Next button */}
+          {error && <p role="alert" style={{color:"#B91C1C",fontSize:13,margin:"10px 0"}}>{error}</p>}
           {selectedAnswer !== null && (
-            {error && <p role="alert" style={{color:"#B91C1C",fontSize:13,margin:"10px 0"}}>{error}</p>}
               <button disabled={saving} onClick={nextQuestion} style={{
               marginTop: 20, width: "100%", padding: "14px", borderRadius: 12,
               background: "#00E599",
