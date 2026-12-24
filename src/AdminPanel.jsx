@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "./integrations/supabase/client.ts";
 import { Users, Key, UserCheck, UserX, Copy, Plus, Trash2, Search, BarChart3, ArrowLeft, RefreshCw, CheckCircle, XCircle, Clock, MessageSquare, Mail, Eye, EyeOff, Edit3, Save, X, Calendar, Zap, CreditCard } from "lucide-react";
 
@@ -35,51 +35,54 @@ export default function AdminPanel({ session, onHome }) {
   const [editingXp, setEditingXp] = useState(null); // user_id being edited
   const [xpValue, setXpValue] = useState("");
 
-  const loadStudents = useCallback(async () => {
-    const { data: profiles } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
-    if (profiles) {
-      setStudents(profiles);
-      const { data: progress } = await supabase.from("lesson_progress").select("*");
-      if (progress) {
-        const grouped = {};
-        progress.forEach(p => {
-          if (!grouped[p.user_id]) grouped[p.user_id] = [];
-          grouped[p.user_id].push(p);
-        });
-        setStudentProgress(grouped);
+  const PAGE_SIZE=25;
+  const [page,setPage]=useState(0);
+  const [query,setQuery]=useState("");
+  const [total,setTotal]=useState(0);
+  const [summary,setSummary]=useState({students:0,active:0,codes:0,unread:0});
+  const [loadError,setLoadError]=useState("");
+  const requestId=useRef(0);
+  const loadSummary=useCallback(async()=>{
+    const count=(table,filter)=>{let q=supabase.from(table).select("id",{count:"exact",head:true});return filter?q.eq(...filter):q;};
+    const r=await Promise.all([count("profiles"),count("profiles",["is_active",true]),count("access_codes",["is_used",false]),count("contact_messages",["is_read",false])]);
+    if(r.some(x=>x.error)){setLoadError("Não foi possível atualizar as estatísticas.");return;}
+    setSummary({students:r[0].count||0,active:r[1].count||0,codes:r[2].count||0,unread:r[3].count||0});
+  },[]);
+  useEffect(()=>{loadSummary();},[loadSummary]);
+  useEffect(()=>{const id=setTimeout(()=>{setPage(0);setQuery(search.trim());},300);return()=>clearTimeout(id);},[search]);
+  const loadPage=useCallback(async()=>{
+    const request=++requestId.current;setLoading(true);setLoadError("");
+    try{
+      let table,fields;
+      if(tab==="students"){table="profiles";fields="id,user_id,display_name,avatar_url,is_active,expires_at,created_at";}
+      if(tab==="codes"){table="access_codes";fields="id,code,is_used,trial_days,created_at,used_by,used_at";}
+      if(tab==="messages"){table="contact_messages";fields="id,user_name,user_email,message,is_read,created_at";}
+      if(tab==="payments"){table="payments";fields="id,customer_name,customer_email,plan_type,transaction_id,amount,status,created_at";}
+      let q=supabase.from(table).select(fields,{count:"exact"}).order("created_at",{ascending:false}).order("id",{ascending:false});
+      if(tab==="students"&&query){
+        if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(query))q=q.eq("user_id",query);
+        else q=q.ilike("display_name","%"+query.replace(/[%_]/g,"")+"%");
       }
-      // Load XP data
-      const { data: xpData } = await supabase.from("user_xp").select("*");
-      if (xpData) {
-        const xpMap = {};
-        xpData.forEach(x => { xpMap[x.user_id] = x; });
-        setStudentXp(xpMap);
-      }
-    }
-    setLoading(false);
-  }, []);
-
-  const loadCodes = useCallback(async () => {
-    const { data } = await supabase.from("access_codes").select("*").order("created_at", { ascending: false });
-    if (data) setCodes(data);
-  }, []);
-
-  const loadMessages = useCallback(async () => {
-    const { data } = await supabase.from("contact_messages").select("*").order("created_at", { ascending: false });
-    if (data) setMessages(data);
-  }, []);
-
-  const loadPayments = useCallback(async () => {
-    const { data } = await supabase.from("payments").select("*").order("created_at", { ascending: false });
-    if (data) setPayments(data);
-  }, []);
-
-  useEffect(() => {
-    loadStudents();
-    loadCodes();
-    loadMessages();
-    loadPayments();
-  }, [loadStudents, loadCodes, loadMessages, loadPayments]);
+      const {data,error,count}=await q.range(page*PAGE_SIZE,page*PAGE_SIZE+PAGE_SIZE-1);
+      if(request!==requestId.current)return;
+      if(error)throw error;
+      setTotal(count||0);
+      if(page>0&&count&&page*PAGE_SIZE>=count){setPage(Math.max(0,Math.ceil(count/PAGE_SIZE)-1));return;}
+      if(tab==="students"){
+        const rows=data||[];const ids=rows.map(r=>r.user_id);
+        const [progress,xp]=ids.length?await Promise.all([supabase.rpc("aura_admin_progress",{_users:ids}),supabase.from("user_xp").select("user_id,total_xp,level").in("user_id",ids)]):[{data:[]},{data:[]}];
+        if(request!==requestId.current)return;
+        if(progress.error||xp.error)throw progress.error||xp.error;
+        setStudents(rows);setStudentProgress(Object.fromEntries((progress.data||[]).map(x=>[x.user_id,x])));
+        setStudentXp(Object.fromEntries((xp.data||[]).map(x=>[x.user_id,x])));
+      }else if(tab==="codes")setCodes(data||[]);
+      else if(tab==="messages")setMessages(data||[]);
+      else setPayments(data||[]);
+    }catch{if(request===requestId.current)setLoadError("Não foi possível carregar esta página. Clique em Atualizar.");}
+    finally{if(request===requestId.current)setLoading(false);}
+  },[tab,page,query]);
+  useEffect(()=>{loadPage();return()=>{requestId.current+=1;};},[loadPage]);
+  const refresh=()=>{loadPage();loadSummary();};
 
   const toggleActive = async (userId, currentStatus) => {
     const updates = { is_active: !currentStatus };
@@ -87,28 +90,22 @@ export default function AdminPanel({ session, onHome }) {
       // Deactivating - clear expiry
       updates.expires_at = null;
     }
-    await supabase.from("profiles").update(updates).eq("user_id", userId);
-    setStudents(prev => prev.map(s => s.user_id === userId ? { ...s, ...updates } : s));
+    const {error}=await supabase.from("profiles").update(updates).eq("user_id",userId);
+    if(error){setLoadError("Não foi possível atualizar o aluno.");return;}refresh();
   };
 
   const removeStudent = async (userId) => {
     if (!confirm("Tem certeza que deseja remover a inscrição deste aluno? Ele perderá o acesso à plataforma.")) return;
-    await supabase.from("profiles").update({ is_active: false, expires_at: null }).eq("user_id", userId);
-    setStudents(prev => prev.map(s => s.user_id === userId ? { ...s, is_active: false, expires_at: null } : s));
+    const {error}=await supabase.from("profiles").update({is_active:false,expires_at:null}).eq("user_id",userId);
+    if(error){setLoadError("Não foi possível desativar o aluno.");return;}refresh();
   };
 
   const saveXp = async (userId) => {
     const newXp = parseInt(xpValue);
     if (isNaN(newXp) || newXp < 0) return;
-    const currentXp = studentXp[userId];
-    const newLevel = newXp < 100 ? 1 : newXp < 250 ? 2 : newXp < 500 ? 3 : newXp < 1000 ? 4 : newXp < 2000 ? 5 : newXp < 3500 ? 6 : newXp < 5500 ? 7 : newXp < 8000 ? 8 : newXp < 12000 ? 9 : 10;
-    
-    if (currentXp) {
-      await supabase.from("user_xp").update({ total_xp: newXp, level: newLevel }).eq("user_id", userId);
-    } else {
-      await supabase.from("user_xp").insert({ user_id: userId, total_xp: newXp, level: newLevel });
-    }
-    setStudentXp(prev => ({ ...prev, [userId]: { ...(prev[userId] || {}), user_id: userId, total_xp: newXp, level: newLevel } }));
+    const {error}=await supabase.rpc("aura_admin_set_xp",{_uid:userId,_xp:newXp});
+    if(error){setLoadError("Não foi possível alterar o XP.");return;}
+    refresh();
     setEditingXp(null);
     setXpValue("");
   };
@@ -124,14 +121,14 @@ export default function AdminPanel({ session, onHome }) {
         trial_days: days,
       });
     }
-    const { data } = await supabase.from("access_codes").insert(newCodes).select();
-    if (data) setCodes(prev => [...data, ...prev]);
+    const {error}=await supabase.from("access_codes").insert(newCodes);
+    if(error)setLoadError("Não foi possível gerar códigos.");else{setPage(0);refresh();}
     setGenerating(false);
   };
 
   const deleteCode = async (id) => {
-    await supabase.from("access_codes").delete().eq("id", id);
-    setCodes(prev => prev.filter(c => c.id !== id));
+    const {error}=await supabase.from("access_codes").delete().eq("id",id);
+    if(error)setLoadError("Não foi possível excluir o código.");else refresh();
   };
 
   const copyCode = (code) => {
@@ -140,13 +137,8 @@ export default function AdminPanel({ session, onHome }) {
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  const filteredStudents = students.filter(s =>
-    (s.display_name || "").toLowerCase().includes(search.toLowerCase()) ||
-    (s.user_id || "").toLowerCase().includes(search.toLowerCase())
-  );
-
-  const activeCount = students.filter(s => s.is_active).length;
-  const unusedCodes = codes.filter(c => !c.is_used).length;
+  const filteredStudents=students;
+  const activeCount=summary.active,unusedCodes=summary.codes;
 
   const formatDate = (d) => d ? new Date(d).toLocaleDateString("pt-BR") : "—";
   const isExpired = (expiresAt) => expiresAt && new Date(expiresAt) < new Date();
@@ -164,7 +156,7 @@ export default function AdminPanel({ session, onHome }) {
 
   const tabBtn = (label, icon, key) => (
     <button
-      onClick={() => setTab(key)}
+      onClick={() => {setTab(key);setPage(0);setTotal(0);}}
       style={{
         display: "flex", alignItems: "center", gap: 8,
         padding: "10px 20px", borderRadius: 10,
@@ -190,7 +182,7 @@ export default function AdminPanel({ session, onHome }) {
           </button>
           <h1 style={{ fontSize: 28, fontWeight: 900, color: "#111827", margin: 0 }}>Painel do Administrador</h1>
         </div>
-        <button onClick={() => { loadStudents(); loadCodes(); loadMessages(); }} style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8, padding: "8px 16px", color: "#4B5563", fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={refresh} style={{ background: "#F3F4F6", border: `1.5px solid ${BORDER}`, borderRadius: 8, padding: "8px 16px", color: "#4B5563", fontSize: 13, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}>
           <RefreshCw size={14} /> Atualizar
         </button>
       </div>
@@ -198,9 +190,9 @@ export default function AdminPanel({ session, onHome }) {
       {/* Stats */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16, marginBottom: 32 }}>
         {[
-          { label: "Total de Alunos", value: students.length, icon: <Users size={18} color={ACCENT} />, color: ACCENT },
+          { label: "Total de Alunos", value: summary.students, icon: <Users size={18} color={ACCENT} />, color: ACCENT },
           { label: "Alunos Ativos", value: activeCount, icon: <UserCheck size={18} color="#22c55e" />, color: "#047857" },
-          { label: "Alunos Inativos", value: students.length - activeCount, icon: <UserX size={18} color="#ef4444" />, color: "#B91C1C" },
+          { label: "Alunos Inativos", value: summary.students - activeCount, icon: <UserX size={18} color="#ef4444" />, color: "#B91C1C" },
           { label: "Códigos Disponíveis", value: unusedCodes, icon: <Key size={18} color="#f59e0b" />, color: "#92400E" },
         ].map(s => (
           <div key={s.label} className="aura-panel aura-admin-card" style={{ background: CARD_BG, border: `1.5px solid ${BORDER}`, borderRadius: 12, padding: "20px", display: "flex", alignItems: "center", gap: 16 }}>
@@ -219,10 +211,12 @@ export default function AdminPanel({ session, onHome }) {
       <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap" }}>
         {tabBtn("Alunos", <Users size={14} />, "students")}
         {tabBtn("Códigos de Acesso", <Key size={14} />, "codes")}
-        {tabBtn(`Mensagens${messages.filter(m => !m.is_read).length ? ` (${messages.filter(m => !m.is_read).length})` : ""}`, <MessageSquare size={14} />, "messages")}
+        {tabBtn(`Mensagens${summary.unread ? ` (${summary.unread})` : ""}`, <MessageSquare size={14} />, "messages")}
         {tabBtn("Pagamentos", <CreditCard size={14} />, "payments")}
       </div>
 
+      {loadError && <p role="alert" style={{color:"#B91C1C",marginBottom:12}}>{loadError}</p>}
+      {loading && tab!=="students" && <p role="status" style={{padding:"12px"}}>Carregando...</p>}
       {/* Students Tab */}
       {tab === "students" && (
         <div>
@@ -245,10 +239,10 @@ export default function AdminPanel({ session, onHome }) {
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {filteredStudents.map(student => {
-                const progress = studentProgress[student.user_id] || [];
-                const totalModules = progress.length;
-                const completedModules = progress.filter(p => p.progresso === 100).length;
-                const avgProgress = totalModules > 0 ? Math.round(progress.reduce((sum, p) => sum + p.progresso, 0) / totalModules) : 0;
+                const progress=studentProgress[student.user_id]||{};
+                const totalModules=progress.total||0;
+                const completedModules=progress.completed||0;
+                const avgProgress=progress.average||0;
                 const xp = studentXp[student.user_id];
                 const expired = isExpired(student.expires_at);
                 const isEditingThis = editingXp === student.user_id;
@@ -388,7 +382,7 @@ export default function AdminPanel({ session, onHome }) {
       )}
 
       {/* Codes Tab */}
-      {tab === "codes" && (
+      {tab === "codes" && !loading && (
         <div>
           {/* Info banner */}
           <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, padding: "12px 16px", marginBottom: 16, fontSize: 12, color: "#92400E", display: "flex", alignItems: "center", gap: 8 }}>
@@ -576,7 +570,7 @@ export default function AdminPanel({ session, onHome }) {
       )}
 
       {/* Messages Tab */}
-      {tab === "messages" && (
+      {tab === "messages" && !loading && (
         <div>
           {messages.length === 0 ? (
             <div style={{ textAlign: "center", padding: 60, color: "#555" }}>Nenhuma mensagem recebida</div>
@@ -598,8 +592,8 @@ export default function AdminPanel({ session, onHome }) {
                       <span style={{ fontSize: 11, color: "#555" }}>Recebido</span>
                       <button
                         onClick={async () => {
-                          await supabase.from("contact_messages").update({ is_read: !m.is_read }).eq("id", m.id);
-                          setMessages(prev => prev.map(x => x.id === m.id ? { ...x, is_read: !x.is_read } : x));
+                          const {error}=await supabase.from("contact_messages").update({is_read:!m.is_read}).eq("id",m.id);
+                          if(error)setLoadError("Não foi possível atualizar a mensagem.");else refresh();
                         }}
                         title={m.is_read ? "Marcar como não lida" : "Marcar como lida"}
                         style={{
@@ -612,8 +606,8 @@ export default function AdminPanel({ session, onHome }) {
                       </button>
                       <button
                         onClick={async () => {
-                          await supabase.from("contact_messages").delete().eq("id", m.id);
-                          setMessages(prev => prev.filter(x => x.id !== m.id));
+                          const {error}=await supabase.from("contact_messages").delete().eq("id",m.id);
+                          if(error)setLoadError("Não foi possível excluir a mensagem.");else refresh();
                         }}
                         style={{
                           background: "rgba(239,68,68,0.05)", border: "1px solid rgba(239,68,68,0.15)",
@@ -632,7 +626,7 @@ export default function AdminPanel({ session, onHome }) {
           )}
         </div>
       )}
-      {tab === "payments" && (
+      {tab === "payments" && !loading && (
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {payments.length === 0 ? (
             <div style={{ textAlign: "center", padding: 60, color: "#555" }}>Nenhum pagamento registrado</div>
@@ -648,7 +642,7 @@ export default function AdminPanel({ session, onHome }) {
                 <div style={{ flex: 1, minWidth: 200 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "#111827" }}>{p.customer_name || "Convidado"}</div>
                   <div style={{ fontSize: 11, color: "#555", marginTop: 2 }}>{p.customer_email} • {p.plan_type === 'completo' ? 'Plano Completo' : 'Plano Básico'}</div>
-                  <div style={{ fontSize: 10, color: "#444", marginTop: 4 }}>ID: {p.external_id}</div>
+                  <div style={{ fontSize: 10, color: "#444", marginTop: 4 }}>ID: {p.transaction_id}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#111827" }}>R$ {p.amount?.toFixed(2)}</div>
@@ -666,6 +660,11 @@ export default function AdminPanel({ session, onHome }) {
           )}
         </div>
       )}
+      <nav aria-label="Paginação" style={{display:"flex",gap:10,justifyContent:"center",alignItems:"center",flexWrap:"wrap",marginTop:24}}>
+        <button className="aura-action aura-action--compact" disabled={loading||page===0} onClick={()=>setPage(v=>Math.max(0,v-1))}>Anterior</button>
+        <span style={{fontSize:13}}>Página {page+1} de {Math.max(1,Math.ceil(total/PAGE_SIZE))} · {total} registros</span>
+        <button className="aura-action aura-action--compact" disabled={loading||(page+1)*PAGE_SIZE>=total} onClick={()=>setPage(v=>v+1)}>Próxima</button>
+      </nav>
     </div>
   );
 }

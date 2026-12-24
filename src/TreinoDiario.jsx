@@ -111,24 +111,31 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
     return phases;
   }, [catalog]);
 
-  const [progress, setProgress] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("treino_progress") || "{}");
-    } catch { return {}; }
-  });
-  const [xp, setXp] = useState(() => Number(localStorage.getItem("treino_xp") || 0));
-  const [activePhase, setActivePhase] = useState(null);
-  const [quizState, setQuizState] = useState(null);
-  const [phaseResult, setPhaseResult] = useState(null);
-  const [answerFeedback, setAnswerFeedback] = useState(null);
+  const [progress,setProgress]=useState({});
+  const [xp,setXp]=useState(0);
+  const [ready,setReady]=useState(false);
+  const [syncError,setSyncError]=useState("");
+  const [saving,setSaving]=useState(false);
+  const [legacy,setLegacy]=useState(null);
+  const [activePhase,setActivePhase]=useState(null);
+  const [quizState,setQuizState]=useState(null);
+  const [phaseResult,setPhaseResult]=useState(null);
+  const [answerFeedback,setAnswerFeedback]=useState(null);
+  const uid=session?.user?.id;
+  useEffect(()=>{
+    let alive=true;setReady(false);setProgress({});setXp(0);
+    if(!uid)return;
+    Promise.all([supabase.from("aura_training_progress").select("phase_slug,score,total").eq("user_id",uid),supabase.from("user_xp").select("total_xp").eq("user_id",uid).maybeSingle(),supabase.from("aura_legacy_imports").select("kind").eq("user_id",uid).eq("kind","training").maybeSingle()]).then(([{data,error},xpResult,legacyResult])=>{
+      if(!alive)return;
+      if(error){setSyncError("Não foi possível carregar a trilha. Reabra a página para tentar novamente.");return;}
+      const entries=Object.fromEntries((data||[]).map(r=>[r.phase_slug,{completed:true,score:r.score,total:r.total}]));
+      setProgress(entries);setXp(xpResult.data?.total_xp||0);setReady(true);
+      if(!legacyResult.data&&!legacyResult.error){try{const old=JSON.parse(localStorage.getItem("treino_progress")||"{}");if(Object.keys(old).length)setLegacy(old);}catch{}}
+    });
+    return ()=>{alive=false;};
+  },[uid]);
 
-  useEffect(() => {
-    localStorage.setItem("treino_progress", JSON.stringify(progress));
-  }, [progress]);
-  useEffect(() => {
-    localStorage.setItem("treino_xp", String(xp));
-  }, [xp]);
-
+  const importLegacy=async()=>{if(!legacy||!confirm("Confirma que o histórico deste navegador pertence à sua conta? Não serão adicionados pontos extras ao ranking."))return;setSaving(true);const {error}=await supabase.rpc("aura_import_training",{_legacy:legacy});setSaving(false);if(error){setSyncError("Não foi possível importar o histórico.");return;}setLegacy(null);const {data}=await supabase.from("aura_training_progress").select("phase_slug,score,total").eq("user_id",uid);if(data)setProgress(Object.fromEntries(data.map(r=>[r.phase_slug,{completed:true,score:r.score,total:r.total}])));};
   const isUnlocked = (idx) => {
     if (idx === 0) return true;
     return !!progress[trail[idx - 1]?.id]?.completed;
@@ -158,31 +165,32 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
     return shuffled.slice(0, 5);
   };
 
-  const answerQuestion = (optIdx) => {
-    if (answerFeedback) return;
-    const q = quizState.questions[quizState.current];
-    const correct = optIdx === q.c;
-    const newScore = quizState.score + (correct ? 1 : 0);
-    const newAnswers = [...quizState.answers, optIdx];
-    
-    setAnswerFeedback({ correct, exp: q.exp, selected: optIdx, correctIdx: q.c });
-    
-    setTimeout(() => {
-      const next = quizState.current + 1;
-      if (next >= quizState.questions.length) {
-        const xpEarned = newScore * 10 + 50;
-        setXp(prev => prev + xpEarned);
-        setProgress(prev => ({ ...prev, [activePhase.id]: { completed: true, score: newScore, total: quizState.questions.length } }));
-        setPhaseResult({ score: newScore, total: quizState.questions.length, xpEarned });
-        if (onUpdateStreak) onUpdateStreak();
-        if (session?.user) {
-          supabase.rpc("award_xp", { _user_id: session.user.id, _xp_amount: 50, _source: "training" }).then(() => {});
-        }
-      } else {
-        setQuizState(prev => ({ ...prev, current: next, answers: newAnswers, score: newScore }));
-      }
+  const savePhase=async(result)=>{
+    if(saving||!activePhase)return;
+    setSaving(true);setSyncError("");
+    try{
+      const {data,error}=await supabase.rpc("aura_record_training",{_phase:activePhase.id,_score:result.score,_total:result.total});
+      if(error)throw error;
+      setProgress(prev=>({...prev,[activePhase.id]:{completed:true,score:result.score,total:result.total}}));
+      if(data)setXp(v=>v+50);
+      setPhaseResult({...result,xpEarned:data?50:0});onUpdateStreak?.();
       setAnswerFeedback(null);
-    }, 1500);
+    }catch{
+      setSyncError("Não foi possível salvar o treino. Tente novamente.");
+      setPhaseResult({...result,xpEarned:0,pending:true});
+      setAnswerFeedback(null);
+    }finally{setSaving(false);}
+  };
+  const answerQuestion=optIdx=>{
+    if(answerFeedback||saving)return;
+    const q=quizState.questions[quizState.current];const correct=optIdx===q.c;
+    const newScore=quizState.score+(correct?1:0);const newAnswers=[...quizState.answers,optIdx];
+    setAnswerFeedback({correct,exp:q.exp,selected:optIdx,correctIdx:q.c});
+    setTimeout(()=>{
+      const next=quizState.current+1;
+      if(next>=quizState.questions.length)savePhase({score:newScore,total:quizState.questions.length});
+      else{setQuizState(prev=>({...prev,current:next,answers:newAnswers,score:newScore}));setAnswerFeedback(null);}
+    },1500);
   };
 
   const closePhase = () => {
@@ -192,6 +200,7 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
     setAnswerFeedback(null);
   };
 
+  if(!ready)return <main role="status" style={{padding:32,textAlign:"center"}}>{syncError||"Carregando sua trilha..."}</main>;
   // ─── QUIZ VIEW ───
   if (activePhase && quizState && !phaseResult) {
     const q = quizState.questions[quizState.current];
@@ -386,7 +395,7 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
                   <>
                     <CheckCircle size={20} color="#065F46" strokeWidth={2.5} />
                     <span style={{ fontSize: 15, fontWeight: 900, color: "#065F46", textTransform: "uppercase" }}>
-                      Resposta Correta! +10 XP
+                      Resposta correta!
                     </span>
                   </>
                 ) : (
@@ -406,6 +415,7 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
   }
 
   // ─── PHASE RESULT VIEW ───
+  if(phaseResult?.pending)return <main style={{maxWidth:500,margin:"40px auto",padding:24,textAlign:"center"}}><p role="alert">{syncError}</p><button className="aura-action aura-action--mint" disabled={saving} onClick={()=>savePhase(phaseResult)}>{saving?"Salvando...":"Tentar salvar novamente"}</button><button className="aura-action" disabled={saving} onClick={closePhase}>Voltar</button></main>;
   if (phaseResult) {
     return (
       <div style={{
@@ -609,6 +619,8 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
           </div>
         </div>
 
+        {legacy && <div className="aura-panel" style={{padding:16,marginBottom:20}}><p style={{fontSize:13,marginBottom:10}}>Encontramos um histórico antigo neste navegador. Importe apenas se ele pertence à sua conta.</p><button className="aura-action aura-action--mint" disabled={saving} onClick={importLegacy}>Importar meu histórico</button></div>}
+        {syncError && <p role="alert" style={{color:"#B91C1C"}}>{syncError}</p>}
         {/* Trail */}
         {groupedByArea.map((group, gi) => (
           <div key={group.areaSlug} style={{ marginBottom: 44 }}>
