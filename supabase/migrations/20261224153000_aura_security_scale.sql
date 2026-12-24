@@ -429,7 +429,7 @@ BEGIN
   IF EXISTS(SELECT 1 FROM public.aura_training_progress WHERE user_id=uid AND phase_slug=ph.slug) THEN CONTINUE; END IF;
   entry:=_legacy->ph.slug;
   IF entry IS NULL OR coalesce(entry->>'completed','false')<>'true' THEN EXIT; END IF;
-  IF coalesce(entry->>'total','') !~ '^[0-9]{1,2} OR coalesce(entry->>'score','') !~ '^[0-9]{1,2} THEN EXIT; END IF;
+  IF coalesce(entry->>'total','') !~ '^[0-9]{1,2}$' OR coalesce(entry->>'score','') !~ '^[0-9]{1,2}$' THEN EXIT; END IF;
   n:=(entry->>'total')::int; hits:=(entry->>'score')::int;
   IF n NOT BETWEEN 1 AND 20 OR hits NOT BETWEEN 0 AND n THEN EXIT; END IF;
   INSERT INTO public.aura_training_progress(user_id,phase_slug,score,total) VALUES(uid,ph.slug,hits,n) ON CONFLICT DO NOTHING;
