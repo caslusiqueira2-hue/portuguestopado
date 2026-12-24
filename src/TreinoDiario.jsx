@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Flame, Star, Lock, CheckCircle, Trophy, Zap, ChevronLeft, ArrowRight, Sparkles, Target } from "lucide-react";
 import { supabase } from "./integrations/supabase/client.ts";
+import { LessonAreaMark } from "./components/LessonCoverCard.jsx";
 
 const ACCENT = "#00E599";
 const INK = "#111827";
@@ -94,7 +95,6 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
           areaTitle: area.title,
           areaSlug: area.slug,
           areaIcon: area.icon,
-          coverImage: area.coverImage,
           subtopicos: mod.subtopicos,
           type: "lesson",
         });
@@ -517,7 +517,7 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
   let currentGroup = null;
   trail.forEach((phase, idx) => {
     if (!currentGroup || currentGroup.areaSlug !== phase.areaSlug) {
-      currentGroup = { areaSlug: phase.areaSlug, areaTitle: phase.areaTitle, coverImage: phase.coverImage, phases: [] };
+      currentGroup = { areaSlug: phase.areaSlug, areaTitle: phase.areaTitle, phases: [] };
       groupedByArea.push(currentGroup);
     }
     currentGroup.phases.push({ ...phase, globalIdx: idx });
@@ -624,11 +624,7 @@ export default function TreinoDiario({ catalog, onHome, streak: appStreak, onUpd
               alignItems: "center",
               gap: 14,
             }}>
-              {group.coverImage && (
-                <div style={{ width: 48, height: 48, borderRadius: 12, overflow: "hidden", flexShrink: 0, border: `2px solid ${INK}` }}>
-                  <img src={group.coverImage} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
-              )}
+              <LessonAreaMark slug={group.areaSlug} />
               <div>
                 <span style={{
                   background: "#FEF08A",

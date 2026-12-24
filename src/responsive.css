@@ -977,34 +977,7 @@ html, body, #root {
   color: var(--neo-ink) !important;
 }
 
-/* ── Internal Cards & Panels Overrides ── */
-.main-content-area div[style*="background: rgba(24, 24, 27"],
-.main-content-area div[style*="background: rgba(24,24,27"],
-.main-content-area div[style*="background: rgb(24, 24, 27)"],
-.main-content-area div[style*="background: #18181b"] {
-  background: #FFFFFF !important;
-  border: 2.5px solid #111827 !important;
-  box-shadow: 5px 5px 0px #111827 !important;
-  border-radius: 18px !important;
-  color: #111827 !important;
-}
-
-/* Override dark texts inside white cards */
-.main-content-area div[style*="background: #FFFFFF"] h1,
-.main-content-area div[style*="background: #FFFFFF"] h2,
-.main-content-area div[style*="background: #FFFFFF"] h3,
-.main-content-area div[style*="background: #FFFFFF"] h4,
-.main-content-area div[style*="background: #FFFFFF"] p,
-.main-content-area div[style*="background: #FFFFFF"] span,
-.main-content-area h1,
-.main-content-area h2,
-.main-content-area h3 {
-  color: #111827 !important;
-}
-
-.main-content-area p {
-  color: #374151 !important;
-}
+/* Internal panels now declare their surface and text color directly. */
 
 /* ── Top Bar & Navigation ── */
 .top-tab-bar {
@@ -1115,17 +1088,7 @@ html, body, #root {
   line-height: 1.7 !important;
 }
 
-/* Callout and highlight boxes inside lessons */
-.lesson-container .callout,
-.lesson-container div[style*="border-left"] {
-  border: 2px solid #111827 !important;
-  border-left: 6px solid #00E599 !important;
-  background: #ECFDF5 !important;
-  box-shadow: 3px 3px 0px #111827 !important;
-  border-radius: 12px !important;
-  color: #111827 !important;
-  padding: 16px 20px !important;
-}
+/* Callouts retain their semantic accent set by the lesson component. */
 
 /* Quiz boxes inside lesson sections */
 .lesson-container .quiz-option,
@@ -1236,36 +1199,7 @@ div[style*="position: fixed"][style*="bottom: 24px"][style*="right: 24px"] {
   color: #111827 !important;
 }
 
-/* 1. All pitch-black legacy cards forced to clean NeoBrutalist white */
-.lesson-container main div[style*="background: #161616"],
-.lesson-container main div[style*="background: rgb(22, 22, 22)"],
-.lesson-container main div[style*="background: #0f0f14"],
-.lesson-container main div[style*="background: #000"],
-.lesson-container main div[style*="background: #111"],
-.lesson-container main div[style*="background: rgb(17, 17, 17)"],
-.lesson-container main div[style*="background: #222"],
-.lesson-container main div[style*="background: rgb(34, 34, 34)"],
-.edital-page div[style*="background: #0f0f14"],
-.edital-page div[style*="background: #161616"],
-.edital-page div[style*="background: #1a1a1a"] {
-  background: #FFFFFF !important;
-  border: 2px solid #111827 !important;
-  box-shadow: 3px 3px 0px #111827 !important;
-  border-radius: 12px !important;
-  color: #111827 !important;
-}
-
-/* 2. Sub-boxes, quotes, and callouts forced to warm cream with ink border */
-.lesson-container main div[style*="background: #1a1a1a"],
-.lesson-container main div[style*="background: rgb(26, 26, 26)"],
-.lesson-container main div[style*="background: #1e1e1e"],
-.lesson-container main div[style*="background: rgb(30, 30, 30)"],
-.lesson-container main div[style*="background: #2C1E16"] {
-  background: #FAF8F3 !important;
-  border: 1.5px solid #111827 !important;
-  box-shadow: 2px 2px 0px #111827 !important;
-  color: #111827 !important;
-}
+/* Legacy lesson surfaces are now defined directly in the JSX. */
 
 /* 3. Text contrast safeguards inside lesson main & edital page */
 .lesson-container main p,
