@@ -1,7 +1,7 @@
 name: AURA validation
 on:
   push:
-    branches: ["aura/seguranca-e-escalabilidade", "main"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
 permissions:
@@ -26,7 +26,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
+          github-token: ${{ github.token }}
       - name: Start isolated Supabase services (no production credentials)
         run: supabase start
       - name: Restore historical schema in disposable database
@@ -40,4 +41,4 @@ jobs:
           psql "$PGURL" -v ON_ERROR_STOP=1 -f supabase/tests/scale-after.sql
       - name: Destroy isolated services
         if: always()
-        run: supabase stop --no-backup
+        run: if command -v supabase >/dev/null; then supabase stop --no-backup; fi
