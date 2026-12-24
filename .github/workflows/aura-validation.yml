@@ -17,3 +17,27 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Inspect runtime dependency advisories
+        run: npm audit --omit=dev || true
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start isolated Supabase services (no production credentials)
+        run: supabase start
+      - name: Restore historical schema in disposable database
+        run: supabase db reset --local --version 20260625105751 --no-seed
+      - name: Validate migration against historical data and authorization
+        env:
+          PGURL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          psql "$PGURL" -v ON_ERROR_STOP=1 -f supabase/tests/scale-before.sql
+          psql "$PGURL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261224153000_aura_security_scale.sql
+          psql "$PGURL" -v ON_ERROR_STOP=1 -f supabase/tests/scale-after.sql
+      - name: Destroy isolated services
+        if: always()
+        run: supabase stop --no-backup

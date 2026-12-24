@@ -81,7 +81,7 @@ $$;
 CREATE OR REPLACE FUNCTION public.aura_is_active(_uid uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
  SELECT _uid IS NOT NULL AND (public.has_role(_uid,'admin'::public.app_role)
- OR EXISTS(SELECT 1 FROM public.profiles p WHERE p.user_id=_uid AND p.is_active))
+ OR EXISTS(SELECT 1 FROM public.profiles p WHERE p.user_id=_uid AND p.is_active AND (p.expires_at IS NULL OR p.expires_at>now())))
 $$;
 
 CREATE OR REPLACE FUNCTION public.aura_add_xp(_uid uuid,_key text,_amount integer,_source text)
@@ -466,6 +466,8 @@ ALTER TABLE public.aura_xp_reset_snapshot ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.aura_xp_reset_snapshot FROM anon,authenticated;
 GRANT SELECT ON public.aura_xp_reset_snapshot TO service_role;
 INSERT INTO public.aura_xp_reset_snapshot(user_id,previous_total_xp,previous_level)
-SELECT user_id,total_xp,level FROM public.user_xp WHERE total_xp<>0 OR level<>1 ON CONFLICT(user_id) DO NOTHING;
-UPDATE public.user_xp SET total_xp=0,level=1 WHERE total_xp<>0 OR level<>1;
+SELECT user_id,total_xp,level FROM public.user_xp WHERE (total_xp<>0 OR level<>1)
+ AND NOT public.has_role(user_id,'admin'::public.app_role) ON CONFLICT(user_id) DO NOTHING;
+UPDATE public.user_xp SET total_xp=0,level=1 WHERE (total_xp<>0 OR level<>1)
+ AND NOT public.has_role(user_id,'admin'::public.app_role);
 COMMIT;

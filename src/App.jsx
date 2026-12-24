@@ -68,14 +68,14 @@ function App() {
       }catch{}
       const [roles,profile,progress,streakData,focus]=await Promise.all([
         supabase.from("user_roles").select("role").eq("user_id",uid),
-        supabase.from("profiles").select("display_name,avatar_url,is_active,plan,must_change_password").eq("user_id",uid).maybeSingle(),
+        supabase.from("profiles").select("display_name,avatar_url,is_active,expires_at,plan,must_change_password").eq("user_id",uid).maybeSingle(),
         supabase.from("lesson_progress").select("modulo_slug,progresso").eq("user_id",uid),
         supabase.from("user_streaks").select("streak_count,last_date").eq("user_id",uid).maybeSingle(),
         supabase.rpc("aura_focus_stats")
       ]);
       if(!alive)return;
       const admin=roles.data?.some(r=>r.role==="admin")||false;
-      setIsAdmin(admin);setIsActive(admin||profile.data?.is_active||false);
+      setIsAdmin(admin);setIsActive(admin||Boolean(profile.data?.is_active&&(!profile.data.expires_at||new Date(profile.data.expires_at)>new Date())));
       setUserPlan(profile.data?.plan||null);setMustChangePassword(profile.data?.must_change_password||false);
       setUser({name:profile.data?.display_name||"Estudante",avatar:profile.data?.avatar_url||userProfile});
       if(progress.data){const map=new Map(progress.data.map(r=>[r.modulo_slug,r.progresso]));setCatalog(old=>({areas:old.areas.map(ar=>({...ar,modulos:ar.modulos.map(m=>({...m,progresso:map.get(m.slug)||0}))}))}));}
